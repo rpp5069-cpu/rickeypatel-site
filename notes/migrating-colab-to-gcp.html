@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Migrating a Colab Prototype to a Production GCP Pipeline — Rickey Patel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="description" content="Notes on the gap between a working Colab notebook and a deployed GCP pipeline — what actually breaks and how to close it.">
+<meta name="robots" content="noindex">
+</head>
+<body>
+
+<nav>
+<div id="google_translate_element" style="display:none"></div>
+<div class="nav-inner">
+  <a class="nav-brand" href="../index.html"><img src="../avatar.jpg" class="nav-avatar" alt="Rickey Patel" width="32" height="32" loading="lazy"><span class="nav-name">Rickey Patel</span></a>
+  <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu" onclick="toggleNav()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div class="nav-collapsible" id="nav-menu">
+    <ul class="nav-links">
+      <li><a href="../research.html">Research</a></li>
+      <li><a href="../pipelines.html">Engineering</a></li>
+      <li><a href="../teaching.html">Teaching</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-controls">
+      <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg id="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="icon-sun"  width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+</nav>
+
+<main>
+
+<article>
+<section class="page-hero" style="border-bottom:1px solid var(--border);">
+  <span class="eyebrow"><a href="index.html" style="color:var(--accent);text-decoration:none;">Notes</a> · Draft</span>
+  <h1>Migrating a Colab Prototype to a Production GCP Pipeline</h1>
+  <p>The gap between a working notebook and a deployed system is bigger than it looks. Notes on what actually breaks — and how to close it.</p>
+</section>
+
+<section>
+  <!-- TODO(Rp): Write the full article body. Outline below is a draft starting point. -->
+
+  <h2>Overview</h2>
+  <p>When I moved the Job Postings Intelligence Pipeline from a Google Colab notebook to Cloud Run + Dataflow + BigQuery, almost every assumption the notebook made turned out to be wrong in production. This note documents the five biggest gaps I hit and how I closed each one.</p>
+
+  <h2>Gap 1 — State and secrets</h2>
+  <p><!-- TODO(Rp): Expand -- credentials, Secret Manager, no persistent /tmp --></p>
+
+  <h2>Gap 2 — Dependency isolation</h2>
+  <p><!-- TODO(Rp): Expand -- requirements.txt vs. container image, Beam worker requirements --></p>
+
+  <h2>Gap 3 — Error handling at scale</h2>
+  <p><!-- TODO(Rp): Expand -- dead-letter queues, retry policy, partial failures in Dataflow --></p>
+
+  <h2>Gap 4 — Idempotency and deduplication</h2>
+  <p><!-- TODO(Rp): Expand -- MD5 dedup key, exactly-once semantics vs. at-least-once --></p>
+
+  <h2>Gap 5 — Observability</h2>
+  <p><!-- TODO(Rp): Expand -- Cloud Logging, structured logs, alerting on pipeline lag --></p>
+
+</section>
+</article>
+
+</main>
+
+<footer>
+  <div class="footer-nav">
+    <a href="../index.html">Home</a>
+    <a href="../research.html">Research</a>
+    <a href="../pipelines.html">Engineering</a>
+    <a href="../teaching.html">Teaching</a>
+    <a href="../contact.html">Contact</a>
+  </div>
+  <div class="footer-links">
+    <a href="index.html">← All Notes</a>
+    <a href="../feed.xml">RSS Feed</a>
+  </div>
+  <div class="footer-copy">© 2026 Rickey Patel · Penn State University</div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>
