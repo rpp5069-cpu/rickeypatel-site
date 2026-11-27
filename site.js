@@ -430,6 +430,74 @@ var I18N = {
   }
 };
 
+// ── Skill-demand chart (research page) ──────────────────────────────────
+(function () {
+  document.addEventListener('DOMContentLoaded', function () {
+    var wrap = document.getElementById('skills-chart');
+    if (!wrap) return;
+
+    fetch('../data/skills_by_domain.json')
+      .then(function (r) { return r.json(); })
+      .catch(function () { return null; })
+      .then(function (data) {
+        // Show nothing if data is null, empty, or has no rows
+        if (!data || !data.rows || !data.rows.length) return;
+        wrap.removeAttribute('hidden');
+        renderSkillsChart(data);
+      });
+
+    function renderSkillsChart(data) {
+      var domains = data.domains || [];
+      var rows    = data.rows   || [];
+      var controlEl = document.getElementById('skills-chart-controls');
+      var svgEl     = document.getElementById('skills-chart-svg');
+      var activeDomain = domains[0] || null;
+
+      // Build filter buttons
+      domains.forEach(function (d) {
+        var btn = document.createElement('button');
+        btn.className = 'chart-filter-btn' + (d === activeDomain ? ' active' : '');
+        btn.textContent = d;
+        btn.addEventListener('click', function () {
+          activeDomain = d;
+          document.querySelectorAll('.chart-filter-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          draw();
+        });
+        controlEl.appendChild(btn);
+      });
+
+      function draw() {
+        var filtered = rows.filter(function (r) { return r.domain === activeDomain; });
+        if (!filtered.length) { svgEl.innerHTML = ''; return; }
+
+        var W = 560, H = 180, padL = 36, padB = 28, padT = 10, padR = 10;
+        var periods = filtered.map(function (r) { return r.period; });
+        var values  = filtered.map(function (r) { return r.value; });
+        var maxVal  = Math.max.apply(null, values) || 1;
+        var xStep   = (W - padL - padR) / Math.max(periods.length - 1, 1);
+        var yScale  = (H - padT - padB) / maxVal;
+
+        var pts = values.map(function (v, i) {
+          return [(padL + i * xStep).toFixed(1), (H - padB - v * yScale).toFixed(1)];
+        });
+        var polyline = pts.map(function (p) { return p.join(','); }).join(' ');
+
+        var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" aria-label="Skill demand over time for ' + activeDomain + '">';
+        svg += '<polyline points="' + polyline + '" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>';
+        pts.forEach(function (p, i) {
+          svg += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.5" fill="var(--accent)"/>';
+          svg += '<text x="' + p[0] + '" y="' + (H - 6) + '" font-size="9" fill="var(--fg-muted)" text-anchor="middle" font-family="var(--sans)">' + (periods[i] || '') + '</text>';
+        });
+        svg += '</svg>';
+        svgEl.innerHTML = svg;
+      }
+
+      draw();
+    }
+  });
+})();
+
 // ── BibTeX cite toggle ───────────────────────────────────────────────────
 window.rpToggleCite = function (btn) {
   var pre = btn.nextElementSibling;
