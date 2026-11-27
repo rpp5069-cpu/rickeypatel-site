@@ -67,56 +67,118 @@
   <div class="project-card" id="job-pipeline">
     <p class="project-meta" data-i18n="proj1.meta"><span class="status-dot" aria-label="In production"></span>GCP Pipeline · In Production</p>
     <h3 data-i18n="proj1.h3">Job Postings Intelligence Pipeline</h3>
-    <p data-i18n="proj1.desc">A fully GCP-native pipeline collecting job postings across CS, MBA, Data Analytics, and AI domains from USAJobs and Jooble, scoring relevance, and mapping every role to O*NET 24.2 competency frameworks. Migrated from a Google Colab prototype to Cloud Run, BigQuery, and Cloud Scheduler, with a nine-phase interactive analytics dashboard and GitHub Actions auto-deploy.</p>
+    <div class="case-details">
 
-    <p class="methods-label">System Architecture</p>
-    <div class="arch-svg-wrap" aria-label="Architecture diagram: APIs → Cloud Run → Pub/Sub → Dataflow → BigQuery → Vertex AI → Dashboard">
-      <svg viewBox="0 0 680 52" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" style="min-width:480px;">
-        <defs>
-          <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-            <path d="M0,0 L6,3 L0,6 Z" fill="var(--fg-muted)"/>
-          </marker>
-        </defs>
-        <!-- nodes -->
-        <rect x="1"   y="12" width="88"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
-        <rect x="109" y="12" width="72"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
-        <rect x="201" y="12" width="60"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
-        <rect x="281" y="12" width="100" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
-        <rect x="401" y="12" width="72"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
-        <rect x="493" y="12" width="90"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
-        <rect x="603" y="12" width="76"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
-        <!-- arrows -->
-        <line x1="90"  y1="26" x2="106" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
-        <line x1="182" y1="26" x2="198" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
-        <line x1="262" y1="26" x2="278" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
-        <line x1="382" y1="26" x2="398" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
-        <line x1="474" y1="26" x2="490" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
-        <line x1="584" y1="26" x2="600" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
-        <!-- labels -->
-        <text x="45"  y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">APIs</text>
-        <text x="145" y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Cloud Run</text>
-        <text x="231" y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Pub/Sub</text>
-        <text x="331" y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Dataflow (Beam)</text>
-        <text x="437" y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">BigQuery</text>
-        <text x="538" y="27" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Vertex AI</text>
-        <text x="538" y="36" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">AutoML</text>
-        <text x="641" y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Dashboard</text>
-      </svg>
-    </div>
+      <details class="case-details">
+        <summary>Problem</summary>
+        <div><p>A fully GCP-native pipeline collecting job postings across CS, MBA, Data Analytics, and AI domains from USAJobs and Jooble, scoring relevance, and mapping every role to O*NET 24.2 competency frameworks. Migrated from a Google Colab prototype to Cloud Run, BigQuery, and Cloud Scheduler, with a nine-phase interactive analytics dashboard and GitHub Actions auto-deploy.</p></div>
+      </details>
 
-    <!-- TODO(Rp): Replace demo-slot with a real screenshot/GIF of the dashboard once available -->
-    <div class="demo-slot">
-      <strong>Screenshot Slot</strong>
-      Dashboard screenshot or screen recording GIF goes here
-    </div>
+      <details class="case-details">
+        <summary>Data</summary>
+        <div><p>Job posting data from USAJobs and Jooble APIs. Each posting is deduplicated by MD5 hash of title + organization + location (lowercased), enriched with O*NET 24.2 competency keywords across six families, and scored 0–12 for domain relevance. Historical epoch boundary: January 1, 2026.</p></div>
+      </details>
 
-    <p class="methods-label">Outcomes</p>
-    <div class="outcomes-row">
-      <div class="outcome-cell"><span class="outcome-label">Postings Collected</span><span class="outcome-val"><!-- TODO(Rp): number -->&mdash;</span></div>
-      <div class="outcome-cell"><span class="outcome-label">Runs / Week</span><span class="outcome-val"><!-- TODO(Rp): number -->&mdash;</span></div>
-      <div class="outcome-cell"><span class="outcome-label">Monthly Cost</span><span class="outcome-val"><!-- TODO(Rp): $ -->&mdash;</span></div>
-      <div class="outcome-cell"><span class="outcome-label">Run Time</span><span class="outcome-val"><!-- TODO(Rp): mins -->&mdash;</span></div>
-    </div>
+      <details class="case-details" open>
+        <summary>Architecture</summary>
+        <div>
+          <!-- Before / After diagrams: prototype → production -->
+          <div class="before-after">
+            <div class="before-after-panel">
+              <div class="before-after-label">Before — Colab Prototype</div>
+              <div class="before-after-body">
+                <!-- TODO(Rp): Fill in the Colab prototype stages once confirmed -->
+                <svg viewBox="0 0 320 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Before: Colab prototype stages" style="min-width:200px;">
+                  <defs><marker id="arr-b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--fg-muted)"/></marker></defs>
+                  <rect x="1"   y="12" width="68" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--border)" stroke-width="1"/>
+                  <rect x="89"  y="12" width="68" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--border)" stroke-width="1"/>
+                  <rect x="177" y="12" width="68" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--border)" stroke-width="1"/>
+                  <rect x="265" y="12" width="52" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--border)" stroke-width="1"/>
+                  <line x1="70"  y1="26" x2="86"  y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-b)"/>
+                  <line x1="158" y1="26" x2="174" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-b)"/>
+                  <line x1="246" y1="26" x2="262" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-b)"/>
+                  <text x="35"  y="30" font-size="8" font-family="var(--sans)" font-weight="600" fill="var(--fg-muted)" text-anchor="middle">Notebook</text>
+                  <text x="123" y="27" font-size="7.5" font-family="var(--sans)" font-weight="600" fill="var(--fg-muted)" text-anchor="middle">Manual</text>
+                  <text x="123" y="36" font-size="7.5" font-family="var(--sans)" font-weight="600" fill="var(--fg-muted)" text-anchor="middle">API calls</text>
+                  <text x="211" y="27" font-size="7.5" font-family="var(--sans)" font-weight="600" fill="var(--fg-muted)" text-anchor="middle">CSV</text>
+                  <text x="211" y="36" font-size="7.5" font-family="var(--sans)" font-weight="600" fill="var(--fg-muted)" text-anchor="middle">Export</text>
+                  <text x="291" y="30" font-size="8" font-family="var(--sans)" font-weight="600" fill="var(--fg-muted)" text-anchor="middle">Sheets</text>
+                </svg>
+              </div>
+            </div>
+            <div class="before-after-panel">
+              <div class="before-after-label">After — Production GCP</div>
+              <div class="before-after-body">
+                <div class="arch-svg-wrap" aria-label="Architecture diagram: APIs → Cloud Run → Pub/Sub → Dataflow → BigQuery → Vertex AI → Dashboard">
+                  <svg viewBox="0 0 680 52" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" style="min-width:480px;">
+                    <defs>
+                      <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                        <path d="M0,0 L6,3 L0,6 Z" fill="var(--fg-muted)"/>
+                      </marker>
+                    </defs>
+                    <rect x="1"   y="12" width="88"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+                    <rect x="109" y="12" width="72"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+                    <rect x="201" y="12" width="60"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+                    <rect x="281" y="12" width="100" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+                    <rect x="401" y="12" width="72"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+                    <rect x="493" y="12" width="90"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+                    <rect x="603" y="12" width="76"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+                    <line x1="90"  y1="26" x2="106" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
+                    <line x1="182" y1="26" x2="198" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
+                    <line x1="262" y1="26" x2="278" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
+                    <line x1="382" y1="26" x2="398" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
+                    <line x1="474" y1="26" x2="490" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
+                    <line x1="584" y1="26" x2="600" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
+                    <text x="45"  y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">APIs</text>
+                    <text x="145" y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Cloud Run</text>
+                    <text x="231" y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Pub/Sub</text>
+                    <text x="331" y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Dataflow (Beam)</text>
+                    <text x="437" y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">BigQuery</text>
+                    <text x="538" y="27" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Vertex AI</text>
+                    <text x="538" y="36" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">AutoML</text>
+                    <text x="641" y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Dashboard</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="case-details">
+        <summary>Demo</summary>
+        <div>
+          <!-- TODO(Rp): Replace demo-slot with a real screenshot/GIF of the dashboard once available -->
+          <div class="demo-slot">
+            <strong>Screenshot Slot</strong>
+            Dashboard screenshot or screen recording GIF goes here
+          </div>
+        </div>
+      </details>
+
+      <details class="case-details">
+        <summary>Results</summary>
+        <div>
+          <p class="methods-label" style="margin:0 0 0.5rem;">Outcomes</p>
+          <div class="outcomes-row">
+            <div class="outcome-cell"><span class="outcome-label">Postings Collected</span><span class="outcome-val"><!-- TODO(Rp): number -->&mdash;</span></div>
+            <div class="outcome-cell"><span class="outcome-label">Runs / Week</span><span class="outcome-val"><!-- TODO(Rp): number -->&mdash;</span></div>
+            <div class="outcome-cell"><span class="outcome-label">Monthly Cost</span><span class="outcome-val"><!-- TODO(Rp): $ -->&mdash;</span></div>
+            <div class="outcome-cell"><span class="outcome-label">Run Time</span><span class="outcome-val"><!-- TODO(Rp): mins -->&mdash;</span></div>
+          </div>
+          <!-- TODO(Rp): Add key quantitative results (classifier accuracy, latency, throughput) -->
+        </div>
+      </details>
+
+      <details class="case-details">
+        <summary>What I'd change</summary>
+        <div>
+          <!-- TODO(Rp): Honest retrospective — what would you redesign or do differently? -->
+          <p>&mdash;</p>
+        </div>
+      </details>
+
+    </div><!-- /.case-details wrapper -->
 
     <div class="project-links" style="margin-top:1rem;">
       <a class="project-link" href="https://github.com/rpp5069-cpu/job-pipeline" target="_blank" rel="noopener">
@@ -140,9 +202,22 @@
   <div class="project-card" id="rjld">
     <p class="project-meta" data-i18n="proj2.meta"><span class="status-dot" aria-label="In production"></span>Independent Research · 2024 – Present</p>
     <h3 data-i18n="proj2.h3">Religious Job Listings Dataset (RJLD)</h3>
-    <p data-i18n="proj2.desc">A multi-source pipeline integrating IRS, Census, USDA, and SerpAPI data to track digital labor market participation among chaplains, pastors, clergy, and related roles. Features a fine-tuned RoBERTa multi-label classifier (four thematic labels: community_service, campus_ministry, spiritual_care, digital_facilitation) with an inter-annotator agreement gate (Cohen's κ ≥ 0.6) before model training.</p>
+    <div class="case-details">
 
-    <p class="methods-label">System Architecture</p>
+      <details class="case-details">
+        <summary>Problem</summary>
+        <div><p>A multi-source pipeline integrating IRS, Census, USDA, and SerpAPI data to track digital labor market participation among chaplains, pastors, clergy, and related roles. Features a fine-tuned RoBERTa multi-label classifier (four thematic labels: community_service, campus_ministry, spiritual_care, digital_facilitation) with an inter-annotator agreement gate (Cohen's κ ≥ 0.6) before model training.</p></div>
+      </details>
+
+      <details class="case-details">
+        <summary>Data</summary>
+        <div><p>IRS, U.S. Census, USDA, and SerpAPI data covering spiritual-facilitation postings across 27 U.S. states. Annotated with four thematic labels; inter-annotator agreement (Cohen's κ ≥ 0.6 per label) gates model training. Deduplication uses the same MD5 key as the GCP pipeline.</p></div>
+      </details>
+
+      <details class="case-details" open>
+        <summary>Architecture</summary>
+        <div>
+    <p class="methods-label" style="margin:0 0 0.5rem;">System Architecture</p>
     <div class="arch-svg-wrap" aria-label="Architecture diagram: Sources → Cloud Run → Pub/Sub → Dataflow → BigQuery → Annotation Gate → RoBERTa → Vertex AI">
       <svg viewBox="0 0 760 52" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" style="min-width:540px;">
         <defs>
@@ -173,20 +248,43 @@
         <text x="677" y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Vertex AI</text>
       </svg>
     </div>
+        </div>
+      </details>
 
-    <!-- TODO(Rp): Replace demo-slot with a real screenshot/GIF of the RJLD dashboard once available -->
-    <div class="demo-slot">
-      <strong>Screenshot Slot</strong>
-      Dashboard screenshot or screen recording GIF goes here
-    </div>
+      <details class="case-details">
+        <summary>Demo</summary>
+        <div>
+          <!-- TODO(Rp): Replace demo-slot with a real screenshot/GIF of the RJLD dashboard once available -->
+          <div class="demo-slot">
+            <strong>Screenshot Slot</strong>
+            Dashboard screenshot or screen recording GIF goes here
+          </div>
+        </div>
+      </details>
 
-    <p class="methods-label">Outcomes</p>
-    <div class="outcomes-row">
-      <div class="outcome-cell"><span class="outcome-label">Postings Collected</span><span class="outcome-val"><!-- TODO(Rp): number -->&mdash;</span></div>
-      <div class="outcome-cell"><span class="outcome-label">States Covered</span><span class="outcome-val">27</span></div>
-      <div class="outcome-cell"><span class="outcome-label">Monthly Cost</span><span class="outcome-val"><!-- TODO(Rp): $ -->&mdash;</span></div>
-      <div class="outcome-cell"><span class="outcome-label">IAA κ</span><span class="outcome-val">≥ 0.6</span></div>
-    </div>
+      <details class="case-details">
+        <summary>Results</summary>
+        <div>
+          <p class="methods-label" style="margin:0 0 0.5rem;">Outcomes</p>
+          <div class="outcomes-row">
+            <div class="outcome-cell"><span class="outcome-label">Postings Collected</span><span class="outcome-val"><!-- TODO(Rp): number -->&mdash;</span></div>
+            <div class="outcome-cell"><span class="outcome-label">States Covered</span><span class="outcome-val">27</span></div>
+            <div class="outcome-cell"><span class="outcome-label">Monthly Cost</span><span class="outcome-val"><!-- TODO(Rp): $ -->&mdash;</span></div>
+            <div class="outcome-cell"><span class="outcome-label">IAA κ</span><span class="outcome-val">≥ 0.6</span></div>
+          </div>
+          <!-- TODO(Rp): Add RoBERTa F1 scores per label once training is complete -->
+        </div>
+      </details>
+
+      <details class="case-details">
+        <summary>What I'd change</summary>
+        <div>
+          <!-- TODO(Rp): Honest retrospective — what would you redesign or do differently? -->
+          <p>&mdash;</p>
+        </div>
+      </details>
+
+    </div><!-- /.case-details wrapper -->
 
     <div class="project-links" style="margin-top:1rem;">
       <a class="project-link" href="https://github.com/rpp5069-cpu/rjld-gcp" target="_blank" rel="noopener">
@@ -210,9 +308,22 @@
   <div class="project-card" id="roar">
     <p class="project-meta" data-i18n="proj3.meta">PSU ROAR HPC · SLURM</p>
     <h3 data-i18n="proj3.h3">Job Pipeline — ROAR HPC Variant</h3>
-    <p data-i18n="proj3.desc">The GCP pipeline adapted for Penn State's ROAR supercomputer cluster. Replaces every managed cloud service with a local equivalent: DuckDB for BigQuery, POSIX file queue for Pub/Sub, SLURM sbatch for Cloud Scheduler, scikit-learn RandomForest for Vertex AI AutoML, and a Streamlit dashboard for Cloud Run.</p>
+    <div class="case-details">
 
-    <p class="methods-label">GCP → ROAR Service Mapping</p>
+      <details class="case-details">
+        <summary>Problem</summary>
+        <div><p>The GCP pipeline adapted for Penn State's ROAR supercomputer cluster. Replaces every managed cloud service with a local equivalent: DuckDB for BigQuery, POSIX file queue for Pub/Sub, SLURM sbatch for Cloud Scheduler, scikit-learn RandomForest for Vertex AI AutoML, and a Streamlit dashboard for Cloud Run.</p></div>
+      </details>
+
+      <details class="case-details">
+        <summary>Data</summary>
+        <div><p>Same USAJobs and Jooble sources as the GCP variant; raw CSVs and JSON files are staged to <code>data/raw/</code> then processed into <code>data/db/feature_postings.duckdb</code>. No external API credentials required during HPC runs — data is transferred via SCP or Globus before job submission.</p></div>
+      </details>
+
+      <details class="case-details" open>
+        <summary>Architecture</summary>
+        <div>
+    <p class="methods-label" style="margin:0 0 0.5rem;">GCP → ROAR Service Mapping</p>
     <table class="compare-table">
       <thead><tr><th>Concern</th><th>GCP</th><th>ROAR HPC</th></tr></thead>
       <tbody>
@@ -223,20 +334,43 @@
         <tr><td>Dashboard</td><td>Cloud Run (static HTML)</td><td>Streamlit</td></tr>
       </tbody>
     </table>
+        </div>
+      </details>
 
-    <!-- TODO(Rp): Replace demo-slot with a real screenshot of the ROAR Streamlit dashboard once available -->
-    <div class="demo-slot">
-      <strong>Screenshot Slot</strong>
-      Streamlit dashboard screenshot goes here
-    </div>
+      <details class="case-details">
+        <summary>Demo</summary>
+        <div>
+          <!-- TODO(Rp): Replace demo-slot with a real screenshot of the ROAR Streamlit dashboard once available -->
+          <div class="demo-slot">
+            <strong>Screenshot Slot</strong>
+            Streamlit dashboard screenshot goes here
+          </div>
+        </div>
+      </details>
 
-    <p class="methods-label">Outcomes</p>
-    <div class="outcomes-row">
-      <div class="outcome-cell"><span class="outcome-label">Postings Processed</span><span class="outcome-val"><!-- TODO(Rp): number -->&mdash;</span></div>
-      <div class="outcome-cell"><span class="outcome-label">Model Accuracy</span><span class="outcome-val"><!-- TODO(Rp): % -->&mdash;</span></div>
-      <div class="outcome-cell"><span class="outcome-label">Monthly Cost</span><span class="outcome-val">$0</span></div>
-      <div class="outcome-cell"><span class="outcome-label">Run Time</span><span class="outcome-val"><!-- TODO(Rp): mins -->&mdash;</span></div>
-    </div>
+      <details class="case-details">
+        <summary>Results</summary>
+        <div>
+          <p class="methods-label" style="margin:0 0 0.5rem;">Outcomes</p>
+          <div class="outcomes-row">
+            <div class="outcome-cell"><span class="outcome-label">Postings Processed</span><span class="outcome-val"><!-- TODO(Rp): number -->&mdash;</span></div>
+            <div class="outcome-cell"><span class="outcome-label">Model Accuracy</span><span class="outcome-val"><!-- TODO(Rp): % -->&mdash;</span></div>
+            <div class="outcome-cell"><span class="outcome-label">Monthly Cost</span><span class="outcome-val">$0</span></div>
+            <div class="outcome-cell"><span class="outcome-label">Run Time</span><span class="outcome-val"><!-- TODO(Rp): mins -->&mdash;</span></div>
+          </div>
+          <!-- TODO(Rp): Add RandomForest accuracy, feature importance highlights -->
+        </div>
+      </details>
+
+      <details class="case-details">
+        <summary>What I'd change</summary>
+        <div>
+          <!-- TODO(Rp): Honest retrospective — e.g. tradeoffs of DuckDB vs. BigQuery at scale, SLURM scheduling constraints -->
+          <p>&mdash;</p>
+        </div>
+      </details>
+
+    </div><!-- /.case-details wrapper -->
 
     <div class="project-links" style="margin-top:1rem;">
       <a class="project-link" href="https://github.com/rpp5069-cpu/job-pipeline-roar" target="_blank" rel="noopener">
@@ -283,6 +417,11 @@
 <div id="rp-demo-overlay" role="dialog" aria-modal="true" aria-label="Research Dashboard Demo" onclick="if(event.target===this)rpCloseDemo()">
   <div id="rp-demo-modal">
     <div id="rp-demo-header">
+      <div class="rp-demo-dots" aria-hidden="true">
+        <span class="dot-close"></span>
+        <span class="dot-min"></span>
+        <span class="dot-max"></span>
+      </div>
       <span id="rp-demo-label">D.ENG. RESEARCH DASHBOARD</span>
       <button id="rp-demo-close" onclick="rpCloseDemo()" aria-label="Close demo">&#x2715;</button>
     </div>

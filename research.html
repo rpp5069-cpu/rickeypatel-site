@@ -68,7 +68,7 @@
     <h3 data-i18n="pillar1.h3">Macro Labor Market Shifts</h3>
     <p data-i18n="pillar1.p1">My core doctoral work examines how AI adoption changes the composition of skills that employers actually demand. Using production ETL pipelines on GCP (BigQuery, Dataflow, Cloud Storage), I collect longitudinal job posting data from USAJobs and Jooble, then apply BERTopic and LDA to extract occupational skill signals across CS, MBA, Data Analytics, and AI domains.</p>
     <p data-i18n="pillar1.p2">The central research question: as machine learning capabilities expand, which human competencies become scarcer, which become redundant, and which new hybrid skill clusters emerge? Every role is mapped to O*NET 24.2 competency frameworks to enable cross-sector, longitudinal comparisons.</p>
-    <div class="stat-callout" data-i18n="pillar1.stat">Four domains · 12 O*NET competency families · Longitudinal since 2025</div>
+    <div class="stat-callout" data-i18n="pillar1.stat">Four domains · 12 O*NET competency families · Longitudinal since 2025 · <!-- TODO(Rp): N --> postings collected</div>
     <!-- TODO(Rp): Insert skill-trend chart or competency network figure when ready -->
     <figure class="research-figure">
       <div class="research-figure-placeholder">
@@ -121,12 +121,36 @@
       <span class="tag">Kafka</span><span class="tag">Spark</span><span class="tag">Flink</span>
       <span class="tag">Power BI</span>
     </div>
+    <p style="margin-top:0.75rem;font-size:0.85rem;"><a href="https://www.nabet.us/proceedings-archive/NABET-Proceedings-2025.pdf#page=250" target="_blank" rel="noopener" style="color:var(--accent);">Read the 2025 award paper →</a></p>
+  </div>
+
+  <!-- INTERACTIVE CHART SLOT — reads from data/skills_by_domain.json; hidden when data is empty -->
+  <div id="skills-chart" class="chart-slot" hidden>
+    <h3 style="font-size:0.9rem;font-weight:600;margin:0 0 0.75rem;">Skill Demand by Domain Over Time</h3>
+    <div class="chart-controls" id="skills-chart-controls"></div>
+    <div class="chart-svg-wrap" id="skills-chart-svg"></div>
+    <p class="chart-empty" id="skills-chart-empty" hidden>No data available yet.</p>
   </div>
 </section>
 
 <!-- PUBLICATIONS -->
+
 <section id="publications">
   <h2 data-i18n="pubindex.h2">Publications</h2>
+
+  <!-- Profiles row — hidden until hrefs are filled in -->
+  <!-- TODO(Rp): Add Google Scholar and ORCID profile URLs, then remove the `hidden` attribute from #profile-links -->
+  <div class="profile-links" id="profile-links" hidden>
+    <a class="profile-link" href="" id="scholar-link" target="_blank" rel="noopener" hidden>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
+      Google Scholar
+    </a>
+    <a class="profile-link" href="" id="orcid-link" target="_blank" rel="noopener" hidden>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 3.816-2.603 3.816-3.722 0-2.184-1.284-3.722-3.797-3.722h-2.316z"/></svg>
+      ORCID
+    </a>
+  </div>
+
   <div class="pub-list">
 
     <div class="pub-item">
@@ -201,10 +225,33 @@
   note      = {Best Paper Award},
   url       = {https://www.nabet.us/proceedings-archive/NABET-Proceedings-2025.pdf}
 }</pre>
+        <!-- Endorsement / award citation pull-quote — hidden until text is provided -->
+        <!-- TODO(Rp): Add the NABET award citation or a reviewer endorsement quote + attribution, then remove `hidden` -->
+        <div class="pull-quote" hidden id="award-endorsement">
+          <blockquote><!-- TODO(Rp): Award citation or endorsement quote --></blockquote>
+          <cite><!-- TODO(Rp): Attribution — e.g. "NABET 2025 Best Paper Award citation" --></cite>
+        </div>
       </div>
     </div>
 
   </div>
+
+  <!-- In Preparation — hidden until entries are ready to disclose -->
+  <!-- TODO(Rp): Fill in one or more in-prep entries below, then remove `hidden` from this group -->
+  <div hidden id="in-prep-group">
+    <h3 style="font-size:0.9rem;font-weight:700;margin:1.5rem 0 0.75rem;letter-spacing:0.05em;text-transform:uppercase;color:var(--fg-muted);">In Preparation</h3>
+    <div class="pub-list">
+      <div class="pub-item">
+        <div class="pub-year"><!-- TODO(Rp): year --></div>
+        <div class="pub-body">
+          <h3><!-- TODO(Rp): paper title --></h3>
+          <p><!-- TODO(Rp): venue or journal --></p>
+          <span class="pub-badge pub-badge-forthcoming">In Preparation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </section>
 
 </main>
