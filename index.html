@@ -44,22 +44,27 @@
 <div id="google_translate_element" style="display:none"></div>
 <div class="nav-inner">
   <a class="nav-brand" href="index.html"><img src="avatar.jpg" class="nav-avatar" alt="Rickey Patel" width="32" height="32" loading="eager"><span class="nav-name">Rickey Patel</span></a>
-  <ul class="nav-links">
-    <li><a href="research.html"  data-i18n="nav.research">Research</a></li>
-    <li><a href="pipelines.html" data-i18n="nav.engineering">Engineering</a></li>
-    <li><a href="teaching.html"  data-i18n="nav.teaching">Teaching</a></li>
-    <li><a href="contact.html"   data-i18n="nav.contact">Contact</a></li>
-  </ul>
-  <div class="nav-controls">
-    <div class="lang-switcher" role="group" aria-label="Language">
-      <button class="lang-btn active" id="lang-en" onclick="setLang('en')" aria-pressed="true">EN</button>
-      <button class="lang-btn" id="lang-gu" onclick="setLang('gu')" aria-pressed="false">ગુ</button>
-      <button class="lang-btn" id="lang-hi" onclick="setLang('hi')" aria-pressed="false">हि</button>
+  <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu" onclick="toggleNav()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div class="nav-collapsible" id="nav-menu">
+    <ul class="nav-links">
+      <li><a href="research.html"  data-i18n="nav.research">Research</a></li>
+      <li><a href="pipelines.html" data-i18n="nav.engineering">Engineering</a></li>
+      <li><a href="teaching.html"  data-i18n="nav.teaching">Teaching</a></li>
+      <li><a href="contact.html"   data-i18n="nav.contact">Contact</a></li>
+    </ul>
+    <div class="nav-controls">
+      <div class="lang-switcher" role="group" aria-label="Language">
+        <button class="lang-btn active" id="lang-en" onclick="setLang('en')" aria-pressed="true">EN</button>
+        <button class="lang-btn" id="lang-gu" onclick="setLang('gu')" aria-pressed="false">ગુ</button>
+        <button class="lang-btn" id="lang-hi" onclick="setLang('hi')" aria-pressed="false">हि</button>
+      </div>
+      <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg id="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="icon-sun"  width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
     </div>
-    <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
-      <svg id="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      <svg id="icon-sun"  width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-    </button>
   </div>
 </div>
 </nav>
@@ -96,6 +101,7 @@
     </a>
   </div>
   </div>
+  <!-- TODO(Rp): Add headshot@2x.webp and srcset="avatar.webp 1x, headshot@2x.webp 2x" once WebP exports are available -->
   <img src="avatar.jpg" class="hero-avatar" alt="Rickey Patel" width="180" height="180" loading="eager">
 </section>
 
@@ -149,28 +155,52 @@
 
   <div class="feat-grid">
     <div class="feat-card" data-tags="GCP,BigQuery,Dataflow,Vertex AI,Kafka,NLP,BERTopic,Python,Spark">
-      <p class="feat-card-meta">GCP Pipeline · In Production</p>
-      <h3>Job Postings Intelligence Pipeline</h3>
-      <p>GCP-native pipeline: USAJobs + Jooble → Cloud Run → Pub/Sub → Dataflow → BigQuery → Vertex AI AutoML. O*NET 24.2 competency mapping across CS, MBA, Data Analytics, and AI domains.</p>
-      <a class="feat-card-link" href="pipelines.html#job-pipeline">View engineering details →</a>
+      <div class="feat-card-inner">
+        <!-- TODO(Rp): Replace feat-thumb with actual screenshot thumbnail (88×66 PNG/WebP) -->
+        <div class="feat-thumb" aria-hidden="true">GCP<br>Pipeline</div>
+        <div class="feat-card-body">
+          <p class="feat-card-meta"><span class="status-dot" aria-label="In production"></span>GCP Pipeline · In Production</p>
+          <h3>Job Postings Intelligence Pipeline</h3>
+          <p>GCP-native pipeline: USAJobs + Jooble → Cloud Run → Pub/Sub → Dataflow → BigQuery → Vertex AI AutoML. O*NET 24.2 competency mapping across CS, MBA, Data Analytics, and AI domains.</p>
+          <a class="feat-card-link" href="pipelines.html#job-pipeline">View engineering details →</a>
+        </div>
+      </div>
     </div>
     <div class="feat-card" data-tags="BigQuery,Vertex AI,NLP,Deep Learning,Python,GeoPandas">
-      <p class="feat-card-meta">Independent Research · 2024 – Present</p>
-      <h3>Religious Job Listings Dataset (RJLD)</h3>
-      <p>Multi-source IRS/Census/SerpAPI pipeline for spiritual facilitation roles. Fine-tuned RoBERTa multi-label classifier with an IAA gate (κ ≥ 0.6). Key finding: r = −0.402 (p = 0.038) — lower-income states show a higher share of digital postings across 27 states.</p>
-      <a class="feat-card-link" href="pipelines.html#rjld">View engineering details →</a>
+      <div class="feat-card-inner">
+        <!-- TODO(Rp): Replace feat-thumb with actual screenshot thumbnail (88×66 PNG/WebP) -->
+        <div class="feat-thumb" aria-hidden="true">RJLD<br>Research</div>
+        <div class="feat-card-body">
+          <p class="feat-card-meta"><span class="status-dot" aria-label="In production"></span>Independent Research · 2024 – Present</p>
+          <h3>Religious Job Listings Dataset (RJLD)</h3>
+          <p>Multi-source IRS/Census/SerpAPI pipeline for spiritual facilitation roles. Fine-tuned RoBERTa multi-label classifier with an IAA gate (κ ≥ 0.6). Key finding: r = −0.402 (p = 0.038) — lower-income states show a higher share of digital postings across 27 states.</p>
+          <a class="feat-card-link" href="pipelines.html#rjld">View engineering details →</a>
+        </div>
+      </div>
     </div>
     <div class="feat-card" data-tags="DuckDB,Streamlit,Python">
-      <p class="feat-card-meta">PSU ROAR HPC · SLURM</p>
-      <h3>Job Pipeline — ROAR HPC Variant</h3>
-      <p>GCP pipeline adapted for Penn State's ROAR supercomputer: DuckDB replaces BigQuery, a Streamlit analytics dashboard replaces Cloud Run, and SLURM sbatch replaces Cloud Scheduler — full parity, zero cloud dependencies.</p>
-      <a class="feat-card-link" href="pipelines.html#roar">View engineering details →</a>
+      <div class="feat-card-inner">
+        <!-- TODO(Rp): Replace feat-thumb with actual screenshot thumbnail (88×66 PNG/WebP) -->
+        <div class="feat-thumb" aria-hidden="true">ROAR<br>HPC</div>
+        <div class="feat-card-body">
+          <p class="feat-card-meta">PSU ROAR HPC · SLURM</p>
+          <h3>Job Pipeline — ROAR HPC Variant</h3>
+          <p>GCP pipeline adapted for Penn State's ROAR supercomputer: DuckDB replaces BigQuery, a Streamlit analytics dashboard replaces Cloud Run, and SLURM sbatch replaces Cloud Scheduler — full parity, zero cloud dependencies.</p>
+          <a class="feat-card-link" href="pipelines.html#roar">View engineering details →</a>
+        </div>
+      </div>
     </div>
     <div class="feat-card" data-tags="Docker,Kafka,Spark,Python,XAI,Deep Learning,Healthcare AI">
-      <p class="feat-card-meta">Healthcare AI Curriculum Development</p>
-      <h3>Healthcare AI Capstone Curriculum</h3>
-      <p>Graduate-level capstone built around HealthRiskAI, a fictional open-source pipeline processing healthcare claims data. Clinical Stewardship rubric with mandatory fairness audits and XAI ethics-by-design at every milestone. Tech stack: Docker, Kafka, Spark, Hadoop, MongoDB, Kibana, GitHub.</p>
-      <a class="feat-card-link" href="teaching.html#healthcare-ai-capstone">View course details →</a>
+      <div class="feat-card-inner">
+        <!-- TODO(Rp): Replace feat-thumb with actual screenshot thumbnail (88×66 PNG/WebP) -->
+        <div class="feat-thumb" aria-hidden="true">AI<br>Capstone</div>
+        <div class="feat-card-body">
+          <p class="feat-card-meta">Healthcare AI Curriculum Development</p>
+          <h3>Healthcare AI Capstone Curriculum</h3>
+          <p>Graduate-level capstone built around HealthRiskAI, a fictional open-source pipeline processing healthcare claims data. Clinical Stewardship rubric with mandatory fairness audits and XAI ethics-by-design at every milestone. Tech stack: Docker, Kafka, Spark, Hadoop, MongoDB, Kibana, GitHub.</p>
+          <a class="feat-card-link" href="teaching.html#healthcare-ai-capstone">View course details →</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -225,16 +255,5 @@
 </footer>
 
 <script src="site.js"></script>
-<script>
-window.googleTranslateElementInit = function () {
-  new google.translate.TranslateElement({
-    pageLanguage: 'en',
-    includedLanguages: 'en,gu,hi',
-    layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
-    autoDisplay: false
-  }, 'google_translate_element');
-};
-</script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
