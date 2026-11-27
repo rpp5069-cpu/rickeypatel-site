@@ -447,20 +447,69 @@ window.setLang = function (lang) {
   localStorage.setItem('rp-lang', lang);
   _updateLangButtons(lang);
 
-  // Trigger Google Translate via its hidden select element
   function doTranslate() {
     var select = document.querySelector('.goog-te-combo');
     if (!select) { setTimeout(doTranslate, 300); return; }
     select.value = lang === 'en' ? '' : lang;
     select.dispatchEvent(new Event('change'));
   }
-  doTranslate();
+
+  if (lang === 'en') {
+    doTranslate();
+    return;
+  }
+
+  // Deferred load: only fetch Google Translate script on first non-English click
+  if (!window._gtLoaded) {
+    window._gtLoaded = true;
+    if (!window.googleTranslateElementInit) {
+      window.googleTranslateElementInit = function () {
+        new google.translate.TranslateElement({
+          pageLanguage: 'en',
+          includedLanguages: 'en,gu,hi',
+          layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+          autoDisplay: false
+        }, 'google_translate_element');
+      };
+    }
+    var s = document.createElement('script');
+    s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    document.head.appendChild(s);
+    setTimeout(doTranslate, 1500);
+  } else {
+    doTranslate();
+  }
 };
 
 document.addEventListener('DOMContentLoaded', function () {
   _updateLangButtons(_lang);
-  // Auto-apply saved language after Google Translate loads
-  if (_lang !== 'en') {
-    setTimeout(function () { window.setLang(_lang); }, 1200);
+});
+
+// ── Mobile nav toggle ────────────────────────────────────────────────────
+window.toggleNav = function () {
+  var menu   = document.getElementById('nav-menu');
+  var toggle = document.getElementById('nav-toggle');
+  if (!menu || !toggle) return;
+  var isOpen = menu.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+};
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') {
+    var menu   = document.getElementById('nav-menu');
+    var toggle = document.getElementById('nav-toggle');
+    if (menu && menu.classList.contains('open')) {
+      menu.classList.remove('open');
+      if (toggle) { toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open menu'); toggle.focus(); }
+    }
+  }
+});
+document.addEventListener('click', function (e) {
+  var menu   = document.getElementById('nav-menu');
+  var toggle = document.getElementById('nav-toggle');
+  var nav    = document.querySelector('nav');
+  if (menu && menu.classList.contains('open') && nav && !nav.contains(e.target)) {
+    menu.classList.remove('open');
+    if (toggle) { toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open menu'); }
   }
 });
