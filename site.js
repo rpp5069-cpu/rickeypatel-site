@@ -82,6 +82,8 @@
     if (!form) return;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      var honeypot = form.querySelector('[name="bot-field"]');
+      if (honeypot && honeypot.value) return;
       var statusEl = document.getElementById('cf-status');
       var btn = form.querySelector('[type=submit]');
       if (btn) btn.disabled = true;
@@ -151,9 +153,9 @@ var I18N = {
     'pubindex.h2':   'Publications',
     /* Pub entries */
     'pub1.h3':         'Building Trust in AI: Ethical Deployment and Regulatory Oversight in Healthcare',
-    'pub1.p':          'National Association for Business, Economics, and Technology (NABET) Annual Conference · Presenting 2026',
+    'pub1.p':          'National Association for Business, Economics, and Technology (NABET) Annual Conference',
     'pub2.h3':         'Impact and Current State of Artificial Intelligence in the Religious Market',
-    'pub2.p':          'National Association for Business, Economics, and Technology (NABET) Annual Conference · Presenting 2026',
+    'pub2.p':          'National Association for Business, Economics, and Technology (NABET) Annual Conference',
     'pub4.h3':         'Architectural Patterns and Orchestration Frameworks in Multi-Agentic AI for Healthcare',
     'pub4.p':          'New Jersey Big Data Alliance (NJBDA) Annual Symposium',
     'pub4.badge':      'Lightning Talk 2026',
@@ -163,7 +165,7 @@ var I18N = {
     'pub.award':       '🏆 Best Paper Award',
     /* Engineering page */
     'eng.page.eyebrow': 'Production Engineering',
-    'eng.page.h1':      'Pipelines & Engineering',
+    'eng.page.h1':      'Engineering',
     'eng.page.desc':    'Production-grade cloud systems for collecting, enriching, and analyzing large-scale job market data — built on GCP, Apache Beam, and Vertex AI.',
     'proj1.meta':  'GCP Pipeline · In Production',
     'proj1.h3':    'Job Postings Intelligence Pipeline',
@@ -179,15 +181,15 @@ var I18N = {
     'teach.page.eyebrow': 'Curriculum & Pedagogy',
     'teach.page.h1':      'Teaching & Pedagogy',
     'teach.page.desc':    'Graduate-level course design and ethics framework development at the intersection of AI systems and human-centered engineering.',
-    'csc894.label': 'Graduate Course · Penn State Great Valley',
-    'csc894.h3':    'CSC 894: Healthcare AI Capstone',
-    'csc894.desc':  'A graduate-level Computer Science capstone built around HealthRiskAI — a fictional application that processes healthcare claims data through a GCP pipeline. Students move through the full production arc — data ingestion, model training, deployment, and monitoring — with HIPAA compliance, equity, and clinical stewardship considerations embedded directly in the design rubric.',
+    'csc894.label': 'Graduate Course · Penn State',
+    'csc894.h3':    'Healthcare AI Capstone Curriculum',
+    'csc894.desc':  'A graduate-level Computer Science capstone built around HealthRiskAI — a fictional application processing healthcare claims data through an open-source data pipeline. Students work through the full production arc — data ingestion, model training, deployment, and monitoring — with HIPAA compliance, equity, and clinical stewardship embedded at every milestone.',
     'ethics.label': 'Ethics Framework',
     'ethics.h3':    'Clinical Stewardship & Design Equity Rubric',
-    'ethics.desc':  'Developed as part of the CSC 894 capstone, this rubric operationalizes XAI ethics-by-design. It provides structured evaluation criteria for fairness audits, model explainability, and real-time pipeline oversight — translating abstract AI ethics principles into measurable engineering deliverables.',
+    'ethics.desc':  'Developed as part of the Healthcare AI Capstone curriculum, this rubric operationalizes XAI ethics-by-design. It provides structured evaluation criteria for fairness audits, model explainability, and real-time pipeline oversight — translating abstract AI ethics principles into measurable engineering deliverables.',
     'engr.label':   'Certificate Program',
     'engr.h3':      'Engineering Leadership & Innovation Management',
-    'engr.desc':    'Currently pursuing this Graduate Certificate alongside the Doctor of Engineering program at Penn State. Focuses on translating advanced engineering execution into strategic organizational leadership — directly informing the design of the Clinical Stewardship Rubric and CSC 894 curriculum.',
+    'engr.desc':    'Currently pursuing this Graduate Certificate alongside the Doctor of Engineering program at Penn State. Focuses on translating advanced engineering execution into strategic organizational leadership — directly informing the design of the Clinical Stewardship Rubric and capstone curriculum.',
     /* Contact page */
     'contact.page.h1':   'Contact & Collaboration',
     'contact.page.desc': 'Open to research collaboration, speaking engagements, and conversations about AI, labor markets, and data engineering.',
@@ -266,7 +268,7 @@ var I18N = {
     'contact.affiliation': 'સંસ્થા',
     'contact.affiliation.val': 'The Pennsylvania State University · D.Eng. કાર્યક્રમ',
     'pillar2.p2':    'Key finding: 27 રાજ્યોમાં મહત્વની inverse correlation (r = −0.402, p = 0.038): ઓછી median household income ધરાવતા રાજ્યોમાં digital spiritual-facilitation postings નો ઊંચો હિસ્સો જોવા મળ્યો.',
-    'csc894.desc':   'GCP pipeline પર healthcare claims data process કરતી fictional HealthRiskAI application ની આસપાસ બનેલ graduate-level Computer Science capstone. Students data ingestion, model training, deployment, અને monitoring — HIPAA compliance, equity, અને clinical stewardship સાથે — ના full production arc માંથી પસાર થાય છે.',
+    'csc894.desc':   'Healthcare claims data process કરતી open-source pipeline પર આધારિત fictional HealthRiskAI application ની આસપાસ બનેલ graduate-level Computer Science capstone. Students data ingestion, model training, deployment, અને monitoring — HIPAA compliance, equity, અને clinical stewardship સાથે — ના full production arc માંથી પસાર થાય છે.',
     'contact.form.name':   'નામ',
     'contact.form.email':  'ઈ-મેઈલ',
     'contact.form.submit': 'સંદેશ મોકલો',
@@ -288,8 +290,8 @@ var I18N = {
     'proj2.desc': 'Chaplains, pastors, clergy, અને સંબંધિત roles ના digital labor market participation ટ્રૅક કરવા IRS, Census, USDA, અને SerpAPI data ને integrate કરતો multi-source pipeline. Model training પહેલા inter-annotator agreement gate (Cohen\'s κ ≥ 0.6) સાથે fine-tuned RoBERTa multi-label classifier (ચાર thematic labels) ધરાવે.',
     'proj3.meta': 'PSU ROAR HPC · SLURM',
     'proj3.desc': 'Penn State\'s ROAR supercomputer cluster માટે adapted GCP pipeline. દરેક managed cloud service ને local equivalent સાથે replace: BigQuery માટે DuckDB, Pub/Sub માટે POSIX file queue, Cloud Scheduler માટે SLURM sbatch, Vertex AI AutoML માટે scikit-learn RandomForest, Cloud Run ને Streamlit dashboard.',
-    'ethics.desc': 'CSC 894 capstone ના ભાગ રૂપે develop, આ rubric XAI ethics-by-design ને operationalize કરે. Fairness audits, model explainability, અને real-time pipeline oversight ના structured evaluation criteria provide — abstract AI ethics principles ને measurable engineering deliverables માં translate.',
-    'engr.desc': 'Penn State ના Doctor of Engineering program સાથે સાથે આ Graduate Certificate pursue કરી રહ્યો છું. Advanced engineering execution ને strategic organizational leadership માં translate કરવા પર ધ્યાન — Clinical Stewardship Rubric અને CSC 894 curriculum ડિઝાઇનને directly inform.',
+    'ethics.desc': 'Healthcare AI Capstone curriculum ના ભાગ રૂપે develop, આ rubric XAI ethics-by-design ને operationalize કરે. Fairness audits, model explainability, અને real-time pipeline oversight ના structured evaluation criteria provide — abstract AI ethics principles ને measurable engineering deliverables માં translate.',
+    'engr.desc': 'Penn State ના Doctor of Engineering program સાથે સાથે આ Graduate Certificate pursue કરી રહ્યો છું. Advanced engineering execution ને strategic organizational leadership માં translate કરવા પર ધ્યાન — Clinical Stewardship Rubric અને capstone curriculum ડિઝાઇનને directly inform.',
         'research.page.h1': 'સંશોધન અને પ્રકાશનો',
         'research.page.desc': 'AI-સંચાલિત શ્રમ બજાર પરિવર્તન પર ડૉક્ટરલ સંશોધન — મેક્રો કૌશલ્ય-માંગ ફેરફારોથી ડિજિટલ ઈક્વિટી સુધી',
         'pillar1.h3': 'મેક્રો શ્રમ બજાર ફેરફારો',
@@ -344,9 +346,9 @@ var I18N = {
     'stack.h2':   'Tech Stack',
     'news.h2':    'हालिया गतिविधि',
     'pub1.h3': 'AI में विश्वास बनाना: स्वास्थ्य सेवा में नैतिक तैनाती और नियामक देखरेख',
-    'pub1.p':  'National Association for Business, Economics, and Technology (NABET) Annual Conference · 2026 में प्रस्तुत',
+    'pub1.p':  'National Association for Business, Economics, and Technology (NABET) Annual Conference',
     'pub2.h3': 'धार्मिक बाजार में कृत्रिम बुद्धि की वर्तमान स्थिति और प्रभाव',
-    'pub2.p':  'National Association for Business, Economics, and Technology (NABET) Annual Conference · 2026 में प्रस्तुत',
+    'pub2.p':  'National Association for Business, Economics, and Technology (NABET) Annual Conference',
     'pub4.h3': 'स्वास्थ्य सेवा में Multi-Agentic AI के आर्किटेक्चरल पैटर्न और ऑर्केस्ट्रेशन फ्रेमवर्क',
     'pub4.p':  'New Jersey Big Data Alliance (NJBDA) Annual Symposium',
     'pub4.badge':      'Lightning Talk 2026',
@@ -366,7 +368,7 @@ var I18N = {
     'contact.affiliation': 'संस्था',
     'contact.affiliation.val': 'The Pennsylvania State University · D.Eng. कार्यक्रम',
     'pillar2.p2':    'Key finding: 27 राज्यों में महत्वपूर्ण inverse correlation (r = −0.402, p = 0.038): कम median household income वाले राज्यों में digital spiritual-facilitation postings का उच्च अनुपात देखा गया।',
-    'csc894.desc':   'GCP pipeline पर healthcare claims data process करने वाले काल्पनिक HealthRiskAI application के इर्द-गिर्द बना graduate-level Computer Science capstone। Students HIPAA compliance, equity, और clinical stewardship के साथ — data ingestion, model training, deployment, और monitoring के पूरे production arc से गुज़रते हैं।',
+    'csc894.desc':   'Healthcare claims data process करने वाले open-source pipeline पर आधारित काल्पनिक HealthRiskAI application के इर्द-गिर्द बना graduate-level Computer Science capstone। Students HIPAA compliance, equity, और clinical stewardship के साथ — data ingestion, model training, deployment, और monitoring के पूरे production arc से गुज़रते हैं।',
     'contact.form.name':   'नाम',
     'contact.form.email':  'ईमेल',
     'contact.form.submit': 'संदेश भेजें',
@@ -388,8 +390,8 @@ var I18N = {
     'proj2.desc': 'Chaplains, pastors, clergy, और संबंधित roles की digital labor market participation track करने के लिए IRS, Census, USDA, और SerpAPI data को integrate करने वाला multi-source pipeline। Model training से पहले inter-annotator agreement gate (Cohen\'s κ ≥ 0.6) के साथ fine-tuned RoBERTa multi-label classifier (चार thematic labels) शामिल।',
     'proj3.meta': 'PSU ROAR HPC · SLURM',
     'proj3.desc': 'Penn State\'s ROAR supercomputer cluster के लिए adapted GCP pipeline। हर managed cloud service को local equivalent से replace: BigQuery के लिए DuckDB, Pub/Sub के लिए POSIX file queue, Cloud Scheduler के लिए SLURM sbatch, Vertex AI AutoML के लिए scikit-learn RandomForest, Cloud Run के लिए Streamlit dashboard।',
-    'ethics.desc': 'CSC 894 capstone के हिस्से के रूप में developed, यह rubric XAI ethics-by-design को operationalize करता है। Fairness audits, model explainability, और real-time pipeline oversight के लिए structured evaluation criteria — abstract AI ethics principles को measurable engineering deliverables में translate करता है।',
-    'engr.desc': 'Penn State के Doctor of Engineering program के साथ-साथ यह Graduate Certificate pursue कर रहा हूँ। Advanced engineering execution को strategic organizational leadership में translate करने पर focus — Clinical Stewardship Rubric और CSC 894 curriculum design को directly inform करता है।',
+    'ethics.desc': 'Healthcare AI Capstone curriculum के हिस्से के रूप में developed, यह rubric XAI ethics-by-design को operationalize करता है। Fairness audits, model explainability, और real-time pipeline oversight के लिए structured evaluation criteria — abstract AI ethics principles को measurable engineering deliverables में translate करता है।',
+    'engr.desc': 'Penn State के Doctor of Engineering program के साथ-साथ यह Graduate Certificate pursue कर रहा हूँ। Advanced engineering execution को strategic organizational leadership में translate करने पर focus — Clinical Stewardship Rubric और capstone curriculum design को directly inform करता है।',
         'research.page.h1': 'शोध और प्रकाशन',
         'research.page.desc': 'AI-संचालित श्रम बाज़ार परिवर्तन पर डॉक्टरल शोध — मैक्रो कौशल-मांग बदलावों से डिजिटल इक्विटी तक',
         'pillar1.h3': 'मैक्रो श्रम बाज़ार बदलाव',

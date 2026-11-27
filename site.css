@@ -337,9 +337,16 @@ p:last-child { margin-bottom:0; }
 footer {
   max-width:700px; margin-inline:auto; padding-block:2rem;
   font-size:0.78rem; color:var(--fg-muted);
-  display:flex; justify-content:space-between; align-items:center;
-  gap:1rem; flex-wrap:wrap;
+  display:flex; flex-direction:column; gap:0.6rem;
+  border-top:1px solid var(--border);
 }
+.footer-nav { display:flex; flex-wrap:wrap; gap:0.25rem 1rem; }
+.footer-nav a { color:var(--fg-muted); text-decoration:none; transition:color .15s; }
+.footer-nav a:hover { color:var(--fg); }
+.footer-links { display:flex; flex-wrap:wrap; gap:0.25rem 1rem; }
+.footer-links a { color:var(--accent); text-decoration:none; }
+.footer-links a:hover { text-decoration:underline; }
+.footer-copy { color:var(--fg-muted); }
 
 /* ── Responsive ── */
 @media (max-width:520px) {
