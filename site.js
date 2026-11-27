@@ -430,6 +430,15 @@ var I18N = {
   }
 };
 
+// ── BibTeX cite toggle ───────────────────────────────────────────────────
+window.rpToggleCite = function (btn) {
+  var pre = btn.nextElementSibling;
+  if (!pre || pre.tagName !== 'PRE') return;
+  var isOpen = pre.hasAttribute('hidden');
+  if (isOpen) { pre.removeAttribute('hidden'); btn.setAttribute('aria-expanded', 'true'); btn.textContent = 'Hide BibTeX'; }
+  else         { pre.setAttribute('hidden', '');  btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'BibTeX'; }
+};
+
 // ── Language switching ────────────────────────────────────────────────────
 var _lang = localStorage.getItem('rp-lang') || 'en';
 

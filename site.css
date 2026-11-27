@@ -373,6 +373,22 @@ footer {
 body                                 { top: 0 !important; }
 .goog-te-gadget                      { display: none !important; }
 
+/* ── BibTeX cite toggle ── */
+.cite-toggle {
+  display:inline-flex; align-items:center; margin-top:0.4rem;
+  background:none; border:1px solid var(--border); border-radius:3px;
+  color:var(--fg-muted); font-size:0.72rem; font-weight:600; letter-spacing:0.05em;
+  padding:0.2rem 0.5rem; cursor:pointer; font-family:var(--sans);
+  transition:background .15s, color .15s;
+}
+.cite-toggle:hover { background:var(--accent-pale); color:var(--fg); }
+.cite-block {
+  font-size:0.78rem; font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace;
+  background:var(--accent-pale); border:1px solid var(--border); border-radius:4px;
+  padding:0.75rem 1rem; margin-top:0.5rem; overflow-x:auto; color:var(--fg);
+  line-height:1.6; white-space:pre; tab-size:2;
+}
+
 /* ── Mobile nav ── */
 .nav-toggle {
   display:none; background:none; border:1px solid var(--border); border-radius:4px;
