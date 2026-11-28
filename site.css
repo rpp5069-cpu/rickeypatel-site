@@ -238,6 +238,15 @@ p:last-child { margin-bottom:0; }
 .stack-tag:hover          { border-color:var(--accent); }
 .stack-tag.active         { background:var(--accent); color:#fff; border-color:var(--accent); }
 
+/* Stack filter groups */
+.stack-filter-wrap { margin-bottom:2rem; }
+.stack-tag-all { margin-bottom:0.65rem; }
+.stack-group { display:flex; flex-wrap:wrap; gap:0.35rem; align-items:center; margin-bottom:0.55rem; }
+.stack-group-label { display:block; width:100%; font-size:0.69rem; color:var(--fg-muted); text-transform:uppercase; letter-spacing:0.07em; font-weight:600; margin-bottom:0.15rem; }
+
+/* Abbreviation tooltips */
+abbr[title] { text-decoration:underline dotted; cursor:help; }
+
 /* ── Featured cards (home) ── */
 .feat-grid { display:flex; flex-direction:column; }
 .feat-card {
