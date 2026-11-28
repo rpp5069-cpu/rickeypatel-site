@@ -57,7 +57,7 @@
 <section class="page-hero" style="border-bottom:1px solid var(--border);">
   <span class="eyebrow">Production Engineering</span>
   <h1>Engineering</h1>
-  <p>Engineering work behind my D.Eng. praxis and research projects — from the <span class="notranslate" translate="no">HARVEST-AI</span> diagnostic-desert analysis running in <span class="notranslate" translate="no">Google Colab</span>, to production <span class="notranslate" translate="no">GCP</span> pipelines for job market analytics built on <span class="notranslate" translate="no">Apache Beam</span>, <span class="notranslate" translate="no">Vertex AI</span>, and open federal datasets.</p>
+  <p>Data pipelines for public health research and job market analytics.</p>
 </section>
 
 <!-- PROJECTS -->
@@ -154,7 +154,7 @@
 
       <details class="case-details">
         <summary>Data</summary>
-        <div><p>Job posting data from <span class="notranslate" translate="no">USAJobs</span> and Jooble APIs. Each posting is deduplicated by SHA-1 hash of title + organization + location (lowercased), enriched with <span class="notranslate" translate="no">O*NET</span> 24.2 competency keywords across 12 competency families, and scored 0–12 for domain relevance. Historical epoch boundary: January 1, 2026.</p></div>
+        <div><p>Job posting data from <span class="notranslate" translate="no">USAJobs</span> and Jooble APIs. Each posting is deduplicated by the first 12 hex characters of a SHA-1 hash of title + company + location (<code>make_hash()</code>), enriched with <span class="notranslate" translate="no">O*NET</span> 24.2 competency keywords across 12 competency families, and scored 0–12 for domain relevance. Historical epoch boundary: January 1, 2026.</p></div>
       </details>
 
       <details class="case-details" open>
