@@ -71,12 +71,12 @@
 
     <details class="case-details" open>
       <summary>Problem</summary>
-      <div><p>Identifying census tracts where high chronic disease burden meets a shortage of primary care — the places I call diagnostic deserts. A diagnostic desert is a tract in the top quartile of burden (average prevalence of diabetes, heart disease, <span class="notranslate" translate="no">COPD</span>, asthma, depression, and stroke) in a non-metro county with an active primary-care <span class="notranslate" translate="no">HRSA HPSA</span> designation. <span class="notranslate" translate="no">HRSA</span> designates shortage areas; the <span class="notranslate" translate="no">AHRQ</span> Social Determinants of Health Database supplies the social-factor predictors. Everything runs on publicly available data.</p></div>
+      <div><p>Identifying census tracts where high chronic disease burden meets a shortage of primary care — the places I call diagnostic deserts. A diagnostic desert is a tract in the top quartile of burden (average prevalence of diabetes, heart disease, chronic obstructive pulmonary disease (<abbr class="notranslate" translate="no" title="chronic obstructive pulmonary disease">COPD</abbr>), asthma, depression, and stroke) in a non-metro county with an active primary-care Health Resources and Services Administration (<abbr class="notranslate" translate="no" title="Health Resources and Services Administration">HRSA</abbr>) Health Professional Shortage Area (<abbr class="notranslate" translate="no" title="Health Professional Shortage Area">HPSA</abbr>) designation. <abbr class="notranslate" translate="no" title="Health Resources and Services Administration">HRSA</abbr> designates shortage areas; the Agency for Healthcare Research and Quality (<abbr class="notranslate" translate="no" title="Agency for Healthcare Research and Quality">AHRQ</abbr>) Social Determinants of Health Database supplies the social-factor predictors. Everything runs on publicly available data.</p></div>
     </details>
 
     <details class="case-details">
       <summary>Data</summary>
-      <div><p><span class="notranslate" translate="no">CDC PLACES</span> 2024 (tract-level chronic disease prevalence), <span class="notranslate" translate="no">AHRQ</span> Social Determinants of Health Database (poverty, food access, insurance, employment), <span class="notranslate" translate="no">HRSA HPSA</span> designations (primary-care shortage areas), and <span class="notranslate" translate="no">ACS</span> 5-year 2022 — all joined on tract <span class="notranslate" translate="no">GEOID</span>. Runs in <span class="notranslate" translate="no">Google Colab</span> (Python, pandas). Kentucky and Pennsylvania are excluded: no tract-level <span class="notranslate" translate="no">CDC PLACES</span> estimates for those states.</p></div>
+      <div><p>Centers for Disease Control and Prevention, PLACES: Local Data for Better Health (<abbr class="notranslate" translate="no" title="Centers for Disease Control and Prevention, PLACES: Local Data for Better Health">CDC PLACES</abbr>) 2024 (tract-level chronic disease prevalence), <abbr class="notranslate" translate="no" title="Agency for Healthcare Research and Quality">AHRQ</abbr> Social Determinants of Health Database (poverty, food access, insurance, employment), <abbr class="notranslate" translate="no" title="Health Resources and Services Administration">HRSA</abbr> <abbr class="notranslate" translate="no" title="Health Professional Shortage Area">HPSA</abbr> designations (primary-care shortage areas), and American Community Survey (<abbr class="notranslate" translate="no" title="American Community Survey">ACS</abbr>) 5-year 2022 — all joined on tract geographic identifier (<abbr class="notranslate" translate="no" title="geographic identifier">GEOID</abbr>). Runs in <span class="notranslate" translate="no">Google Colab</span> (Python, pandas). Kentucky and Pennsylvania are excluded: no tract-level <abbr class="notranslate" translate="no" title="Centers for Disease Control and Prevention, PLACES: Local Data for Better Health">CDC PLACES</abbr> estimates for those states.</p></div>
     </details>
 
     <details class="case-details">
@@ -136,8 +136,8 @@
     </details>
 
     <div class="tags" style="margin-top:1rem;">
-      <span class="tag notranslate" translate="no">CDC PLACES</span><span class="tag notranslate" translate="no">AHRQ</span><span class="tag notranslate" translate="no">HRSA</span>
-      <span class="tag notranslate" translate="no">Census Tract</span><span class="tag notranslate" translate="no">Google Colab</span><span class="tag notranslate" translate="no">Python</span>
+      <span class="tag notranslate" translate="no" title="Centers for Disease Control and Prevention, PLACES: Local Data for Better Health">CDC PLACES</span><span class="tag notranslate" translate="no" title="Agency for Healthcare Research and Quality, Social Determinants of Health Database">AHRQ SDOH</span><span class="tag notranslate" translate="no" title="Health Resources and Services Administration">HRSA</span>
+      <span class="tag notranslate" translate="no">Python</span><span class="tag notranslate" translate="no">pandas</span><span class="tag notranslate" translate="no">GeoPandas</span><span class="tag notranslate" translate="no">Google Colab</span>
     </div>
   </div>
 
@@ -149,7 +149,7 @@
 
       <details class="case-details">
         <summary>Problem</summary>
-        <div><p>A fully <span class="notranslate" translate="no">GCP</span>-native pipeline collecting job postings across CS, MBA, Data Analytics, and AI domains from <span class="notranslate" translate="no">USAJobs</span> and Jooble, scoring relevance, and mapping every role to <span class="notranslate" translate="no">O*NET</span> 24.2 competency frameworks. Migrated from a <span class="notranslate" translate="no">Google Colab</span> prototype to <span class="notranslate" translate="no">Cloud Run</span>, <span class="notranslate" translate="no">BigQuery</span>, <span class="notranslate" translate="no">Dataflow</span>, and <span class="notranslate" translate="no">Vertex AI</span>, with a weekly <span class="notranslate" translate="no">GitHub Actions</span> schedule triggering each collection run and a nine-phase interactive analytics dashboard.</p></div>
+        <div><p>A fully Google Cloud Platform (<abbr class="notranslate" translate="no" title="Google Cloud Platform">GCP</abbr>)-native pipeline collecting job postings across CS, MBA, Data Analytics, and AI domains from <span class="notranslate" translate="no">USAJobs</span> and Jooble, scoring relevance, and mapping every role to Occupational Information Network (<abbr class="notranslate" translate="no" title="Occupational Information Network">O*NET</abbr>) 24.2 competency frameworks. Migrated from a <span class="notranslate" translate="no">Google Colab</span> prototype to <span class="notranslate" translate="no">Cloud Run</span>, <span class="notranslate" translate="no">BigQuery</span>, <span class="notranslate" translate="no">Dataflow</span>, and <span class="notranslate" translate="no">Vertex AI</span>, with a weekly <span class="notranslate" translate="no">GitHub Actions</span> schedule triggering each collection run and a nine-phase interactive analytics dashboard.</p></div>
       </details>
 
       <details class="case-details">
@@ -256,10 +256,12 @@
       </button>
     </div>
     <div class="tags" style="margin-top:0.75rem;">
+      <span class="tag notranslate" translate="no">Python</span><span class="tag notranslate" translate="no" title="Google Cloud Platform">GCP</span>
       <span class="tag notranslate" translate="no">Cloud Run</span><span class="tag notranslate" translate="no">Pub/Sub</span>
       <span class="tag notranslate" translate="no">Dataflow</span><span class="tag notranslate" translate="no">BigQuery</span>
-      <span class="tag notranslate" translate="no">Vertex AI</span><span class="tag notranslate" translate="no">Apache Beam</span>
-      <span class="tag notranslate" translate="no">O*NET 24.2</span><span class="tag notranslate" translate="no">Python</span><span class="tag notranslate" translate="no">Plotly</span>
+      <span class="tag notranslate" translate="no">Vertex AI</span><span class="tag notranslate" translate="no">GitHub Actions</span>
+      <span class="tag notranslate" translate="no" title="natural language processing">NLP</span><span class="tag notranslate" translate="no" title="topic modeling with BERT">BERTopic</span>
+      <span class="tag notranslate" translate="no" title="Occupational Information Network">O*NET</span>
     </div>
   </div>
 
@@ -271,7 +273,7 @@
 
       <details class="case-details">
         <summary>Problem</summary>
-        <div><p>A multi-source pipeline integrating IRS, Census, USDA, and SerpAPI data to track digital labor market participation among chaplains, pastors, clergy, and related roles. Features a fine-tuned RoBERTa multi-label classifier (four thematic labels: community_service, campus_ministry, spiritual_care, digital_facilitation) with an inter-annotator agreement gate (Cohen's κ ≥ 0.6) before model training.</p></div>
+        <div><p>A multi-source pipeline integrating Internal Revenue Service (<abbr class="notranslate" translate="no" title="Internal Revenue Service">IRS</abbr>), Census, U.S. Department of Agriculture (<abbr class="notranslate" translate="no" title="U.S. Department of Agriculture">USDA</abbr>), and SerpAPI data to track digital labor market participation among chaplains, pastors, clergy, and related roles. Features a fine-tuned Robustly Optimized BERT Pretraining Approach (<abbr class="notranslate" translate="no" title="Robustly Optimized BERT Pretraining Approach">RoBERTa</abbr>) multi-label classifier (four thematic labels: community_service, campus_ministry, spiritual_care, digital_facilitation) with an inter-annotator agreement (<abbr class="notranslate" translate="no" title="inter-annotator agreement">IAA</abbr>) gate (Cohen's κ ≥ 0.6) before model training.</p></div>
       </details>
 
       <details class="case-details">
@@ -343,10 +345,10 @@
       </button>
     </div>
     <div class="tags" style="margin-top:0.75rem;">
-      <span class="tag notranslate" translate="no">RoBERTa</span><span class="tag notranslate" translate="no">Vertex AI</span>
-      <span class="tag notranslate" translate="no">BigQuery</span><span class="tag notranslate" translate="no">SerpAPI</span>
-      <span class="tag notranslate" translate="no">NLP</span><span class="tag notranslate" translate="no">Cohen's κ</span>
-      <span class="tag notranslate" translate="no">GeoPandas</span><span class="tag notranslate" translate="no">Python</span>
+      <span class="tag notranslate" translate="no">Python</span><span class="tag notranslate" translate="no" title="Google Cloud Platform">GCP</span>
+      <span class="tag notranslate" translate="no">BigQuery</span><span class="tag notranslate" translate="no">Vertex AI</span>
+      <span class="tag notranslate" translate="no" title="natural language processing">NLP</span><span class="tag notranslate" translate="no" title="Robustly Optimized BERT Pretraining Approach">RoBERTa</span>
+      <span class="tag notranslate" translate="no">GeoPandas</span><span class="tag notranslate" translate="no" title="R statistical programming language">R</span>
     </div>
   </div>
 
@@ -358,7 +360,7 @@
 
       <details class="case-details">
         <summary>Problem</summary>
-        <div><p>The GCP pipeline adapted for Penn State's ROAR supercomputer cluster. Replaces every managed cloud service with a local equivalent: DuckDB for BigQuery, POSIX file queue for Pub/Sub, SLURM sbatch for Cloud Scheduler, scikit-learn RandomForest for Vertex AI AutoML, and a Streamlit dashboard for Cloud Run.</p></div>
+        <div><p>The <abbr class="notranslate" translate="no" title="Google Cloud Platform">GCP</abbr> pipeline adapted for Penn State's ROAR high-performance computing (<abbr class="notranslate" translate="no" title="high-performance computing">HPC</abbr>) cluster. Replaces every managed cloud service with a local equivalent: DuckDB for BigQuery, POSIX file queue for Pub/Sub, Simple Linux Utility for Resource Management (<abbr class="notranslate" translate="no" title="Simple Linux Utility for Resource Management">SLURM</abbr>) sbatch for Cloud Scheduler, scikit-learn RandomForest for Vertex AI AutoML, and a Streamlit dashboard for Cloud Run.</p></div>
       </details>
 
       <details class="case-details">
@@ -410,9 +412,9 @@
       </button>
     </div>
     <div class="tags" style="margin-top:0.75rem;">
-      <span class="tag notranslate" translate="no">DuckDB</span><span class="tag notranslate" translate="no">SLURM</span>
-      <span class="tag notranslate" translate="no">Streamlit</span><span class="tag notranslate" translate="no">scikit-learn</span>
-      <span class="tag notranslate" translate="no">Python</span><span class="tag notranslate" translate="no">HPC</span>
+      <span class="tag notranslate" translate="no">Python</span><span class="tag notranslate" translate="no">DuckDB</span>
+      <span class="tag notranslate" translate="no" title="Simple Linux Utility for Resource Management">SLURM</span><span class="tag notranslate" translate="no">Streamlit</span>
+      <span class="tag notranslate" translate="no">scikit-learn</span>
     </div>
   </div>
 

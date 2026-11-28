@@ -56,19 +56,35 @@
 (function () {
   document.addEventListener('DOMContentLoaded', function () {
     var filterTags = document.querySelectorAll('.stack-tag[data-filter]');
-    if (!filterTags.length) return;
+    var allTag = document.querySelector('.stack-tag-all');
+    if (!filterTags.length && !allTag) return;
+
+    function showAll() {
+      filterTags.forEach(function (t) { t.classList.remove('active'); });
+      if (allTag) allTag.classList.add('active');
+      document.querySelectorAll('.feat-card').forEach(function (card) { card.style.opacity = '1'; });
+    }
+
+    if (allTag) {
+      allTag.classList.add('active');
+      allTag.addEventListener('click', showAll);
+    }
+
     filterTags.forEach(function (tag) {
       tag.addEventListener('click', function () {
         var wasActive = tag.classList.contains('active');
+        if (allTag) allTag.classList.remove('active');
         filterTags.forEach(function (t) { t.classList.remove('active'); });
         document.querySelectorAll('.feat-card').forEach(function (card) { card.style.opacity = '1'; });
         if (!wasActive) {
           tag.classList.add('active');
-          var f = tag.dataset.filter;
+          var f = tag.dataset.filter.toLowerCase();
           document.querySelectorAll('.feat-card').forEach(function (card) {
-            var tags = (card.dataset.tags || '').split(',');
+            var tags = (card.dataset.tags || '').split(',').map(function (t) { return t.trim().toLowerCase(); });
             card.style.opacity = tags.indexOf(f) !== -1 ? '1' : '0.22';
           });
+        } else {
+          showAll();
         }
       });
     });
