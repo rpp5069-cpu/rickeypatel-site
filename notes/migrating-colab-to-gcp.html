@@ -47,25 +47,36 @@
 </section>
 
 <section>
-  <!-- TODO(Rp): Write the full article body. Outline below is a draft starting point. -->
 
-  <h2>Overview</h2>
-  <p>When I moved the Job Postings Intelligence Pipeline from a Google Colab notebook to Cloud Run + Dataflow + BigQuery, almost every assumption the notebook made turned out to be wrong in production. This note documents the five biggest gaps I hit and how I closed each one.</p>
+  <p>I started the Job Postings Intelligence Pipeline as a Colab notebook — a manual API call to USAJobs, a CSV written to Drive, a few pandas transforms. It worked fine for exploring the data. Moving it to Cloud Run + Dataflow + BigQuery was harder than I expected.</p>
 
-  <h2>Gap 1 — State and secrets</h2>
-  <p><!-- TODO(Rp): Expand -- credentials, Secret Manager, no persistent /tmp --></p>
+  <h2>What the pipeline looks like now</h2>
+  <ul>
+    <li>A GitHub Actions workflow triggers every Monday using workload identity federation — no service account keys stored in the repo.</li>
+    <li>Dataflow + BigQuery enrich and classify each posting by domain (CS, MBA, Data Analytics, AI).</li>
+    <li>26 weekly snapshots, 53,000+ unique postings collected, running under $600 per year.</li>
+  </ul>
 
-  <h2>Gap 2 — Dependency isolation</h2>
-  <p><!-- TODO(Rp): Expand -- requirements.txt vs. container image, Beam worker requirements --></p>
+  <h2>Three problems worth writing down</h2>
 
-  <h2>Gap 3 — Error handling at scale</h2>
-  <p><!-- TODO(Rp): Expand -- dead-letter queues, retry policy, partial failures in Dataflow --></p>
+  <h3>1. Dependency conflicts</h3>
+  <p>Colab masks version conflicts because it installs everything into one global environment. In a container image, pinned versions across the collector, pipeline, and Beam workers have to be consistent. I ended up with separate <code>requirements-*.txt</code> files per component and a base image that locked the shared libraries. The lesson: prototype in notebook, but plan the dependency split before writing any real pipeline code.</p>
 
-  <h2>Gap 4 — Idempotency and deduplication</h2>
-  <p><!-- TODO(Rp): Expand -- MD5 dedup key, exactly-once semantics vs. at-least-once --></p>
+  <h3>2. Pipeline ran successfully but wrote zero rows</h3>
+  <p>The Dataflow job completed with no errors and zero output. The root cause: I used <code>ReadFromText</code> on a GCS bucket that stored JSON arrays, not newline-delimited JSON. The transform received one giant string per file and silently skipped everything that failed the schema check. Fixing it meant switching to a custom source that read the whole file and expanded the array. Validate outputs, not just job status.</p>
 
-  <h2>Gap 5 — Observability</h2>
-  <p><!-- TODO(Rp): Expand -- Cloud Logging, structured logs, alerting on pipeline lag --></p>
+  <h3>3. Duplicates</h3>
+  <p>Running the collector more than once produced duplicate postings. I solved it with a staging table in BigQuery and a <code>MERGE</code> on the MD5 hash of <code>lower(title + org + location)</code>. The hash is now the dedup key across every table in the pipeline. Deduplicating where the data is easiest to compare — before it fans out into downstream tables — was much simpler than trying to deduplicate after the fact.</p>
+
+  <h2>What I would tell someone starting the same move</h2>
+  <ul>
+    <li>Prototype in the notebook, but plan for the production move early — the structural differences accumulate fast.</li>
+    <li>Validate outputs at every stage, not just job completion status.</li>
+    <li>Deduplication is easier upstream, before data fans out.</li>
+    <li>Keep secrets and environment setup out of the notebook from day one. Retrofitting workload identity federation is harder than starting with it.</li>
+  </ul>
+
+  <p>The ROAR HPC variant of this pipeline follows the same logic with different primitives — POSIX file moves instead of Pub/Sub, DuckDB instead of BigQuery — but the same lessons apply.</p>
 
 </section>
 </article>
@@ -77,6 +88,7 @@
     <a href="../index.html">Home</a>
     <a href="../research.html">Research</a>
     <a href="../pipelines.html">Engineering</a>
+    <a href="../talks.html">Talks</a>
     <a href="../teaching.html">Teaching</a>
     <a href="../contact.html">Contact</a>
   </div>
