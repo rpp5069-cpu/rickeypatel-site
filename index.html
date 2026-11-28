@@ -59,6 +59,7 @@
     <ul class="nav-links">
       <li><a href="research.html"  data-i18n="nav.research">Research</a></li>
       <li><a href="pipelines.html" data-i18n="nav.engineering">Engineering</a></li>
+      <li><a href="talks.html" data-i18n="nav.talks">Talks</a></li>
       <li><a href="teaching.html"  data-i18n="nav.teaching">Teaching</a></li>
       <li><a href="contact.html"   data-i18n="nav.contact">Contact</a></li>
     </ul>
@@ -112,8 +113,8 @@
   <p class="hero-tagline" data-i18n="hero.tagline">
     Using public health data and AI to map where diagnostic care falls short.
   </p>
-  <!-- TODO(Rp): Fill in the "Now" text — what you're currently working on (a sentence or phrase) -->
-  <p class="hero-now"><strong>Now:</strong> <!-- TODO(Rp): e.g. "Writing Pillar 1 dissertation chapter on O*NET skill trajectories" -->&mdash; <span class="hero-updated">Updated <!-- TODO(Rp): month --> 2026</span></p>
+  <!-- TODO(Rp): Fill in the "Now" text, then remove hidden -->
+  <p class="hero-now" hidden><strong>Now:</strong> <!-- TODO(Rp): current focus -->&mdash; <span class="hero-updated">Updated <!-- TODO(Rp): month --> 2026</span></p>
   <p class="hero-bio" data-i18n="hero.bio1">
     I'm a D.Eng. student at Penn State, advised by Dr. Satish M. Srinivasan. My praxis, HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets), combines public data from CDC PLACES, AHRQ and HRSA to find census tracts where high health burden meets a shortage of primary care providers, the places I call diagnostic deserts. My goal is to show where new clinics, screening programs and telehealth would reach the people who need them most.
   </p>
@@ -165,8 +166,8 @@
   </div>
 </section>
 
-<!-- ABOUT -->
-<section id="about">
+<!-- ABOUT — hidden until bio and caption are filled in -->
+<section id="about" hidden>
   <h2>About</h2>
   <div class="about-strip">
     <!-- avatar.jpg is the current photo; replace with final headshot when available -->
@@ -200,9 +201,33 @@
     <span class="stack-tag" data-filter="GeoPandas">GeoPandas</span>
     <span class="stack-tag" data-filter="Streamlit">Streamlit</span>
     <span class="stack-tag" data-filter="DuckDB">DuckDB</span>
+    <span class="stack-tag" data-filter="CDC PLACES">CDC PLACES</span>
+    <span class="stack-tag" data-filter="AHRQ">AHRQ</span>
+    <span class="stack-tag" data-filter="HRSA">HRSA</span>
+    <span class="stack-tag" data-filter="Census Tracts">Census Tracts</span>
   </div>
 
   <div class="feat-grid">
+    <div class="feat-card" data-tags="CDC PLACES,AHRQ,HRSA,Census Tracts,Python,GeoPandas">
+      <div class="feat-card-inner">
+        <div class="feat-thumb feat-thumb-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="44" height="44">
+            <!-- map pin -->
+            <circle cx="24" cy="20" r="8" stroke="var(--accent)" stroke-width="2.2" fill="var(--accent-pale)"/>
+            <path d="M24 28 C18 36 10 42 24 46 C38 42 30 36 24 28Z" stroke="var(--accent)" stroke-width="2" fill="var(--accent-pale)" stroke-linejoin="round"/>
+            <!-- cross overlay -->
+            <line x1="24" y1="17" x2="24" y2="23" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="21" y1="20" x2="27" y2="20" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="feat-card-body">
+          <p class="feat-card-meta"><span class="status-dot" aria-label="In progress"></span>D.Eng. Praxis · In Progress</p>
+          <h3>HARVEST-AI</h3>
+          <p>Merges tract-level CDC PLACES health burden data with AHRQ and HRSA primary-care shortage-area designations to rank census tracts and flag diagnostic deserts.</p>
+          <a class="feat-card-link" href="research.html#harvest-ai">View research details →</a>
+        </div>
+      </div>
+    </div>
     <div class="feat-card" data-tags="GCP,BigQuery,Dataflow,Vertex AI,Kafka,NLP,BERTopic,Python,Spark">
       <div class="feat-card-inner">
         <img src="img/thumb-job-pipeline.webp" alt="GCP job pipeline dashboard — weekly skill-demand charts and tier breakdown" width="176" height="132" loading="lazy" class="feat-thumb feat-thumb-img">
@@ -272,7 +297,7 @@
       <div class="tl-year">Nov 2026</div>
       <div class="tl-body">
         <h3>Talk · NJBDA Research Collaboration Forum 2026</h3>
-        <p>Presenting "Architectural Patterns and Orchestration Frameworks in Multi-Agentic AI for Healthcare" · November 20, 2026 · Rutgers University–Busch Campus, Piscataway, NJ</p>
+        <p>Presented "Architectural Patterns and Orchestration Frameworks in Multi-Agentic AI for Healthcare" · November 20, 2026 · Rutgers University–Busch Campus, Piscataway, NJ</p>
       </div>
     </div>
     <div class="tl-item">
@@ -306,6 +331,7 @@
     <a href="index.html">Home</a>
     <a href="research.html">Research</a>
     <a href="pipelines.html">Engineering</a>
+    <a href="talks.html">Talks</a>
     <a href="teaching.html">Teaching</a>
     <a href="contact.html">Contact</a>
   </div>

@@ -120,6 +120,7 @@ var I18N = {
     /* Nav */
     'nav.research':    'Research',
     'nav.engineering': 'Engineering',
+    'nav.talks':       'Talks',
     'nav.teaching':    'Teaching',
     'nav.contact':     'Contact',
     /* Hero */
@@ -232,6 +233,7 @@ var I18N = {
   gu: {
     'nav.research':    'સંશોધન',
     'nav.engineering': 'એન્જિનિયરિંગ',
+    'nav.talks':       'Talks',
     'nav.teaching':    'શિક્ષણ',
     'nav.contact':     'સંપર્ક',
     'hero.eyebrow':    'D.Eng. Student · Penn State University',
@@ -332,6 +334,7 @@ var I18N = {
   hi: {
     'nav.research':    'शोध',
     'nav.engineering': 'इंजीनियरिंग',
+    'nav.talks':       'Talks',
     'nav.teaching':    'शिक्षण',
     'nav.contact':     'संपर्क',
     'hero.eyebrow':    'D.Eng. Student · Penn State University',

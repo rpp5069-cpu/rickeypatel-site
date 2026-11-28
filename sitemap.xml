@@ -16,6 +16,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://rickeypatel.com/talks.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://rickeypatel.com/teaching.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

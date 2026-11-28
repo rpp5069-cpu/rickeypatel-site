@@ -32,6 +32,7 @@
     <ul class="nav-links">
       <li><a href="research.html"  class="current" data-i18n="nav.research">Research</a></li>
       <li><a href="pipelines.html" data-i18n="nav.engineering">Engineering</a></li>
+      <li><a href="talks.html" data-i18n="nav.talks">Talks</a></li>
       <li><a href="teaching.html"  data-i18n="nav.teaching">Teaching</a></li>
       <li><a href="contact.html"   data-i18n="nav.contact">Contact</a></li>
     </ul>
@@ -61,16 +62,35 @@
 
 <!-- RESEARCH PILLARS -->
 <section id="research">
-  <h2>Research Pillars</h2>
+  <h2>Research</h2>
+
+  <!-- HARVEST-AI: lead research -->
+  <div class="pillar" id="harvest-ai">
+    <span class="pillar-label">Research Pillar 1</span>
+    <h3>HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets)</h3>
+    <p>My current research is HARVEST-AI, my D.Eng. praxis. I merge tract-level health measures with federal shortage-area designations to rank communities by burden and access, then flag the tracts that fall short on both. Everything is built on publicly available data, so anyone can reproduce and extend the results.</p>
+    <!-- TODO(Rp): Add HARVEST-AI map image once available; replace figure hidden below -->
+    <figure class="research-figure" hidden>
+      <div class="research-figure-placeholder">
+        <strong style="display:block;margin-bottom:0.3rem;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;">Figure Slot</strong>
+        Choropleth or tract-level map of diagnostic deserts goes here
+      </div>
+      <figcaption>Census tracts flagged as diagnostic deserts: high health burden in a primary care shortage area. Data: CDC PLACES, AHRQ, HRSA.</figcaption>
+    </figure>
+    <div class="tags" style="margin-top:1rem;">
+      <span class="tag">CDC PLACES</span><span class="tag">AHRQ</span><span class="tag">HRSA</span>
+      <span class="tag">Census Tract</span><span class="tag">Geospatial</span><span class="tag">Python</span>
+    </div>
+  </div>
 
   <div class="pillar">
-    <span class="pillar-label" data-i18n="pillar1.label">Research Pillar 1</span>
+    <span class="pillar-label">Earlier Research</span>
     <h3 data-i18n="pillar1.h3">Macro Labor Market Shifts</h3>
-    <p data-i18n="pillar1.p1">My core doctoral work examines how AI adoption changes the composition of skills that employers actually demand. Using production ETL pipelines on GCP (BigQuery, Dataflow, Cloud Storage), I collect longitudinal job posting data from USAJobs and Jooble, then apply BERTopic and LDA to extract occupational skill signals across CS, MBA, Data Analytics, and AI domains.</p>
-    <p data-i18n="pillar1.p2">The central research question: as machine learning capabilities expand, which human competencies become scarcer, which become redundant, and which new hybrid skill clusters emerge? Every role is mapped to O*NET 24.2 competency frameworks to enable cross-sector, longitudinal comparisons.</p>
-    <div class="stat-callout" data-i18n="pillar1.stat">Four domains · 12 O*NET competency families · Longitudinal since 2025 · <!-- TODO(Rp): N --> postings collected</div>
+    <p data-i18n="pillar1.p1">Earlier work on how AI adoption changes the composition of skills that employers actually demand. Using production ETL pipelines on GCP (BigQuery, Dataflow, Cloud Storage), I collected longitudinal job posting data from USAJobs and Jooble, then applied BERTopic and LDA to extract occupational skill signals across CS, MBA, Data Analytics, and AI domains.</p>
+    <p data-i18n="pillar1.p2">The central research question: as machine learning capabilities expand, which human competencies become scarcer, which become redundant, and which new hybrid skill clusters emerge? Every role was mapped to O*NET 24.2 competency frameworks to enable cross-sector, longitudinal comparisons.</p>
+    <div class="stat-callout" data-i18n="pillar1.stat">Four domains · 12 O*NET competency families · Longitudinal since 2025 · 53,660 postings collected</div>
     <!-- TODO(Rp): Insert skill-trend chart or competency network figure when ready -->
-    <figure class="research-figure">
+    <figure class="research-figure" hidden>
       <div class="research-figure-placeholder">
         <strong style="display:block;margin-bottom:0.3rem;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;">Figure Slot</strong>
         Skill-demand trend chart or O*NET competency network goes here
@@ -85,13 +105,13 @@
   </div>
 
   <div class="pillar">
-    <span class="pillar-label" data-i18n="pillar2.label">Research Pillar 2</span>
+    <span class="pillar-label">Earlier Research</span>
     <h3 data-i18n="pillar2.h3">Digital Labor Equity &amp; Spiritual Ecosystems</h3>
-    <p data-i18n="pillar2.p1">A parallel research thread investigates structural inequities in digital labor platform access among spiritual facilitation roles — chaplains, clergy, and pastoral staff. Drawing on IRS, Census, USDA, and SerpAPI data across national, state, and metro architectures, the analysis spans 27 U.S. states.</p>
+    <p data-i18n="pillar2.p1">A research thread investigating structural inequities in digital labor platform access among spiritual facilitation roles — chaplains, clergy, and pastoral staff. Drawing on IRS, Census, USDA, and SerpAPI data across national, state, and metro architectures, the analysis spans 27 U.S. states.</p>
     <p data-i18n="pillar2.p2">Key finding: a significant inverse correlation (r = −0.402, p = 0.038) across 27 states: states with lower median household income show a higher share of digital spiritual-facilitation postings.</p>
     <div class="stat-callout" data-i18n="pillar2.stat">r = −0.402 (p = 0.038) · 27 states · IRS + Census + USDA + SerpAPI</div>
     <!-- TODO(Rp): Insert 27-state choropleth map figure when ready -->
-    <figure class="research-figure">
+    <figure class="research-figure" hidden>
       <div class="research-figure-placeholder">
         <strong style="display:block;margin-bottom:0.3rem;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;">Figure Slot</strong>
         27-state choropleth map (digital spiritual-labor postings vs. median income) goes here
@@ -102,24 +122,6 @@
       <span class="tag">OLS Regression</span><span class="tag">Moran's I</span>
       <span class="tag">GeoPandas</span><span class="tag">SerpAPI</span>
       <span class="tag">Census Data</span><span class="tag">Network Analysis</span><span class="tag">R</span>
-    </div>
-  </div>
-
-  <!-- HARVEST-AI: hidden — un-hide when ready to publish -->
-  <div class="pillar" id="harvest-ai" hidden>
-    <span class="pillar-label">D.Eng. Praxis</span>
-    <h3>HARVEST-AI</h3>
-    <p>My current research is HARVEST-AI, my D.Eng. praxis. I merge tract-level health measures with federal shortage-area designations to rank communities by burden and access, then flag the tracts that fall short on both. Everything is built on publicly available data, so anyone can reproduce and extend the results.</p>
-    <figure class="research-figure">
-      <div class="research-figure-placeholder">
-        <strong style="display:block;margin-bottom:0.3rem;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;">Figure Slot</strong>
-        Choropleth or tract-level map of diagnostic deserts goes here
-      </div>
-      <figcaption>Census tracts flagged as diagnostic deserts: high health burden in a primary care shortage area. Data: CDC PLACES, AHRQ, HRSA.</figcaption>
-    </figure>
-    <div class="tags" style="margin-top:1rem;">
-      <span class="tag">CDC PLACES</span><span class="tag">AHRQ</span><span class="tag">HRSA</span>
-      <span class="tag">Census Tract</span><span class="tag">Geospatial</span><span class="tag">Python</span>
     </div>
   </div>
 
@@ -240,21 +242,6 @@
 
   </div>
 
-  <!-- In Preparation — hidden until entries are ready to disclose -->
-  <!-- TODO(Rp): Fill in one or more in-prep entries below, then remove `hidden` from this group -->
-  <div hidden id="in-prep-group">
-    <h3 style="font-size:0.9rem;font-weight:700;margin:1.5rem 0 0.75rem;letter-spacing:0.05em;text-transform:uppercase;color:var(--fg-muted);">In Preparation</h3>
-    <div class="pub-list">
-      <div class="pub-item">
-        <div class="pub-year"><!-- TODO(Rp): year --></div>
-        <div class="pub-body">
-          <h3><!-- TODO(Rp): paper title --></h3>
-          <p><!-- TODO(Rp): venue or journal --></p>
-          <span class="pub-badge pub-badge-forthcoming">In Preparation</span>
-        </div>
-      </div>
-    </div>
-  </div>
 
 </section>
 
@@ -265,6 +252,7 @@
     <a href="index.html">Home</a>
     <a href="research.html">Research</a>
     <a href="pipelines.html">Engineering</a>
+    <a href="talks.html">Talks</a>
     <a href="teaching.html">Teaching</a>
     <a href="contact.html">Contact</a>
   </div>
