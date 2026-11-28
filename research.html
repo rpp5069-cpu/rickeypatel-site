@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -24,23 +24,23 @@
 <nav>
 <div id="google_translate_element" style="display:none"></div>
 <div class="nav-inner">
-  <a class="nav-brand" href="index.html"><img src="avatar.jpg" class="nav-avatar" alt="Rickey Patel" width="32" height="32" loading="lazy"><span class="nav-name">Rickey Patel</span></a>
+  <a class="nav-brand" href="index.html"><img src="avatar.jpg" class="nav-avatar" alt="Rickey Patel" width="32" height="32" loading="lazy"><span class="nav-name notranslate" translate="no">Rickey Patel</span></a>
   <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu" onclick="toggleNav()">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
   </button>
   <div class="nav-collapsible" id="nav-menu">
     <ul class="nav-links">
-      <li><a href="research.html"  class="current" data-i18n="nav.research">Research</a></li>
-      <li><a href="pipelines.html" data-i18n="nav.engineering">Engineering</a></li>
-      <li><a href="talks.html" data-i18n="nav.talks">Talks</a></li>
-      <li><a href="teaching.html"  data-i18n="nav.teaching">Teaching</a></li>
-      <li><a href="contact.html"   data-i18n="nav.contact">Contact</a></li>
+      <li><a href="research.html"  class="current">Research</a></li>
+      <li><a href="pipelines.html">Engineering</a></li>
+      <li><a href="talks.html">Talks</a></li>
+      <li><a href="teaching.html" >Teaching</a></li>
+      <li><a href="contact.html"  >Contact</a></li>
     </ul>
     <div class="nav-controls">
-      <div class="lang-switcher" role="group" aria-label="Language">
-        <button class="lang-btn active" id="lang-en" onclick="setLang('en')" aria-pressed="true">EN</button>
-        <button class="lang-btn" id="lang-gu" onclick="setLang('gu')" aria-pressed="false">ગુ</button>
-        <button class="lang-btn" id="lang-hi" onclick="setLang('hi')" aria-pressed="false">हि</button>
+      <div class="lang-picker-wrap" id="lang-picker-wrap">
+        <button class="lang-globe-btn" id="lang-globe-btn" aria-label="Change language" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLangPicker()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </button>
       </div>
       <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
         <svg id="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -55,9 +55,9 @@
 
 <!-- PAGE HERO -->
 <section class="page-hero" style="border-bottom:1px solid var(--border);">
-  <span class="eyebrow" data-i18n="research.page.eyebrow">Academic Research</span>
-  <h1 data-i18n="research.page.h1">Research &amp; Publications</h1>
-  <p data-i18n="research.page.desc">My current research is HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets), my D.Eng. praxis. I merge tract-level health measures with federal shortage-area designations to rank communities by burden and access, then flag the tracts that fall short on both. Everything is built on publicly available data, so anyone can reproduce and extend the results. Before this, I studied how AI is reshaping the skills employers ask for; that work is below under Earlier Research.</p>
+  <span class="eyebrow">Academic Research</span>
+  <h1>Research &amp; Publications</h1>
+  <p>My current research is HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets), my D.Eng. praxis. I merge tract-level health measures with federal shortage-area designations to rank communities by burden and access, then flag the tracts that fall short on both. Everything is built on publicly available data, so anyone can reproduce and extend the results. Before this, I studied how AI is reshaping the skills employers ask for; that work is below under Earlier Research.</p>
 </section>
 
 <!-- RESEARCH PILLARS -->
@@ -85,10 +85,10 @@
 
   <div class="pillar">
     <span class="pillar-label">Earlier Research</span>
-    <h3 data-i18n="pillar1.h3">Macro Labor Market Shifts</h3>
-    <p data-i18n="pillar1.p1">Earlier work on how AI adoption changes the composition of skills that employers actually demand. Using production ETL pipelines on GCP (BigQuery, Dataflow, Cloud Storage), I collected longitudinal job posting data from USAJobs and Jooble, then applied BERTopic and LDA to extract occupational skill signals across CS, MBA, Data Analytics, and AI domains.</p>
-    <p data-i18n="pillar1.p2">The central research question: as machine learning capabilities expand, which human competencies become scarcer, which become redundant, and which new hybrid skill clusters emerge? Every role was mapped to O*NET 24.2 competency frameworks to enable cross-sector, longitudinal comparisons.</p>
-    <div class="stat-callout" data-i18n="pillar1.stat">Four domains · 12 O*NET competency families · Longitudinal since 2025 · 53,660 postings collected</div>
+    <h3>Macro Labor Market Shifts</h3>
+    <p>Earlier work on how AI adoption changes the composition of skills that employers actually demand. Using production ETL pipelines on GCP (BigQuery, Dataflow, Cloud Storage), I collected longitudinal job posting data from USAJobs and Jooble, then applied BERTopic and LDA to extract occupational skill signals across CS, MBA, Data Analytics, and AI domains.</p>
+    <p>The central research question: as machine learning capabilities expand, which human competencies become scarcer, which become redundant, and which new hybrid skill clusters emerge? Every role was mapped to O*NET 24.2 competency frameworks to enable cross-sector, longitudinal comparisons.</p>
+    <div class="stat-callout">Four domains · 12 O*NET competency families · Longitudinal since 2025 · 53,660 postings collected</div>
     <!-- TODO(Rp): Insert skill-trend chart or competency network figure when ready -->
     <figure class="research-figure" hidden>
       <div class="research-figure-placeholder">
@@ -106,10 +106,10 @@
 
   <div class="pillar">
     <span class="pillar-label">Earlier Research</span>
-    <h3 data-i18n="pillar2.h3">Digital Labor Equity &amp; Spiritual Ecosystems</h3>
-    <p data-i18n="pillar2.p1">A research thread investigating structural inequities in digital labor platform access among spiritual facilitation roles — chaplains, clergy, and pastoral staff. Drawing on IRS, Census, USDA, and SerpAPI data across national, state, and metro architectures, the analysis spans 27 U.S. states.</p>
-    <p data-i18n="pillar2.p2">Key finding: a significant inverse correlation (r = −0.402, p = 0.038) across 27 states: states with lower median household income show a higher share of digital spiritual-facilitation postings.</p>
-    <div class="stat-callout" data-i18n="pillar2.stat">r = −0.402 (p = 0.038) · 27 states · IRS + Census + USDA + SerpAPI</div>
+    <h3>Digital Labor Equity &amp; Spiritual Ecosystems</h3>
+    <p>A research thread investigating structural inequities in digital labor platform access among spiritual facilitation roles — chaplains, clergy, and pastoral staff. Drawing on IRS, Census, USDA, and SerpAPI data across national, state, and metro architectures, the analysis spans 27 U.S. states.</p>
+    <p>Key finding: a significant inverse correlation (r = −0.402, p = 0.038) across 27 states: states with lower median household income show a higher share of digital spiritual-facilitation postings.</p>
+    <div class="stat-callout">r = −0.402 (p = 0.038) · 27 states · IRS + Census + USDA + SerpAPI</div>
     <!-- TODO(Rp): Insert 27-state choropleth map figure when ready -->
     <figure class="research-figure" hidden>
       <div class="research-figure-placeholder">
@@ -149,7 +149,7 @@
 <!-- PUBLICATIONS -->
 
 <section id="publications">
-  <h2 data-i18n="pubindex.h2">Publications</h2>
+  <h2>Publications</h2>
 
   <!-- Profiles row -->
   <div class="profile-links" id="profile-links">
@@ -168,11 +168,11 @@
     <div class="pub-item">
       <div class="pub-year">2026</div>
       <div class="pub-body">
-        <h3 data-i18n="pub1.h3">Building Trust in AI: Ethical Deployment and Regulatory Oversight in Healthcare</h3>
-        <p data-i18n="pub1.p">NABET 2026 Annual Conference, Session 16 · October 22, 2026</p>
-        <span class="pub-badge pub-badge-forthcoming" data-i18n="pub.forthcoming">Presented Oct 22, 2026</span>
+        <h3>Building Trust in AI: Ethical Deployment and Regulatory Oversight in Healthcare</h3>
+        <p>NABET 2026 Annual Conference, Session 16 · October 22, 2026</p>
+        <span class="pub-badge pub-badge-forthcoming">Presented Oct 22, 2026</span>
         <button class="cite-toggle" aria-expanded="false" onclick="rpToggleCite(this)">BibTeX</button>
-        <pre class="cite-block" hidden>@inproceedings{patel2026trust,
+        <pre class="cite-block notranslate" translate="no" hidden>@inproceedings{patel2026trust,
   author    = {Patel, Rickey},
   title     = {Building Trust in {AI}: Ethical Deployment and Regulatory Oversight in Healthcare},
   booktitle = {NABET 2026 Annual Conference},
@@ -185,11 +185,11 @@
     <div class="pub-item">
       <div class="pub-year">2026</div>
       <div class="pub-body">
-        <h3 data-i18n="pub2.h3">Impact and Current State of Artificial Intelligence in the Religious Market</h3>
-        <p data-i18n="pub2.p">NABET 2026 Annual Conference, Session 16 · October 22, 2026</p>
-        <span class="pub-badge pub-badge-forthcoming" data-i18n="pub.forthcoming">Presented Oct 22, 2026</span>
+        <h3>Impact and Current State of Artificial Intelligence in the Religious Market</h3>
+        <p>NABET 2026 Annual Conference, Session 16 · October 22, 2026</p>
+        <span class="pub-badge pub-badge-forthcoming">Presented Oct 22, 2026</span>
         <button class="cite-toggle" aria-expanded="false" onclick="rpToggleCite(this)">BibTeX</button>
-        <pre class="cite-block" hidden>@inproceedings{patel2026religious,
+        <pre class="cite-block notranslate" translate="no" hidden>@inproceedings{patel2026religious,
   author    = {Patel, Rickey},
   title     = {Impact and Current State of Artificial Intelligence in the Religious Market},
   booktitle = {NABET 2026 Annual Conference},
@@ -202,11 +202,11 @@
     <div class="pub-item">
       <div class="pub-year">2026</div>
       <div class="pub-body">
-        <h3 data-i18n="pub4.h3">Architectural Patterns and Orchestration Frameworks in Multi-Agentic AI for Healthcare</h3>
-        <p data-i18n="pub4.p">NJBDA Research Collaboration Forum 2026 · November 20, 2026 · Rutgers University–Busch Campus, Piscataway, NJ</p>
-        <span class="pub-badge pub-badge-forthcoming" data-i18n="pub4.badge">Talk · Nov 20, 2026</span>
+        <h3>Architectural Patterns and Orchestration Frameworks in Multi-Agentic AI for Healthcare</h3>
+        <p>NJBDA Research Collaboration Forum 2026 · November 20, 2026 · Rutgers University–Busch Campus, Piscataway, NJ</p>
+        <span class="pub-badge pub-badge-forthcoming">Talk · Nov 20, 2026</span>
         <button class="cite-toggle" aria-expanded="false" onclick="rpToggleCite(this)">BibTeX</button>
-        <pre class="cite-block" hidden>@misc{patel2026agentic,
+        <pre class="cite-block notranslate" translate="no" hidden>@misc{patel2026agentic,
   author       = {Patel, Rickey},
   title        = {Architectural Patterns and Orchestration Frameworks in Multi-Agentic {AI} for Healthcare},
   howpublished = {Talk, NJBDA Research Collaboration Forum 2026, Rutgers University--Busch Campus, Piscataway, NJ},
@@ -219,11 +219,11 @@
     <div class="pub-item">
       <div class="pub-year">2025</div>
       <div class="pub-body">
-        <h3 data-i18n="pub3.h3">Impact of Artificial Intelligence in the Healthcare Sector</h3>
-        <p data-i18n="pub3.p">National Association for Business, Economics, and Technology (NABET) Annual Conference · Co-authored with Dr. Satish M. Srinivasan</p>
-        <span class="pub-badge pub-badge-award" data-i18n="pub.award">🏆 Best Paper Award</span><a class="pub-view-btn" href="https://www.nabet.us/proceedings-archive/NABET-Proceedings-2025.pdf#page=250" target="_blank" rel="noopener">View</a>
+        <h3>Impact of Artificial Intelligence in the Healthcare Sector</h3>
+        <p>National Association for Business, Economics, and Technology (NABET) Annual Conference · Co-authored with Dr. Satish M. Srinivasan</p>
+        <span class="pub-badge pub-badge-award">🏆 Best Paper Award</span><a class="pub-view-btn" href="https://www.nabet.us/proceedings-archive/NABET-Proceedings-2025.pdf#page=250" target="_blank" rel="noopener">View</a>
         <button class="cite-toggle" aria-expanded="false" onclick="rpToggleCite(this)">BibTeX</button>
-        <pre class="cite-block" hidden>@inproceedings{patel2025healthcare,
+        <pre class="cite-block notranslate" translate="no" hidden>@inproceedings{patel2025healthcare,
   author    = {Patel, Rickey and Srinivasan, Satish M.},
   title     = {Impact of Artificial Intelligence in the Healthcare Sector},
   booktitle = {Proceedings of the NABET Annual Conference},
