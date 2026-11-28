@@ -82,6 +82,8 @@
     if (!form) return;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      var honeypot = form.querySelector('[name="bot-field"]');
+      if (honeypot && honeypot.value) return;
       var statusEl = document.getElementById('cf-status');
       var btn = form.querySelector('[type=submit]');
       if (btn) btn.disabled = true;
@@ -118,16 +120,17 @@ var I18N = {
     /* Nav */
     'nav.research':    'Research',
     'nav.engineering': 'Engineering',
+    'nav.talks':       'Talks',
     'nav.teaching':    'Teaching',
     'nav.contact':     'Contact',
     /* Hero */
-    'hero.eyebrow':    'D.Eng. Candidate · Penn State University',
-    'hero.tagline':    'Engineering the cloud pipelines and data models that uncover how artificial intelligence is reshaping the global workforce.',
-    'hero.bio1':       'I am a D.Eng. Candidate at Penn State University specializing in AI and workforce analytics. My research combines large-scale employer demand data, natural language processing (NLP), and production-grade cloud architectures to identify how machine learning alters required occupational skill sets — and analyze who risks being left behind in the digital economy.',
+    'hero.eyebrow':    'D.Eng. Student · Penn State University',
+    'hero.tagline':    'Using public health data and AI to map where diagnostic care falls short.',
+    'hero.bio1':       'I\'m a D.Eng. student at Penn State, advised by Dr. Satish M. Srinivasan. My praxis, HARVEST-AI (Harmonizing Audit & Social Determinant Data Sets), combines public data from CDC PLACES, AHRQ and HRSA to find census tracts where high health burden meets a shortage of primary care providers, the places I call diagnostic deserts. My goal is to show where new clinics, screening programs and telehealth would reach the people who need them most.',
     'hero.bio2':       'Advised by Dr. Satish M. Srinivasan, my doctoral work focuses on building fully automated, GCP-native ETL pipelines to trace longitudinal skill shifts across sectors ranging from healthcare delivery to digital religious labor platforms. I am passionate about bridging the gap between academic labor economics and enterprise software architecture, developing data solutions that champion equity, explainable AI (XAI), and clinical stewardship.',
     'hero.award':      '2025 NABET Best Paper Award — Impact of Artificial Intelligence in the Healthcare Sector',
     /* Credential ticker */
-    'cred.deng':  'D.Eng. Candidate · Penn State',
+    'cred.deng':  'D.Eng. Student · Penn State',
     'cred.award': '🏆 NABET Best Paper Award 2025',
     'cred.ms':    'M.S. Information Science · GPA 3.73',
     'cred.cert':  'Grad. Cert. Engineering Leadership & Innovation Mgmt',
@@ -137,7 +140,7 @@ var I18N = {
     /* Research page */
     'research.page.eyebrow': 'Academic Research',
     'research.page.h1':      'Research & Publications',
-    'research.page.desc':    'Doctoral research on AI-driven labor market transformation — from macro skill-demand shifts to digital equity in spiritual labor platforms.',
+    'research.page.desc':    'My current research is HARVEST-AI (Harmonizing Audit & Social Determinant Data Sets), my D.Eng. praxis. I merge tract-level health measures with federal shortage-area designations to rank communities by burden and access, then flag the tracts that fall short on both. Everything is built on publicly available data, so anyone can reproduce and extend the results. Before this, I studied how AI is reshaping the skills employers ask for; that work is below under Earlier Research.',
     'pillar1.label': 'Research Pillar 1',
     'pillar1.h3':    'Macro Labor Market Shifts',
     'pillar1.p1':    'My core doctoral work examines how AI adoption changes the composition of skills that employers actually demand. Using production ETL pipelines on GCP (BigQuery, Dataflow, Cloud Storage), I collect longitudinal job posting data from USAJobs and Jooble, then apply BERTopic and LDA to extract occupational skill signals across CS, MBA, Data Analytics, and AI domains.',
@@ -151,11 +154,11 @@ var I18N = {
     'pubindex.h2':   'Publications',
     /* Pub entries */
     'pub1.h3':         'Building Trust in AI: Ethical Deployment and Regulatory Oversight in Healthcare',
-    'pub1.p':          'National Association for Business, Economics, and Technology (NABET) Annual Conference · Presenting 2026',
+    'pub1.p':          'National Association for Business, Economics, and Technology (NABET) Annual Conference',
     'pub2.h3':         'Impact and Current State of Artificial Intelligence in the Religious Market',
-    'pub2.p':          'National Association for Business, Economics, and Technology (NABET) Annual Conference · Presenting 2026',
+    'pub2.p':          'National Association for Business, Economics, and Technology (NABET) Annual Conference',
     'pub4.h3':         'Architectural Patterns and Orchestration Frameworks in Multi-Agentic AI for Healthcare',
-    'pub4.p':          'New Jersey Big Data Alliance (NJBDA) Annual Symposium',
+    'pub4.p':          'NJBDA Research Collaboration Forum 2026 · November 20, 2026 · Rutgers University–Busch Campus, Piscataway, NJ',
     'pub4.badge':      'Lightning Talk 2026',
     'pub3.h3':         'Impact of Artificial Intelligence in the Healthcare Sector',
     'pub3.p':          'National Association for Business, Economics, and Technology (NABET) Annual Conference · Co-authored with Dr. Satish M. Srinivasan',
@@ -163,7 +166,7 @@ var I18N = {
     'pub.award':       '🏆 Best Paper Award',
     /* Engineering page */
     'eng.page.eyebrow': 'Production Engineering',
-    'eng.page.h1':      'Pipelines & Engineering',
+    'eng.page.h1':      'Engineering',
     'eng.page.desc':    'Production-grade cloud systems for collecting, enriching, and analyzing large-scale job market data — built on GCP, Apache Beam, and Vertex AI.',
     'proj1.meta':  'GCP Pipeline · In Production',
     'proj1.h3':    'Job Postings Intelligence Pipeline',
@@ -179,15 +182,15 @@ var I18N = {
     'teach.page.eyebrow': 'Curriculum & Pedagogy',
     'teach.page.h1':      'Teaching & Pedagogy',
     'teach.page.desc':    'Graduate-level course design and ethics framework development at the intersection of AI systems and human-centered engineering.',
-    'csc894.label': 'Graduate Course · Penn State Great Valley',
-    'csc894.h3':    'CSC 894: Healthcare AI Capstone',
-    'csc894.desc':  'A graduate-level Computer Science capstone built around HealthRiskAI — a fictional application that processes healthcare claims data through a GCP pipeline. Students move through the full production arc — data ingestion, model training, deployment, and monitoring — with HIPAA compliance, equity, and clinical stewardship considerations embedded directly in the design rubric.',
+    'capstone.label': 'Graduate Course · Penn State',
+    'capstone.h3':    'Healthcare AI Capstone Curriculum',
+    'capstone.desc':  'A graduate-level Computer Science capstone built around HealthRiskAI — a fictional application processing healthcare claims data through an open-source data pipeline. Students work through the full production arc — data ingestion, model training, deployment, and monitoring — with HIPAA compliance, equity, and clinical stewardship embedded at every milestone.',
     'ethics.label': 'Ethics Framework',
     'ethics.h3':    'Clinical Stewardship & Design Equity Rubric',
-    'ethics.desc':  'Developed as part of the CSC 894 capstone, this rubric operationalizes XAI ethics-by-design. It provides structured evaluation criteria for fairness audits, model explainability, and real-time pipeline oversight — translating abstract AI ethics principles into measurable engineering deliverables.',
+    'ethics.desc':  'Developed as part of the Healthcare AI Capstone curriculum, this rubric operationalizes XAI ethics-by-design. It provides structured evaluation criteria for fairness audits, model explainability, and real-time pipeline oversight — translating abstract AI ethics principles into measurable engineering deliverables.',
     'engr.label':   'Certificate Program',
     'engr.h3':      'Engineering Leadership & Innovation Management',
-    'engr.desc':    'Currently pursuing this Graduate Certificate alongside the Doctor of Engineering program at Penn State. Focuses on translating advanced engineering execution into strategic organizational leadership — directly informing the design of the Clinical Stewardship Rubric and CSC 894 curriculum.',
+    'engr.desc':    'Currently pursuing this Graduate Certificate alongside the Doctor of Engineering program at Penn State. Focuses on translating advanced engineering execution into strategic organizational leadership — directly informing the design of the Clinical Stewardship Rubric and capstone curriculum.',
     /* Contact page */
     'contact.page.h1':   'Contact & Collaboration',
     'contact.page.desc': 'Open to research collaboration, speaking engagements, and conversations about AI, labor markets, and data engineering.',
@@ -219,7 +222,7 @@ var I18N = {
     'tl5.p':  'GPA 3.73 · Capstone: Real-time clinical decision support using Kafka, Flink, Spark, and Deep Learning',
     'tl6.h3': 'Research Assistant to Dr. Satish M. Srinivasan · The Pennsylvania State University',
     'tl6.p':  'AI in the workforce and labor markets · D.Eng. dissertation research',
-    'tl7.h3': 'D.Eng. Candidate · The Pennsylvania State University',
+    'tl7.h3': 'D.Eng. Student · The Pennsylvania State University',
     'tl7.p':  'AI & Workforce Analytics · Graduate Certificate in Engineering Leadership & Innovation Management (in progress)',
     'tl8.h3': 'Patient Services Associate / Care Coordinator · Asembia · ASPN Pharmacies',
     'tl8.p':  'Specialty medication access coordination in full HIPAA compliance; reduced prescription processing time 30% and prior authorization turnaround 25%',
@@ -230,14 +233,15 @@ var I18N = {
   gu: {
     'nav.research':    'સંશોધન',
     'nav.engineering': 'એન્જિનિયરિંગ',
+    'nav.talks':       'Talks',
     'nav.teaching':    'શિક્ષણ',
     'nav.contact':     'સંપર્ક',
-    'hero.eyebrow':    'D.Eng. ઉમેદવાર · Penn State University',
-    'hero.tagline':    'cloud pipelines અને data models engineer કરીને વૈશ્વિક workforce ને AI કઈ રીતે બદલી રહ્યું છે — તે ઉઘાડ.',
-    'hero.bio1':       'હું Penn State University ખાતે AI અને workforce analytics માં વિશેષ D.Eng. ઉમેદવાર છું. મારું સંશોધન large-scale employer demand data, NLP, અને production-grade cloud architectures ને જોડીને ઓળખે છે કે machine learning occupational skill sets ને કઈ રીતે બદલે છે — અને ડિજિટલ અર્થવ્યવસ્થામાં કોણ પાછળ રહી જઈ શકે.',
+    'hero.eyebrow':    'D.Eng. Student · Penn State University',
+    'hero.tagline':    'Using public health data and AI to map where diagnostic care falls short.',
+    'hero.bio1':       'હું Penn State ખાતે D.Eng. Student છું, Dr. Satish M. Srinivasan ના માર્ગદર્શન હેઠળ. મારી praxis, HARVEST-AI (Harmonizing Audit & Social Determinant Data Sets), CDC PLACES, AHRQ અને HRSA ના public data ને જોડીને census tracts ઓળખે છે જ્યાં ઊંચો health burden primary care providers ની અછત સાથે ભળે છે — diagnostic deserts. મારું લક્ષ્ય બતાવવાનું છે કે નવા clinics, screening programs અને telehealth ક્યાં સૌથી વધુ જરૂરી છે.',
     'hero.bio2':       'Dr. Satish M. Srinivasan ના માર્ગદર્શન હેઠળ, મારું doctoral work GCP-native ETL pipelines બનાવવા પર ધ્યાન આપે છે. Equity, XAI, અને clinical stewardship ને champion કરતા data solutions develop કરવો મારો ઉત્સાહ છે.',
     'hero.award':      '૨૦૨૫ NABET શ્રેષ્ઠ સંશોધન-પત્ર — આરોગ્ય ક્ષેત્રમાં કૃત્રિમ બુદ્ધિની અસર',
-    'cred.deng':  'D.Eng. ઉમેદવાર · Penn State',
+    'cred.deng':  'D.Eng. Student · Penn State',
     'cred.award': '🏆 NABET Best Paper Award 2025',
     'cred.ms':    'M.S. Information Science · GPA 3.73',
     'cred.cert':  'Graduate Certificate · Engineering Leadership & Innovation Mgmt',
@@ -248,7 +252,7 @@ var I18N = {
     'pub2.h3': 'ધાર્મિક બજારમાં AI ની વર્તમાન સ્થિતિ અને અસર',
     'pub2.p':  'National Association for Business, Economics, and Technology (NABET) Annual Conference · ૨૦૨૬ માં રજૂ',
     'pub4.h3': 'હેલ્થકેરમાં Multi-Agentic AI ના આર્કિટેક્ચરલ પેટર્ન અને ઓર્કેસ્ટ્રેશન ફ્રેમવર્ક',
-    'pub4.p':  'New Jersey Big Data Alliance (NJBDA) Annual Symposium',
+    'pub4.p':  'NJBDA Research Collaboration Forum 2026 · November 20, 2026 · Rutgers University–Busch Campus, Piscataway, NJ',
     'pub4.badge':      'Lightning Talk 2026',
     'pub3.h3': 'આરોગ્ય ક્ષેત્રમાં કૃત્રિમ બુદ્ધિની અસર',
     'pub3.p':  'National Association for Business, Economics, and Technology (NABET) Annual Conference · Dr. Satish M. Srinivasan સાથે સહ-લેખન',
@@ -258,7 +262,7 @@ var I18N = {
     'tl1.p':  '"AI માં વિશ્વાસ બાંધવો..." અને "ધાર્મિક બજારમાં AI..." ૨૦૨૬ NABET Conference માં રજૂ',
     'tl2.h3': 'NABET શ્રેષ્ઠ સંશોધન-પત્ર',
     'tl2.p':  '"Impact of Artificial Intelligence in the Healthcare Sector" · Dr. Satish M. Srinivasan સાથે સહ-લેખન',
-    'tl7.h3': 'D.Eng. Candidate · The Pennsylvania State University',
+    'tl7.h3': 'D.Eng. Student · The Pennsylvania State University',
     'tl7.p':  'AI & Workforce Analytics · Graduate Certificate in Engineering Leadership & Innovation Management (ચાલુ)',
     'contact.email':    'ઈ-મેઈલ',
     'contact.location': 'સ્થાન',
@@ -266,7 +270,7 @@ var I18N = {
     'contact.affiliation': 'સંસ્થા',
     'contact.affiliation.val': 'The Pennsylvania State University · D.Eng. કાર્યક્રમ',
     'pillar2.p2':    'Key finding: 27 રાજ્યોમાં મહત્વની inverse correlation (r = −0.402, p = 0.038): ઓછી median household income ધરાવતા રાજ્યોમાં digital spiritual-facilitation postings નો ઊંચો હિસ્સો જોવા મળ્યો.',
-    'csc894.desc':   'GCP pipeline પર healthcare claims data process કરતી fictional HealthRiskAI application ની આસપાસ બનેલ graduate-level Computer Science capstone. Students data ingestion, model training, deployment, અને monitoring — HIPAA compliance, equity, અને clinical stewardship સાથે — ના full production arc માંથી પસાર થાય છે.',
+    'capstone.desc':   'Healthcare claims data process કરતી open-source pipeline પર આધારિત fictional HealthRiskAI application ની આસપાસ બનેલ graduate-level Computer Science capstone. Students data ingestion, model training, deployment, અને monitoring — HIPAA compliance, equity, અને clinical stewardship સાથે — ના full production arc માંથી પસાર થાય છે.',
     'contact.form.name':   'નામ',
     'contact.form.email':  'ઈ-મેઈલ',
     'contact.form.submit': 'સંદેશ મોકલો',
@@ -288,8 +292,8 @@ var I18N = {
     'proj2.desc': 'Chaplains, pastors, clergy, અને સંબંધિત roles ના digital labor market participation ટ્રૅક કરવા IRS, Census, USDA, અને SerpAPI data ને integrate કરતો multi-source pipeline. Model training પહેલા inter-annotator agreement gate (Cohen\'s κ ≥ 0.6) સાથે fine-tuned RoBERTa multi-label classifier (ચાર thematic labels) ધરાવે.',
     'proj3.meta': 'PSU ROAR HPC · SLURM',
     'proj3.desc': 'Penn State\'s ROAR supercomputer cluster માટે adapted GCP pipeline. દરેક managed cloud service ને local equivalent સાથે replace: BigQuery માટે DuckDB, Pub/Sub માટે POSIX file queue, Cloud Scheduler માટે SLURM sbatch, Vertex AI AutoML માટે scikit-learn RandomForest, Cloud Run ને Streamlit dashboard.',
-    'ethics.desc': 'CSC 894 capstone ના ભાગ રૂપે develop, આ rubric XAI ethics-by-design ને operationalize કરે. Fairness audits, model explainability, અને real-time pipeline oversight ના structured evaluation criteria provide — abstract AI ethics principles ને measurable engineering deliverables માં translate.',
-    'engr.desc': 'Penn State ના Doctor of Engineering program સાથે સાથે આ Graduate Certificate pursue કરી રહ્યો છું. Advanced engineering execution ને strategic organizational leadership માં translate કરવા પર ધ્યાન — Clinical Stewardship Rubric અને CSC 894 curriculum ડિઝાઇનને directly inform.',
+    'ethics.desc': 'Healthcare AI Capstone curriculum ના ભાગ રૂપે develop, આ rubric XAI ethics-by-design ને operationalize કરે. Fairness audits, model explainability, અને real-time pipeline oversight ના structured evaluation criteria provide — abstract AI ethics principles ને measurable engineering deliverables માં translate.',
+    'engr.desc': 'Penn State ના Doctor of Engineering program સાથે સાથે આ Graduate Certificate pursue કરી રહ્યો છું. Advanced engineering execution ને strategic organizational leadership માં translate કરવા પર ધ્યાન — Clinical Stewardship Rubric અને capstone curriculum ડિઝાઇનને directly inform.',
         'research.page.h1': 'સંશોધન અને પ્રકાશનો',
         'research.page.desc': 'AI-સંચાલિત શ્રમ બજાર પરિવર્તન પર ડૉક્ટરલ સંશોધન — મેક્રો કૌશલ્ય-માંગ ફેરફારોથી ડિજિટલ ઈક્વિટી સુધી',
         'pillar1.h3': 'મેક્રો શ્રમ બજાર ફેરફારો',
@@ -330,25 +334,26 @@ var I18N = {
   hi: {
     'nav.research':    'शोध',
     'nav.engineering': 'इंजीनियरिंग',
+    'nav.talks':       'Talks',
     'nav.teaching':    'शिक्षण',
     'nav.contact':     'संपर्क',
-    'hero.eyebrow':    'D.Eng. उम्मीदवार · Penn State University',
-    'hero.tagline':    'cloud pipelines और data models engineer करके विश्वव्यापी workforce को AI कैसे बदल रहा है — यह उजागर करना।',
-    'hero.bio1':       'मैं Penn State University में AI और workforce analytics में विशेषज्ञ D.Eng. उम्मीदवार हूँ। मेरा शोध large-scale employer demand data, NLP, और production-grade cloud architectures को जोड़कर पहचानता है कि machine learning occupational skill sets को कैसे बदलती है।',
+    'hero.eyebrow':    'D.Eng. Student · Penn State University',
+    'hero.tagline':    'Using public health data and AI to map where diagnostic care falls short.',
+    'hero.bio1':       'मैं Penn State में D.Eng. Student हूँ, Dr. Satish M. Srinivasan के मार्गदर्शन में। मेरी praxis, HARVEST-AI (Harmonizing Audit & Social Determinant Data Sets), CDC PLACES, AHRQ और HRSA के public data को मिलाकर उन census tracts को खोजती है जहाँ उच्च health burden, primary care providers की कमी से मिलती है — diagnostic deserts। मेरा लक्ष्य यह दिखाना है कि नए clinics, screening programs और telehealth कहाँ सबसे ज़रूरी हैं।',
     'hero.bio2':       'Dr. Satish M. Srinivasan के मार्गदर्शन में, मेरा doctoral work GCP-native ETL pipelines बनाने पर केंद्रित है। Equity, XAI, और clinical stewardship को champion करने वाले data solutions develop करना मेरा जुनून है।',
     'hero.award':      '2025 NABET सर्वश्रेष्ठ शोध-पत्र — स्वास्थ्य क्षेत्र में कृत्रिम बुद्धिमत्ता का प्रभाव',
-    'cred.deng':  'D.Eng. उम्मीदवार · Penn State',
+    'cred.deng':  'D.Eng. Student · Penn State',
     'cred.award': '🏆 NABET Best Paper Award 2025',
     'cred.ms':    'M.S. Information Science · GPA 3.73',
     'cred.cert':  'Graduate Certificate · Engineering Leadership & Innovation Mgmt',
     'stack.h2':   'Tech Stack',
     'news.h2':    'हालिया गतिविधि',
     'pub1.h3': 'AI में विश्वास बनाना: स्वास्थ्य सेवा में नैतिक तैनाती और नियामक देखरेख',
-    'pub1.p':  'National Association for Business, Economics, and Technology (NABET) Annual Conference · 2026 में प्रस्तुत',
+    'pub1.p':  'National Association for Business, Economics, and Technology (NABET) Annual Conference',
     'pub2.h3': 'धार्मिक बाजार में कृत्रिम बुद्धि की वर्तमान स्थिति और प्रभाव',
-    'pub2.p':  'National Association for Business, Economics, and Technology (NABET) Annual Conference · 2026 में प्रस्तुत',
+    'pub2.p':  'National Association for Business, Economics, and Technology (NABET) Annual Conference',
     'pub4.h3': 'स्वास्थ्य सेवा में Multi-Agentic AI के आर्किटेक्चरल पैटर्न और ऑर्केस्ट्रेशन फ्रेमवर्क',
-    'pub4.p':  'New Jersey Big Data Alliance (NJBDA) Annual Symposium',
+    'pub4.p':  'NJBDA Research Collaboration Forum 2026 · November 20, 2026 · Rutgers University–Busch Campus, Piscataway, NJ',
     'pub4.badge':      'Lightning Talk 2026',
     'pub3.h3': 'स्वास्थ्य क्षेत्र में कृत्रिम बुद्धिमत्ता का प्रभाव',
     'pub3.p':  'National Association for Business, Economics, and Technology (NABET) Annual Conference · Dr. Satish M. Srinivasan के साथ सह-लेखन',
@@ -358,7 +363,7 @@ var I18N = {
     'tl1.p':  '"AI में विश्वास बनाना..." और "धार्मिक बाजार में AI..." 2026 NABET Conference में प्रस्तुत',
     'tl2.h3': 'NABET सर्वश्रेष्ठ शोध-पत्र पुरस्कार',
     'tl2.p':  '"Impact of Artificial Intelligence in the Healthcare Sector" · Dr. Satish M. Srinivasan के साथ सह-लेखन',
-    'tl7.h3': 'D.Eng. Candidate · The Pennsylvania State University',
+    'tl7.h3': 'D.Eng. Student · The Pennsylvania State University',
     'tl7.p':  'AI & Workforce Analytics · Graduate Certificate in Engineering Leadership & Innovation Management (प्रगति में)',
     'contact.email':    'ईमेल',
     'contact.location': 'स्थान',
@@ -366,7 +371,7 @@ var I18N = {
     'contact.affiliation': 'संस्था',
     'contact.affiliation.val': 'The Pennsylvania State University · D.Eng. कार्यक्रम',
     'pillar2.p2':    'Key finding: 27 राज्यों में महत्वपूर्ण inverse correlation (r = −0.402, p = 0.038): कम median household income वाले राज्यों में digital spiritual-facilitation postings का उच्च अनुपात देखा गया।',
-    'csc894.desc':   'GCP pipeline पर healthcare claims data process करने वाले काल्पनिक HealthRiskAI application के इर्द-गिर्द बना graduate-level Computer Science capstone। Students HIPAA compliance, equity, और clinical stewardship के साथ — data ingestion, model training, deployment, और monitoring के पूरे production arc से गुज़रते हैं।',
+    'capstone.desc':   'Healthcare claims data process करने वाले open-source pipeline पर आधारित काल्पनिक HealthRiskAI application के इर्द-गिर्द बना graduate-level Computer Science capstone। Students HIPAA compliance, equity, और clinical stewardship के साथ — data ingestion, model training, deployment, और monitoring के पूरे production arc से गुज़रते हैं।',
     'contact.form.name':   'नाम',
     'contact.form.email':  'ईमेल',
     'contact.form.submit': 'संदेश भेजें',
@@ -388,8 +393,8 @@ var I18N = {
     'proj2.desc': 'Chaplains, pastors, clergy, और संबंधित roles की digital labor market participation track करने के लिए IRS, Census, USDA, और SerpAPI data को integrate करने वाला multi-source pipeline। Model training से पहले inter-annotator agreement gate (Cohen\'s κ ≥ 0.6) के साथ fine-tuned RoBERTa multi-label classifier (चार thematic labels) शामिल।',
     'proj3.meta': 'PSU ROAR HPC · SLURM',
     'proj3.desc': 'Penn State\'s ROAR supercomputer cluster के लिए adapted GCP pipeline। हर managed cloud service को local equivalent से replace: BigQuery के लिए DuckDB, Pub/Sub के लिए POSIX file queue, Cloud Scheduler के लिए SLURM sbatch, Vertex AI AutoML के लिए scikit-learn RandomForest, Cloud Run के लिए Streamlit dashboard।',
-    'ethics.desc': 'CSC 894 capstone के हिस्से के रूप में developed, यह rubric XAI ethics-by-design को operationalize करता है। Fairness audits, model explainability, और real-time pipeline oversight के लिए structured evaluation criteria — abstract AI ethics principles को measurable engineering deliverables में translate करता है।',
-    'engr.desc': 'Penn State के Doctor of Engineering program के साथ-साथ यह Graduate Certificate pursue कर रहा हूँ। Advanced engineering execution को strategic organizational leadership में translate करने पर focus — Clinical Stewardship Rubric और CSC 894 curriculum design को directly inform करता है।',
+    'ethics.desc': 'Healthcare AI Capstone curriculum के हिस्से के रूप में developed, यह rubric XAI ethics-by-design को operationalize करता है। Fairness audits, model explainability, और real-time pipeline oversight के लिए structured evaluation criteria — abstract AI ethics principles को measurable engineering deliverables में translate करता है।',
+    'engr.desc': 'Penn State के Doctor of Engineering program के साथ-साथ यह Graduate Certificate pursue कर रहा हूँ। Advanced engineering execution को strategic organizational leadership में translate करने पर focus — Clinical Stewardship Rubric और capstone curriculum design को directly inform करता है।',
         'research.page.h1': 'शोध और प्रकाशन',
         'research.page.desc': 'AI-संचालित श्रम बाज़ार परिवर्तन पर डॉक्टरल शोध — मैक्रो कौशल-मांग बदलावों से डिजिटल इक्विटी तक',
         'pillar1.h3': 'मैक्रो श्रम बाज़ार बदलाव',
@@ -428,6 +433,83 @@ var I18N = {
   }
 };
 
+// ── Skill-demand chart (research page) ──────────────────────────────────
+(function () {
+  document.addEventListener('DOMContentLoaded', function () {
+    var wrap = document.getElementById('skills-chart');
+    if (!wrap) return;
+
+    fetch('../data/skills_by_domain.json')
+      .then(function (r) { return r.json(); })
+      .catch(function () { return null; })
+      .then(function (data) {
+        // Show nothing if data is null, empty, or has no rows
+        if (!data || !data.rows || !data.rows.length) return;
+        wrap.removeAttribute('hidden');
+        renderSkillsChart(data);
+      });
+
+    function renderSkillsChart(data) {
+      var domains = data.domains || [];
+      var rows    = data.rows   || [];
+      var controlEl = document.getElementById('skills-chart-controls');
+      var svgEl     = document.getElementById('skills-chart-svg');
+      var activeDomain = domains[0] || null;
+
+      // Build filter buttons
+      domains.forEach(function (d) {
+        var btn = document.createElement('button');
+        btn.className = 'chart-filter-btn' + (d === activeDomain ? ' active' : '');
+        btn.textContent = d;
+        btn.addEventListener('click', function () {
+          activeDomain = d;
+          document.querySelectorAll('.chart-filter-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          draw();
+        });
+        controlEl.appendChild(btn);
+      });
+
+      function draw() {
+        var filtered = rows.filter(function (r) { return r.domain === activeDomain; });
+        if (!filtered.length) { svgEl.innerHTML = ''; return; }
+
+        var W = 560, H = 180, padL = 36, padB = 28, padT = 10, padR = 10;
+        var periods = filtered.map(function (r) { return r.period; });
+        var values  = filtered.map(function (r) { return r.value; });
+        var maxVal  = Math.max.apply(null, values) || 1;
+        var xStep   = (W - padL - padR) / Math.max(periods.length - 1, 1);
+        var yScale  = (H - padT - padB) / maxVal;
+
+        var pts = values.map(function (v, i) {
+          return [(padL + i * xStep).toFixed(1), (H - padB - v * yScale).toFixed(1)];
+        });
+        var polyline = pts.map(function (p) { return p.join(','); }).join(' ');
+
+        var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" aria-label="Skill demand over time for ' + activeDomain + '">';
+        svg += '<polyline points="' + polyline + '" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>';
+        pts.forEach(function (p, i) {
+          svg += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.5" fill="var(--accent)"/>';
+          svg += '<text x="' + p[0] + '" y="' + (H - 6) + '" font-size="9" fill="var(--fg-muted)" text-anchor="middle" font-family="var(--sans)">' + (periods[i] || '') + '</text>';
+        });
+        svg += '</svg>';
+        svgEl.innerHTML = svg;
+      }
+
+      draw();
+    }
+  });
+})();
+
+// ── BibTeX cite toggle ───────────────────────────────────────────────────
+window.rpToggleCite = function (btn) {
+  var pre = btn.nextElementSibling;
+  if (!pre || pre.tagName !== 'PRE') return;
+  var isOpen = pre.hasAttribute('hidden');
+  if (isOpen) { pre.removeAttribute('hidden'); btn.setAttribute('aria-expanded', 'true'); btn.textContent = 'Hide BibTeX'; }
+  else         { pre.setAttribute('hidden', '');  btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'BibTeX'; }
+};
+
 // ── Language switching ────────────────────────────────────────────────────
 var _lang = localStorage.getItem('rp-lang') || 'en';
 
@@ -445,20 +527,69 @@ window.setLang = function (lang) {
   localStorage.setItem('rp-lang', lang);
   _updateLangButtons(lang);
 
-  // Trigger Google Translate via its hidden select element
   function doTranslate() {
     var select = document.querySelector('.goog-te-combo');
     if (!select) { setTimeout(doTranslate, 300); return; }
     select.value = lang === 'en' ? '' : lang;
     select.dispatchEvent(new Event('change'));
   }
-  doTranslate();
+
+  if (lang === 'en') {
+    doTranslate();
+    return;
+  }
+
+  // Deferred load: only fetch Google Translate script on first non-English click
+  if (!window._gtLoaded) {
+    window._gtLoaded = true;
+    if (!window.googleTranslateElementInit) {
+      window.googleTranslateElementInit = function () {
+        new google.translate.TranslateElement({
+          pageLanguage: 'en',
+          includedLanguages: 'en,gu,hi',
+          layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+          autoDisplay: false
+        }, 'google_translate_element');
+      };
+    }
+    var s = document.createElement('script');
+    s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    document.head.appendChild(s);
+    setTimeout(doTranslate, 1500);
+  } else {
+    doTranslate();
+  }
 };
 
 document.addEventListener('DOMContentLoaded', function () {
   _updateLangButtons(_lang);
-  // Auto-apply saved language after Google Translate loads
-  if (_lang !== 'en') {
-    setTimeout(function () { window.setLang(_lang); }, 1200);
+});
+
+// ── Mobile nav toggle ────────────────────────────────────────────────────
+window.toggleNav = function () {
+  var menu   = document.getElementById('nav-menu');
+  var toggle = document.getElementById('nav-toggle');
+  if (!menu || !toggle) return;
+  var isOpen = menu.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+};
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') {
+    var menu   = document.getElementById('nav-menu');
+    var toggle = document.getElementById('nav-toggle');
+    if (menu && menu.classList.contains('open')) {
+      menu.classList.remove('open');
+      if (toggle) { toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open menu'); toggle.focus(); }
+    }
+  }
+});
+document.addEventListener('click', function (e) {
+  var menu   = document.getElementById('nav-menu');
+  var toggle = document.getElementById('nav-toggle');
+  var nav    = document.querySelector('nav');
+  if (menu && menu.classList.contains('open') && nav && !nav.contains(e.target)) {
+    menu.classList.remove('open');
+    if (toggle) { toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open menu'); }
   }
 });
