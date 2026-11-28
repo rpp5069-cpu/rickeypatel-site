@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -51,23 +51,23 @@
 <nav>
 <div id="google_translate_element" style="display:none"></div>
 <div class="nav-inner">
-  <a class="nav-brand" href="index.html"><img src="avatar.jpg" class="nav-avatar" alt="Rickey Patel" width="32" height="32" loading="eager"><span class="nav-name">Rickey Patel</span></a>
+  <a class="nav-brand" href="index.html"><img src="avatar.jpg" class="nav-avatar" alt="Rickey Patel" width="32" height="32" loading="eager"><span class="nav-name notranslate" translate="no">Rickey Patel</span></a>
   <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu" onclick="toggleNav()">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
   </button>
   <div class="nav-collapsible" id="nav-menu">
     <ul class="nav-links">
-      <li><a href="research.html"  data-i18n="nav.research">Research</a></li>
-      <li><a href="pipelines.html" data-i18n="nav.engineering">Engineering</a></li>
-      <li><a href="talks.html" data-i18n="nav.talks">Talks</a></li>
-      <li><a href="teaching.html"  data-i18n="nav.teaching">Teaching</a></li>
-      <li><a href="contact.html"   data-i18n="nav.contact">Contact</a></li>
+      <li><a href="research.html" >Research</a></li>
+      <li><a href="pipelines.html">Engineering</a></li>
+      <li><a href="talks.html">Talks</a></li>
+      <li><a href="teaching.html" >Teaching</a></li>
+      <li><a href="contact.html"  >Contact</a></li>
     </ul>
     <div class="nav-controls">
-      <div class="lang-switcher" role="group" aria-label="Language">
-        <button class="lang-btn active" id="lang-en" onclick="setLang('en')" aria-pressed="true">EN</button>
-        <button class="lang-btn" id="lang-gu" onclick="setLang('gu')" aria-pressed="false">ગુ</button>
-        <button class="lang-btn" id="lang-hi" onclick="setLang('hi')" aria-pressed="false">हि</button>
+      <div class="lang-picker-wrap" id="lang-picker-wrap">
+        <button class="lang-globe-btn" id="lang-globe-btn" aria-label="Change language" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLangPicker()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </button>
       </div>
       <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
         <svg id="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -108,19 +108,19 @@
   </svg>
 
   <div class="hero-body">
-  <span class="eyebrow" data-i18n="hero.eyebrow">D.Eng. Student · Penn State University</span>
-  <h1>Rickey Patel</h1>
-  <p class="hero-tagline" data-i18n="hero.tagline">
+  <span class="eyebrow">D.Eng. Student · Penn State University</span>
+  <h1 class="notranslate" translate="no">Rickey Patel</h1>
+  <p class="hero-tagline">
     Using public health data and AI to map where diagnostic care falls short.
   </p>
   <!-- TODO(Rp): Fill in the "Now" text, then remove hidden -->
   <p class="hero-now" hidden><strong>Now:</strong> <!-- TODO(Rp): current focus -->&mdash; <span class="hero-updated">Updated <!-- TODO(Rp): month --> 2026</span></p>
-  <p class="hero-bio" data-i18n="hero.bio1">
+  <p class="hero-bio">
     I'm a D.Eng. student at Penn State, advised by Dr. Satish M. Srinivasan. My praxis, HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets), combines public data from CDC PLACES, AHRQ and HRSA to find census tracts where high health burden meets a shortage of primary care providers, the places I call diagnostic deserts. My goal is to show where new clinics, screening programs and telehealth would reach the people who need them most.
   </p>
   <div class="award-badge">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" color="var(--accent)" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
-    <span data-i18n="hero.award">2025 NABET Best Paper Award — Impact of Artificial Intelligence in the Healthcare Sector</span>
+    <span>2025 NABET Best Paper Award — Impact of Artificial Intelligence in the Healthcare Sector</span>
   </div>
   <div class="hero-links">
     <a class="btn btn-primary" href="rickey-patel-cv.pdf" download>
@@ -144,9 +144,9 @@
 <!-- CREDENTIAL TICKER -->
 <section style="padding-block:0;border-bottom:none;">
   <div class="credential-ticker">
-    <span class="cred-badge"><span class="cred-dot"></span><span data-i18n="cred.deng">D.Eng. Student · Penn State · Expected 2028</span></span>
-    <span class="cred-badge"><span class="cred-dot"></span><span data-i18n="cred.ms">M.S. Information Science · GPA 3.73</span></span>
-    <span class="cred-badge"><span class="cred-dot"></span><span data-i18n="cred.cert">Grad. Cert. Engineering Leadership &amp; Innovation Mgmt</span></span>
+    <span class="cred-badge"><span class="cred-dot"></span><span>D.Eng. Student · Penn State · Expected 2028</span></span>
+    <span class="cred-badge"><span class="cred-dot"></span><span>M.S. Information Science · GPA 3.73</span></span>
+    <span class="cred-badge"><span class="cred-dot"></span><span>Grad. Cert. Engineering Leadership &amp; Innovation Mgmt</span></span>
   </div>
 </section>
 
@@ -182,7 +182,7 @@
 
 <!-- TECH STACK + FEATURED PROJECTS -->
 <section id="stack">
-  <h2 data-i18n="stack.h2">Tech Stack</h2>
+  <h2>Tech Stack</h2>
   <p style="font-size:0.82rem;color:var(--fg-muted);margin-bottom:1rem;">Click a tag to filter featured work.</p>
   <div class="tags" style="margin-bottom:2rem;">
     <span class="stack-tag" data-filter="GCP">GCP</span>
@@ -291,7 +291,7 @@
 
 <!-- RECENT ACTIVITY -->
 <section id="news">
-  <h2 data-i18n="news.h2">Recent Activity</h2>
+  <h2>Recent Activity</h2>
   <div class="timeline">
     <div class="tl-item">
       <div class="tl-year">Nov 2026</div>
@@ -310,15 +310,15 @@
     <div class="tl-item">
       <div class="tl-year">Oct 2026</div>
       <div class="tl-body">
-        <h3 data-i18n="tl1.h3">Two Papers Presented · NABET 2026</h3>
-        <p data-i18n="tl1.p">Presented "Building Trust in AI: Ethical Deployment and Regulatory Oversight in Healthcare" and "Impact and Current State of Artificial Intelligence in the Religious Market" · Session 16, October 22, 2026</p>
+        <h3>Two Papers Presented · NABET 2026</h3>
+        <p>Presented "Building Trust in AI: Ethical Deployment and Regulatory Oversight in Healthcare" and "Impact and Current State of Artificial Intelligence in the Religious Market" · Session 16, October 22, 2026</p>
       </div>
     </div>
     <div class="tl-item">
       <div class="tl-year"><!-- TODO(Rp): month --> 2025</div>
       <div class="tl-body">
-        <h3 data-i18n="tl2.h3">NABET Best Paper Award</h3>
-        <p data-i18n="tl2.p">"Impact of Artificial Intelligence in the Healthcare Sector" · co-authored with Dr. Satish M. Srinivasan</p>
+        <h3>NABET Best Paper Award</h3>
+        <p>"Impact of Artificial Intelligence in the Healthcare Sector" · co-authored with Dr. Satish M. Srinivasan</p>
       </div>
     </div>
   </div>
