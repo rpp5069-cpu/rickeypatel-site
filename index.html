@@ -184,23 +184,57 @@
 <section id="stack">
   <h2>Tech Stack</h2>
   <p style="font-size:0.82rem;color:var(--fg-muted);margin-bottom:1rem;">Click a tag to filter featured work.</p>
-  <div class="tags" style="margin-bottom:2rem;">
-    <span class="stack-tag notranslate" translate="no" data-filter="Python">Python</span>
-    <span class="stack-tag notranslate" translate="no" data-filter="GCP">GCP</span>
-    <span class="stack-tag notranslate" translate="no" data-filter="BigQuery">BigQuery</span>
-    <span class="stack-tag notranslate" translate="no" data-filter="Dataflow">Dataflow</span>
-    <span class="stack-tag notranslate" translate="no" data-filter="Vertex AI">Vertex AI</span>
-    <span class="stack-tag notranslate" translate="no" data-filter="NLP">NLP</span>
-    <span class="stack-tag notranslate" translate="no" data-filter="BERTopic">BERTopic</span>
-    <span class="stack-tag notranslate" translate="no" data-filter="XAI">XAI / SHAP</span>
-    <span class="stack-tag notranslate" translate="no" data-filter="GeoPandas">GeoPandas</span>
-    <span class="stack-tag notranslate" translate="no" data-filter="DuckDB">DuckDB</span>
-    <span class="stack-tag notranslate" translate="no" data-filter="CDC PLACES">CDC PLACES</span>
-    <span class="stack-tag notranslate" translate="no" data-filter="HRSA">HRSA</span>
+  <div class="stack-filter-wrap">
+    <span class="stack-tag stack-tag-all notranslate" translate="no">All</span>
+    <div class="stack-group">
+      <span class="stack-group-label">Cloud &amp; pipelines</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="GCP" title="Google Cloud Platform">GCP</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="Cloud Run" title="Google Cloud Run">Cloud Run</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="Pub/Sub" title="Google Cloud Pub/Sub">Pub/Sub</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="Dataflow" title="Google Cloud Dataflow">Dataflow</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="BigQuery" title="Google BigQuery">BigQuery</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="Vertex AI" title="Google Vertex AI">Vertex AI</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="GitHub Actions">GitHub Actions</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="Google Colab" title="Google Colaboratory">Google Colab</span>
+    </div>
+    <div class="stack-group">
+      <span class="stack-group-label">Big data &amp; infrastructure</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="Docker">Docker</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="Kafka" title="Apache Kafka">Kafka</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="Spark" title="Apache Spark">Spark</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="Hadoop" title="Apache Hadoop">Hadoop</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="MongoDB">MongoDB</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="Kibana">Kibana</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="DuckDB">DuckDB</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="SLURM" title="Simple Linux Utility for Resource Management">SLURM</span>
+    </div>
+    <div class="stack-group">
+      <span class="stack-group-label">ML &amp; NLP</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="NLP" title="natural language processing">NLP</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="BERTopic" title="topic modeling with BERT">BERTopic</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="RoBERTa" title="Robustly Optimized BERT Pretraining Approach">RoBERTa</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="scikit-learn">scikit-learn</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="XAI / SHAP" title="explainable AI / SHapley Additive exPlanations">XAI / SHAP</span>
+    </div>
+    <div class="stack-group">
+      <span class="stack-group-label">Analysis &amp; visualization</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="Python">Python</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="pandas">pandas</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="R" title="R statistical programming language">R</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="GeoPandas">GeoPandas</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="Streamlit">Streamlit</span>
+    </div>
+    <div class="stack-group">
+      <span class="stack-group-label">Data sources</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="CDC PLACES" title="Centers for Disease Control and Prevention, PLACES: Local Data for Better Health">CDC PLACES</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="AHRQ SDOH" title="Agency for Healthcare Research and Quality, Social Determinants of Health Database">AHRQ SDOH</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="HRSA" title="Health Resources and Services Administration">HRSA</span>
+      <span class="stack-tag notranslate" translate="no" data-filter="O*NET" title="Occupational Information Network">O*NET</span>
+    </div>
   </div>
 
   <div class="feat-grid">
-    <div class="feat-card" data-tags="CDC PLACES,AHRQ,HRSA,Census Tracts,Python,GeoPandas">
+    <div class="feat-card" data-tags="Python,pandas,GeoPandas,Google Colab,CDC PLACES,AHRQ SDOH,HRSA">
       <div class="feat-card-inner">
         <div class="feat-thumb feat-thumb-icon" aria-hidden="true">
           <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="44" height="44">
@@ -215,45 +249,45 @@
         <div class="feat-card-body">
           <p class="feat-card-meta">D.Eng. Praxis · In Progress</p>
           <h3 class="notranslate" translate="no">HARVEST-AI</h3>
-          <p>Identifies 4,167 diagnostic-desert census tracts across 46 states — communities where chronic disease burden is highest and primary-care access is most scarce. Data: <span class="notranslate" translate="no">CDC PLACES</span>, <span class="notranslate" translate="no">AHRQ</span>, <span class="notranslate" translate="no">HRSA</span>.</p>
+          <p>Identifies 4,167 diagnostic-desert census tracts across 46 states — communities where chronic disease burden is highest and primary-care access is most scarce. Data: Centers for Disease Control and Prevention, PLACES: Local Data for Better Health (<abbr class="notranslate" translate="no" title="Centers for Disease Control and Prevention, PLACES: Local Data for Better Health">CDC PLACES</abbr>), Agency for Healthcare Research and Quality (<abbr class="notranslate" translate="no" title="Agency for Healthcare Research and Quality">AHRQ</abbr>), Health Resources and Services Administration (<abbr class="notranslate" translate="no" title="Health Resources and Services Administration">HRSA</abbr>).</p>
           <a class="feat-card-link" href="research.html#harvest-ai">View research details →</a>
         </div>
       </div>
     </div>
-    <div class="feat-card" data-tags="GCP,BigQuery,Dataflow,Vertex AI,Kafka,NLP,BERTopic,Python,Spark">
+    <div class="feat-card" data-tags="Python,GCP,Cloud Run,Pub/Sub,Dataflow,BigQuery,Vertex AI,GitHub Actions,NLP,BERTopic,O*NET">
       <div class="feat-card-inner">
         <img src="img/thumb-job-pipeline.webp" alt="GCP job pipeline dashboard — weekly skill-demand charts and tier breakdown" width="176" height="132" loading="lazy" class="feat-thumb feat-thumb-img">
         <div class="feat-card-body">
           <p class="feat-card-meta"><span class="status-dot" aria-label="In production"></span>GCP Pipeline · In Production</p>
           <h3>Job Postings Intelligence Pipeline</h3>
-          <p>GCP-native pipeline: USAJobs + Jooble → Cloud Run → Pub/Sub → Dataflow → BigQuery → Vertex AI AutoML. O*NET 24.2 competency mapping across CS, MBA, Data Analytics, and AI domains.</p>
+          <p>Google Cloud Platform (<abbr class="notranslate" translate="no" title="Google Cloud Platform">GCP</abbr>)-native pipeline: USAJobs + Jooble → Cloud Run → Pub/Sub → Dataflow → BigQuery → Vertex AI AutoML. Occupational Information Network (<abbr class="notranslate" translate="no" title="Occupational Information Network">O*NET</abbr>) 24.2 competency mapping across CS, MBA, Data Analytics, and AI domains.</p>
           <a class="feat-card-link" href="pipelines.html#job-pipeline">View engineering details →</a>
         </div>
       </div>
     </div>
-    <div class="feat-card" data-tags="BigQuery,Vertex AI,NLP,Deep Learning,Python,GeoPandas,R">
+    <div class="feat-card" data-tags="Python,GCP,BigQuery,Vertex AI,NLP,RoBERTa,GeoPandas,R">
       <div class="feat-card-inner">
         <img src="img/thumb-rjld.webp" alt="RJLD dashboard — digital spiritual-facilitation postings by state" width="176" height="132" loading="lazy" class="feat-thumb feat-thumb-img">
         <div class="feat-card-body">
           <p class="feat-card-meta"><span class="status-dot" aria-label="In production"></span>Independent Research · 2024 – Present</p>
           <h3>Religious Job Listings Dataset (RJLD)</h3>
-          <p>Multi-source IRS/Census/SerpAPI pipeline for spiritual facilitation roles. Fine-tuned RoBERTa multi-label classifier with an IAA gate (κ ≥ 0.6). Key finding: r = −0.402 (p = 0.038) — lower-income states show a higher share of digital postings across 27 states.</p>
+          <p>Multi-source Internal Revenue Service (<abbr class="notranslate" translate="no" title="Internal Revenue Service">IRS</abbr>)/Census/SerpAPI pipeline for spiritual facilitation roles. Fine-tuned Robustly Optimized BERT Pretraining Approach (<abbr class="notranslate" translate="no" title="Robustly Optimized BERT Pretraining Approach">RoBERTa</abbr>) multi-label classifier with an inter-annotator agreement (<abbr class="notranslate" translate="no" title="inter-annotator agreement">IAA</abbr>) gate (κ ≥ 0.6). Key finding: r = −0.402 (p = 0.038) — lower-income states show a higher share of digital postings across 27 states.</p>
           <a class="feat-card-link" href="pipelines.html#rjld">View engineering details →</a>
         </div>
       </div>
     </div>
-    <div class="feat-card" data-tags="DuckDB,Streamlit,Python">
+    <div class="feat-card" data-tags="Python,DuckDB,SLURM,Streamlit,scikit-learn">
       <div class="feat-card-inner">
         <img src="img/thumb-roar.webp" alt="ROAR HPC Streamlit dashboard — posting counts and RandomForest classifier results" width="176" height="132" loading="lazy" class="feat-thumb feat-thumb-img">
         <div class="feat-card-body">
           <p class="feat-card-meta">PSU ROAR HPC · SLURM</p>
           <h3>Job Pipeline — ROAR HPC Variant</h3>
-          <p>GCP pipeline adapted for Penn State's ROAR supercomputer: DuckDB replaces BigQuery, a Streamlit analytics dashboard replaces Cloud Run, and SLURM sbatch replaces Cloud Scheduler — full parity, zero cloud dependencies.</p>
+          <p><abbr class="notranslate" translate="no" title="Google Cloud Platform">GCP</abbr> pipeline adapted for Penn State's ROAR supercomputer: DuckDB replaces BigQuery, a Streamlit analytics dashboard replaces Cloud Run, and Simple Linux Utility for Resource Management (<abbr class="notranslate" translate="no" title="Simple Linux Utility for Resource Management">SLURM</abbr>) sbatch replaces Cloud Scheduler — full parity, zero cloud dependencies.</p>
           <a class="feat-card-link" href="pipelines.html#roar">View engineering details →</a>
         </div>
       </div>
     </div>
-    <div class="feat-card" data-tags="Docker,Kafka,Spark,Python,XAI,Deep Learning,Healthcare AI">
+    <div class="feat-card" data-tags="Docker,Kafka,Spark,Hadoop,MongoDB,Kibana,XAI / SHAP">
       <div class="feat-card-inner">
         <div class="feat-thumb feat-thumb-icon" aria-hidden="true">
           <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="44" height="44">
@@ -273,7 +307,7 @@
         <div class="feat-card-body">
           <p class="feat-card-meta">Healthcare AI Curriculum Development</p>
           <h3>Healthcare AI Capstone Curriculum</h3>
-          <p>Graduate-level capstone built around HealthRiskAI, a fictional open-source pipeline processing healthcare claims data. Clinical Stewardship rubric with mandatory fairness audits and XAI ethics-by-design at every milestone. Tech stack: Docker, Kafka, Spark, Hadoop, MongoDB, Kibana, GitHub.</p>
+          <p>Graduate-level capstone built around HealthRiskAI, a fictional open-source pipeline processing healthcare claims data. Clinical Stewardship rubric with mandatory fairness audits and explainable AI (<abbr class="notranslate" translate="no" title="explainable AI">XAI</abbr>) ethics-by-design at every milestone. Tech stack: Docker, Kafka, Spark, Hadoop, MongoDB, Kibana, GitHub.</p>
           <a class="feat-card-link" href="teaching.html#healthcare-ai-capstone">View course details →</a>
         </div>
       </div>
