@@ -154,7 +154,7 @@
 
       <details class="case-details">
         <summary>Data</summary>
-        <div><p>Job posting data from <span class="notranslate" translate="no">USAJobs</span> and Jooble APIs. Each posting is deduplicated by MD5 hash of title + organization + location (lowercased), enriched with <span class="notranslate" translate="no">O*NET</span> 24.2 competency keywords across 12 competency families, and scored 0–12 for domain relevance. Historical epoch boundary: January 1, 2026.</p></div>
+        <div><p>Job posting data from <span class="notranslate" translate="no">USAJobs</span> and Jooble APIs. Each posting is deduplicated by SHA-1 hash of title + organization + location (lowercased), enriched with <span class="notranslate" translate="no">O*NET</span> 24.2 competency keywords across 12 competency families, and scored 0–12 for domain relevance. Historical epoch boundary: January 1, 2026.</p></div>
       </details>
 
       <details class="case-details" open>
@@ -276,7 +276,7 @@
 
       <details class="case-details">
         <summary>Data</summary>
-        <div><p>IRS, U.S. Census, USDA, and SerpAPI data covering spiritual-facilitation postings across 27 U.S. states. Annotated with four thematic labels; inter-annotator agreement (Cohen's κ ≥ 0.6 per label) gates model training. Deduplication uses the same MD5 key as the GCP pipeline.</p></div>
+        <div><p>IRS, U.S. Census, USDA, and SerpAPI data covering spiritual-facilitation postings across 27 U.S. states. Annotated with four thematic labels; inter-annotator agreement (Cohen's κ ≥ 0.6 per label) gates model training. Deduplication uses the same SHA-1 key as the GCP pipeline.</p></div>
       </details>
 
       <details class="case-details" open>
