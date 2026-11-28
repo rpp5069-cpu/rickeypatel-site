@@ -66,7 +66,7 @@
   <p>The Dataflow job completed with no errors and zero output. The root cause: I used <code>ReadFromText</code> on a GCS bucket that stored JSON arrays, not newline-delimited JSON. The transform received one giant string per file and silently skipped everything that failed the schema check. Fixing it meant switching to a custom source that read the whole file and expanded the array. Validate outputs, not just job status.</p>
 
   <h3>3. Duplicates</h3>
-  <p>Running the collector more than once produced duplicate postings. I solved it with a staging table in BigQuery and a <code>MERGE</code> on the MD5 hash of <code>lower(title + org + location)</code>. The hash is now the dedup key across every table in the pipeline. Deduplicating where the data is easiest to compare — before it fans out into downstream tables — was much simpler than trying to deduplicate after the fact.</p>
+  <p>Running the collector more than once produced duplicate postings. I solved it with a staging table in BigQuery and a <code>MERGE</code> on the SHA-1 hash of <code>lower(title + org + location)</code>. The hash is now the dedup key across every table in the pipeline. Deduplicating where the data is easiest to compare — before it fans out into downstream tables — was much simpler than trying to deduplicate after the fact.</p>
 
   <h2>What I would tell someone starting the same move</h2>
   <ul>
