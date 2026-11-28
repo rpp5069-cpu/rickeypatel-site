@@ -32,7 +32,7 @@
     <ul class="nav-links">
       <li><a href="research.html" >Research</a></li>
       <li><a href="pipelines.html" class="current">Engineering</a></li>
-      <li><a href="talks.html">Talks</a></li>
+      <li><a href="talks.html">Presentations</a></li>
       <li><a href="teaching.html" >Teaching</a></li>
       <li><a href="contact.html"  >Contact</a></li>
     </ul>
@@ -57,7 +57,7 @@
 <section class="page-hero" style="border-bottom:1px solid var(--border);">
   <span class="eyebrow">Production Engineering</span>
   <h1>Engineering</h1>
-  <p>Production pipelines for public health research and job market analytics — built on GCP, Apache Beam, Vertex AI, and open federal health datasets (CDC PLACES, AHRQ, HRSA).</p>
+  <p>Data pipelines for public health research and job market analytics.</p>
 </section>
 
 <!-- PROJECTS -->
@@ -66,57 +66,78 @@
 
   <!-- HARVEST-AI -->
   <div class="project-card" id="harvest-ai">
-    <p class="project-meta"><span class="status-dot" aria-label="In progress"></span>D.Eng. Praxis · In Progress</p>
-    <h3>HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets)</h3>
+    <p class="project-meta">D.Eng. Praxis · In Progress</p>
+    <h3 class="notranslate" translate="no">HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets)</h3>
 
-    <details class="case-details">
+    <details class="case-details" open>
       <summary>Problem</summary>
-      <div><p>Identifying census tracts where high health burden meets a shortage of primary care — the places I call diagnostic deserts. The analysis merges tract-level measures from CDC PLACES with federal shortage-area designations from AHRQ and HRSA, ranks tracts by burden and access, and flags those that fall short on both. Everything runs on publicly available data.</p></div>
+      <div><p>Identifying census tracts where high chronic disease burden meets a shortage of primary care — the places I call diagnostic deserts. A diagnostic desert is a tract in the top quartile of burden (average prevalence of diabetes, heart disease, <span class="notranslate" translate="no">COPD</span>, asthma, depression, and stroke) in a non-metro county with an active primary-care <span class="notranslate" translate="no">HRSA HPSA</span> designation. <span class="notranslate" translate="no">HRSA</span> designates shortage areas; the <span class="notranslate" translate="no">AHRQ</span> Social Determinants of Health Database supplies the social-factor predictors. Everything runs on publicly available data.</p></div>
     </details>
 
     <details class="case-details">
       <summary>Data</summary>
-      <div><p>CDC PLACES (tract-level health outcome prevalence), AHRQ (healthcare cost and utilization), and HRSA Health Professional Shortage Area (HPSA) designations. All datasets are public and reproducible. Tracts are joined on FIPS code.</p></div>
+      <div><p><span class="notranslate" translate="no">CDC PLACES</span> 2024 (tract-level chronic disease prevalence), <span class="notranslate" translate="no">AHRQ</span> Social Determinants of Health Database (poverty, food access, insurance, employment), <span class="notranslate" translate="no">HRSA HPSA</span> designations (primary-care shortage areas), and <span class="notranslate" translate="no">ACS</span> 5-year 2022 — all joined on tract <span class="notranslate" translate="no">GEOID</span>. Runs in <span class="notranslate" translate="no">Google Colab</span> (Python, pandas). Kentucky and Pennsylvania are excluded: no tract-level <span class="notranslate" translate="no">CDC PLACES</span> estimates for those states.</p></div>
     </details>
 
-    <details class="case-details" open>
+    <details class="case-details">
       <summary>Architecture</summary>
       <div>
-        <p class="methods-label" style="margin:0 0 0.5rem;">Data flow</p>
-        <div class="arch-svg-wrap" aria-label="HARVEST-AI data flow: CDC PLACES, AHRQ, HRSA HPSA → merge on tract FIPS → burden ranking → high-burden tracts → diagnostic-desert flags">
-          <svg viewBox="0 0 760 52" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" style="min-width:540px;">
+        <p class="methods-label" style="margin:0 0 0.5rem;">Four-step analysis</p>
+        <div class="arch-svg-wrap" aria-label="HARVEST-AI pipeline: Collect and link → Score burden → Match shortages → Map and explain">
+          <svg viewBox="0 0 620 52" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" style="min-width:400px;max-width:100%;">
             <defs>
               <marker id="arr-h" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
                 <path d="M0,0 L6,3 L0,6 Z" fill="var(--fg-muted)"/>
               </marker>
             </defs>
-            <rect x="1"   y="12" width="130" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
-            <rect x="151" y="12" width="130" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
-            <rect x="301" y="12" width="110" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
-            <rect x="431" y="12" width="130" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
-            <rect x="581" y="12" width="150" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1.6"/>
-            <line x1="132" y1="26" x2="148" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-h)"/>
-            <line x1="282" y1="26" x2="298" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-h)"/>
-            <line x1="412" y1="26" x2="428" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-h)"/>
-            <line x1="562" y1="26" x2="578" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-h)"/>
-            <text x="66"  y="27" font-size="8"   font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">CDC PLACES +</text>
-            <text x="66"  y="36" font-size="8"   font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">AHRQ + HRSA HPSA</text>
-            <text x="216" y="27" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Merge on</text>
-            <text x="216" y="36" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">tract FIPS</text>
-            <text x="356" y="27" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Burden</text>
-            <text x="356" y="36" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">ranking</text>
-            <text x="496" y="27" font-size="8"   font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">High-burden</text>
-            <text x="496" y="36" font-size="8"   font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">tracts</text>
-            <text x="656" y="27" font-size="8"   font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Diagnostic-desert</text>
-            <text x="656" y="36" font-size="8"   font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">flags</text>
+            <rect x="1"   y="12" width="140" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+            <rect x="161" y="12" width="140" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+            <rect x="321" y="12" width="140" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+            <rect x="481" y="12" width="138" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1.6"/>
+            <line x1="142" y1="26" x2="158" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-h)"/>
+            <line x1="302" y1="26" x2="318" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-h)"/>
+            <line x1="462" y1="26" x2="478" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-h)"/>
+            <text x="71"  y="27" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Collect &amp; link</text>
+            <text x="71"  y="36" font-size="8"   font-family="var(--sans)" fill="var(--fg-muted)" text-anchor="middle">CDC/AHRQ/HRSA/ACS</text>
+            <text x="231" y="27" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Score burden</text>
+            <text x="231" y="36" font-size="8"   font-family="var(--sans)" fill="var(--fg-muted)" text-anchor="middle">top-quartile flag</text>
+            <text x="391" y="27" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Match shortages</text>
+            <text x="391" y="36" font-size="8"   font-family="var(--sans)" fill="var(--fg-muted)" text-anchor="middle">HRSA HPSA overlap</text>
+            <text x="550" y="27" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Map &amp; explain</text>
+            <text x="550" y="36" font-size="8"   font-family="var(--sans)" fill="var(--fg-muted)" text-anchor="middle">Pearson r, choropleth</text>
+          </svg>
+        </div>
+        <p style="font-size:0.8rem;color:var(--fg-muted);margin-top:0.5rem;">Runs entirely in <span class="notranslate" translate="no">Google Colab</span> — no cloud infrastructure required.</p>
+      </div>
+    </details>
+
+    <details class="case-details">
+      <summary>Results</summary>
+      <div>
+        <div class="stat-callout notranslate" translate="no" style="margin-bottom:0.75rem;">4,167 diagnostic-desert tracts &nbsp;·&nbsp; 472 counties &nbsp;·&nbsp; 46 of 50 states &nbsp;·&nbsp; 5.0% of U.S. tracts</div>
+        <!-- Funnel: 83,522 → 19,698 → 4,167 -->
+        <div aria-label="Funnel: 83,522 U.S. tracts, 19,698 high-burden tracts, 4,167 diagnostic deserts">
+          <svg viewBox="0 0 480 56" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;">
+            <defs><marker id="arr-fh" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--fg-muted)"/></marker></defs>
+            <rect x="1"   y="12" width="140" height="30" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+            <rect x="171" y="12" width="140" height="30" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1.2"/>
+            <rect x="341" y="12" width="138" height="30" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="2"/>
+            <line x1="142" y1="27" x2="168" y2="27" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-fh)"/>
+            <line x1="312" y1="27" x2="338" y2="27" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-fh)"/>
+            <text x="71"  y="24" font-size="9" font-family="var(--sans)" font-weight="700" fill="var(--accent)" text-anchor="middle">83,522 U.S. tracts</text>
+            <text x="71"  y="35" font-size="8" font-family="var(--sans)" fill="var(--fg-muted)" text-anchor="middle">all tracts</text>
+            <text x="241" y="24" font-size="9" font-family="var(--sans)" font-weight="700" fill="var(--accent)" text-anchor="middle">19,698 high-burden</text>
+            <text x="241" y="35" font-size="8" font-family="var(--sans)" fill="var(--fg-muted)" text-anchor="middle">top-quartile burden</text>
+            <text x="410" y="24" font-size="9" font-family="var(--sans)" font-weight="700" fill="var(--accent)" text-anchor="middle">4,167 deserts</text>
+            <text x="410" y="35" font-size="8" font-family="var(--sans)" fill="var(--fg-muted)" text-anchor="middle">+ HPSA shortage</text>
           </svg>
         </div>
       </div>
     </details>
 
     <div class="tags" style="margin-top:1rem;">
-      <span class="tag">CDC PLACES</span><span class="tag">AHRQ</span><span class="tag">HRSA</span>
-      <span class="tag">Census Tract</span><span class="tag">GeoPandas</span><span class="tag">Python</span>
+      <span class="tag notranslate" translate="no">CDC PLACES</span><span class="tag notranslate" translate="no">AHRQ</span><span class="tag notranslate" translate="no">HRSA</span>
+      <span class="tag notranslate" translate="no">Census Tract</span><span class="tag notranslate" translate="no">Google Colab</span><span class="tag notranslate" translate="no">Python</span>
     </div>
   </div>
 
@@ -128,12 +149,12 @@
 
       <details class="case-details">
         <summary>Problem</summary>
-        <div><p>A fully GCP-native pipeline collecting job postings across CS, MBA, Data Analytics, and AI domains from USAJobs and Jooble, scoring relevance, and mapping every role to O*NET 24.2 competency frameworks. Migrated from a Google Colab prototype to Cloud Run, BigQuery, and Cloud Scheduler, with a nine-phase interactive analytics dashboard and GitHub Actions auto-deploy.</p></div>
+        <div><p>A fully <span class="notranslate" translate="no">GCP</span>-native pipeline collecting job postings across CS, MBA, Data Analytics, and AI domains from <span class="notranslate" translate="no">USAJobs</span> and Jooble, scoring relevance, and mapping every role to <span class="notranslate" translate="no">O*NET</span> 24.2 competency frameworks. Migrated from a <span class="notranslate" translate="no">Google Colab</span> prototype to <span class="notranslate" translate="no">Cloud Run</span>, <span class="notranslate" translate="no">BigQuery</span>, <span class="notranslate" translate="no">Dataflow</span>, and <span class="notranslate" translate="no">Vertex AI</span>, with a weekly <span class="notranslate" translate="no">GitHub Actions</span> schedule triggering each collection run and a nine-phase interactive analytics dashboard.</p></div>
       </details>
 
       <details class="case-details">
         <summary>Data</summary>
-        <div><p>Job posting data from USAJobs and Jooble APIs. Each posting is deduplicated by MD5 hash of title + organization + location (lowercased), enriched with O*NET 24.2 competency keywords across six families, and scored 0–12 for domain relevance. Historical epoch boundary: January 1, 2026.</p></div>
+        <div><p>Job posting data from <span class="notranslate" translate="no">USAJobs</span> and Jooble APIs. Each posting is deduplicated by the first 12 hex characters of a SHA-1 hash of title + company + location (<code>make_hash()</code>), enriched with <span class="notranslate" translate="no">O*NET</span> 24.2 competency keywords across 12 competency families, and scored 0–12 for domain relevance. Historical epoch boundary: January 1, 2026.</p></div>
       </details>
 
       <details class="case-details" open>
@@ -209,18 +230,20 @@
       <details class="case-details">
         <summary>Results</summary>
         <div>
-          <p class="methods-label" style="margin:0 0 0.5rem;">Outcomes</p>
-          <div class="outcomes-row">
-            <div class="outcome-cell"><span class="outcome-label">Postings Collected</span><span class="outcome-val">53,660 unique postings (26 weekly snapshots, Jun–Nov 2026)</span></div>
-            <div class="outcome-cell"><span class="outcome-label">Runs / Week</span><span class="outcome-val">Weekly (every Monday)</span></div>
-            <div class="outcome-cell"><span class="outcome-label">Infrastructure Cost</span><span class="outcome-val">Under $600/year</span></div>
-            <div class="outcome-cell"><span class="outcome-label">Run Time</span><span class="outcome-val">Under 10 minutes (typically 6–9)</span></div>
-          </div>
           <!-- TODO(Rp): Add key quantitative results (classifier accuracy, latency, throughput) -->
         </div>
       </details>
 
     </div><!-- /.case-details wrapper -->
+
+    <!-- Outcomes row shown outside collapsed details -->
+    <p class="methods-label" style="margin:0.75rem 0 0.5rem;">Outcomes</p>
+    <div class="outcomes-row">
+      <div class="outcome-cell"><span class="outcome-label">Postings Collected</span><span class="outcome-val">53,660 unique postings (26 weekly snapshots, Jun–Nov 2026)</span></div>
+      <div class="outcome-cell"><span class="outcome-label">Runs / Week</span><span class="outcome-val">Weekly (every Monday)</span></div>
+      <div class="outcome-cell"><span class="outcome-label">Infrastructure Cost</span><span class="outcome-val">Under $600/year</span></div>
+      <div class="outcome-cell"><span class="outcome-label">Run Time</span><span class="outcome-val">Under 10 minutes (typically 6–9)</span></div>
+    </div>
 
     <div class="project-links" style="margin-top:1rem;">
       <a class="project-link" href="https://github.com/rpp5069-cpu/job-pipeline" target="_blank" rel="noopener">
@@ -233,10 +256,10 @@
       </button>
     </div>
     <div class="tags" style="margin-top:0.75rem;">
-      <span class="tag">Cloud Run</span><span class="tag">Pub/Sub</span>
-      <span class="tag">Dataflow</span><span class="tag">BigQuery</span>
-      <span class="tag">Vertex AI</span><span class="tag">Apache Beam</span>
-      <span class="tag">O*NET 24.2</span><span class="tag">Python</span><span class="tag">Plotly</span>
+      <span class="tag notranslate" translate="no">Cloud Run</span><span class="tag notranslate" translate="no">Pub/Sub</span>
+      <span class="tag notranslate" translate="no">Dataflow</span><span class="tag notranslate" translate="no">BigQuery</span>
+      <span class="tag notranslate" translate="no">Vertex AI</span><span class="tag notranslate" translate="no">Apache Beam</span>
+      <span class="tag notranslate" translate="no">O*NET 24.2</span><span class="tag notranslate" translate="no">Python</span><span class="tag notranslate" translate="no">Plotly</span>
     </div>
   </div>
 
@@ -253,7 +276,7 @@
 
       <details class="case-details">
         <summary>Data</summary>
-        <div><p>IRS, U.S. Census, USDA, and SerpAPI data covering spiritual-facilitation postings across 27 U.S. states. Annotated with four thematic labels; inter-annotator agreement (Cohen's κ ≥ 0.6 per label) gates model training. Deduplication uses the same MD5 key as the GCP pipeline.</p></div>
+        <div><p>IRS, U.S. Census, USDA, and SerpAPI data covering spiritual-facilitation postings across 27 U.S. states. Annotated with four thematic labels; inter-annotator agreement (Cohen's κ ≥ 0.6 per label) gates model training. Deduplication uses the same SHA-1 key as the GCP pipeline.</p></div>
       </details>
 
       <details class="case-details" open>
@@ -320,10 +343,10 @@
       </button>
     </div>
     <div class="tags" style="margin-top:0.75rem;">
-      <span class="tag">RoBERTa</span><span class="tag">Vertex AI</span>
-      <span class="tag">BigQuery</span><span class="tag">SerpAPI</span>
-      <span class="tag">NLP</span><span class="tag">Cohen's κ</span>
-      <span class="tag">GeoPandas</span><span class="tag">Python</span>
+      <span class="tag notranslate" translate="no">RoBERTa</span><span class="tag notranslate" translate="no">Vertex AI</span>
+      <span class="tag notranslate" translate="no">BigQuery</span><span class="tag notranslate" translate="no">SerpAPI</span>
+      <span class="tag notranslate" translate="no">NLP</span><span class="tag notranslate" translate="no">Cohen's κ</span>
+      <span class="tag notranslate" translate="no">GeoPandas</span><span class="tag notranslate" translate="no">Python</span>
     </div>
   </div>
 
@@ -387,9 +410,9 @@
       </button>
     </div>
     <div class="tags" style="margin-top:0.75rem;">
-      <span class="tag">DuckDB</span><span class="tag">SLURM</span>
-      <span class="tag">Streamlit</span><span class="tag">scikit-learn</span>
-      <span class="tag">Python</span><span class="tag">HPC</span>
+      <span class="tag notranslate" translate="no">DuckDB</span><span class="tag notranslate" translate="no">SLURM</span>
+      <span class="tag notranslate" translate="no">Streamlit</span><span class="tag notranslate" translate="no">scikit-learn</span>
+      <span class="tag notranslate" translate="no">Python</span><span class="tag notranslate" translate="no">HPC</span>
     </div>
   </div>
 
@@ -403,7 +426,7 @@
     <a href="index.html">Home</a>
     <a href="research.html">Research</a>
     <a href="pipelines.html">Engineering</a>
-    <a href="talks.html">Talks</a>
+    <a href="talks.html">Presentations</a>
     <a href="teaching.html">Teaching</a>
     <a href="contact.html">Contact</a>
   </div>

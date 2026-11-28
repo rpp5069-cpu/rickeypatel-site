@@ -589,7 +589,12 @@ window.rpToggleCite = function (btn) {
   document.addEventListener('DOMContentLoaded', function () {
     buildPanel();
 
-    _currentLang = readStorage();
+    var stored = readStorage();
+    // Validate: must be 'en' or a known code in the picker's list
+    var validCodes = { en: 1 };
+    LANGS.forEach(function (l) { validCodes[l.code] = 1; });
+    if (!validCodes[stored]) { writeStorage('en'); stored = 'en'; }
+    _currentLang = stored;
     updateGlobeState();
 
     // If a non-English language was saved, restore RTL dir and auto-load GT
