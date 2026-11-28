@@ -171,7 +171,7 @@ h1 em { font-style:italic; }
   font-size: clamp(1.05rem, 2.5vw, 1.2rem);
   color:var(--fg); line-height:1.55;
   max-width:56ch; margin-bottom:1.5rem;
-  font-style:italic;
+  font-style:italic; text-wrap:balance;
 }
 .hero-bio {
   font-size:0.975rem; color:var(--fg-muted);
@@ -478,6 +478,10 @@ body                                 { top: 0 !important; }
 .before-after-label { background:var(--accent-pale); color:var(--accent); font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:0.4rem 0.75rem; }
 .before-after-body { padding:0.75rem; overflow-x:auto; }
 @media (max-width:560px) { .before-after { grid-template-columns:1fr; } }
+/* When only the After panel is visible (Before is hidden), expand it to full width */
+.before-after:has(.before-after-panel[hidden]) { grid-template-columns:1fr; }
+.before-after:has(.before-after-panel[hidden]) .before-after-panel:not([hidden]) .before-after-body { overflow-x:visible; }
+.before-after:has(.before-after-panel[hidden]) .before-after-panel:not([hidden]) svg { min-width:0!important; }
 
 /* ── Case study details ── */
 .case-details { margin:0.75rem 0 0; display:flex; flex-direction:column; gap:0.5rem; }
