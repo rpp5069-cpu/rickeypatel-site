@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Rickey Patel — Notes</title>
+    <link>https://rickeypatel.com/notes/</link>
+    <description>Short technical notes on AI pipelines, NLP, GCP engineering, and what I'm learning during the D.Eng. at Penn State.</description>
+    <language>en</language>
+    <lastBuildDate>Thu, 27 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://rickeypatel.com/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <!-- TODO(Rp): Add <item> entries here when posts are published. Template:
+    <item>
+      <title>Post title</title>
+      <link>https://rickeypatel.com/notes/slug.html</link>
+      <guid isPermaLink="true">https://rickeypatel.com/notes/slug.html</guid>
+      <pubDate>Day, DD Mon YYYY HH:MM:SS +0000</pubDate>
+      <description>Short summary of the post.</description>
+    </item>
+    -->
+
+  </channel>
+</rss>
