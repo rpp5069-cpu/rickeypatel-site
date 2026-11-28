@@ -32,7 +32,7 @@
     <ul class="nav-links">
       <li><a href="research.html"  class="current">Research</a></li>
       <li><a href="pipelines.html">Engineering</a></li>
-      <li><a href="talks.html">Talks</a></li>
+      <li><a href="talks.html">Presentations</a></li>
       <li><a href="teaching.html" >Teaching</a></li>
       <li><a href="contact.html"  >Contact</a></li>
     </ul>
@@ -57,7 +57,7 @@
 <section class="page-hero" style="border-bottom:1px solid var(--border);">
   <span class="eyebrow">Academic Research</span>
   <h1>Research &amp; Publications</h1>
-  <p>My current research is HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets), my D.Eng. praxis. I merge tract-level health measures with federal shortage-area designations to rank communities by burden and access, then flag the tracts that fall short on both. Everything is built on publicly available data, so anyone can reproduce and extend the results. Before this, I studied how AI is reshaping the skills employers ask for; that work is below under Earlier Research.</p>
+  <p>My current research is <span class="notranslate" translate="no">HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets)</span>, my D.Eng. praxis. I use <span class="notranslate" translate="no">CDC PLACES</span>, the <span class="notranslate" translate="no">AHRQ</span> Social Determinants of Health Database, and <span class="notranslate" translate="no">HRSA</span> shortage-area designations to identify census tracts where chronic disease burden is high and primary care access is scarce — the places I call diagnostic deserts. I also study how AI reshapes the skills employers demand; that work is below.</p>
 </section>
 
 <!-- RESEARCH PILLARS -->
@@ -67,28 +67,64 @@
   <!-- HARVEST-AI: lead research -->
   <div class="pillar" id="harvest-ai">
     <span class="pillar-label">Research Pillar 1</span>
-    <h3>HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets)</h3>
-    <p>My current research is HARVEST-AI, my D.Eng. praxis. I merge tract-level health measures with federal shortage-area designations to rank communities by burden and access, then flag the tracts that fall short on both. Everything is built on publicly available data, so anyone can reproduce and extend the results.</p>
+    <h3 class="notranslate" translate="no">HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets)</h3>
+
+    <p>A <strong>diagnostic desert</strong> is a census tract in the top quartile of chronic disease burden — the average prevalence of diabetes, heart disease, <span class="notranslate" translate="no">COPD</span>, asthma, depression, and stroke — in a non-metro county with an active primary-care <span class="notranslate" translate="no">HRSA HPSA</span> designation.</p>
+
+    <div class="stat-callout notranslate" translate="no">4,167 diagnostic-desert tracts &nbsp;·&nbsp; 472 counties &nbsp;·&nbsp; 46 of 50 states &nbsp;·&nbsp; 5.0% of U.S. tracts</div>
+
+    <!-- Funnel: 83,522 → 19,698 → 4,167 -->
+    <div style="margin:1rem 0;" aria-label="Funnel: 83,522 U.S. tracts, 19,698 high-burden tracts, 4,167 diagnostic deserts">
+      <svg viewBox="0 0 480 56" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;">
+        <defs><marker id="arr-f" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--fg-muted)"/></marker></defs>
+        <rect x="1"   y="12" width="140" height="30" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+        <rect x="171" y="12" width="140" height="30" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1.2"/>
+        <rect x="341" y="12" width="138" height="30" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="2"/>
+        <line x1="142" y1="27" x2="168" y2="27" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-f)"/>
+        <line x1="312" y1="27" x2="338" y2="27" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-f)"/>
+        <text x="71"  y="24" font-size="9" font-family="var(--sans)" font-weight="700" fill="var(--accent)" text-anchor="middle">83,522 U.S. tracts</text>
+        <text x="71"  y="35" font-size="8" font-family="var(--sans)" fill="var(--fg-muted)" text-anchor="middle">all tracts</text>
+        <text x="241" y="24" font-size="9" font-family="var(--sans)" font-weight="700" fill="var(--accent)" text-anchor="middle">19,698 high-burden</text>
+        <text x="241" y="35" font-size="8" font-family="var(--sans)" fill="var(--fg-muted)" text-anchor="middle">top-quartile burden</text>
+        <text x="410" y="24" font-size="9" font-family="var(--sans)" font-weight="700" fill="var(--accent)" text-anchor="middle">4,167 deserts</text>
+        <text x="410" y="35" font-size="8" font-family="var(--sans)" fill="var(--fg-muted)" text-anchor="middle">+ HPSA shortage</text>
+      </svg>
+    </div>
+
+    <p><strong>Research questions:</strong></p>
+    <ol style="margin:0.5rem 0 1rem;padding-left:1.4rem;line-height:1.9;">
+      <li>Which census tracts carry the highest chronic disease burden?</li>
+      <li>Which of those tracts lie within a primary-care shortage area?</li>
+      <li>How large is the diagnostic-desert intersection, and where is it concentrated?</li>
+      <li>What social determinants — poverty, food access, insurance — predict burden in shortage-area tracts?</li>
+    </ol>
+
+    <p><strong>Top social drivers</strong> (Pearson <em>r</em> with burden): food stamp use below poverty — a food insecurity proxy — <em>r</em> = 0.59; poverty rate, <em>r</em> = 0.55; less than high school, <em>r</em> = 0.36; unemployment, <em>r</em> = 0.30; insurance coverage (uninsured under 64 and all ages), <em>r</em> ≤ 0.30. Data: <span class="notranslate" translate="no">CDC PLACES</span> 2024, <span class="notranslate" translate="no">AHRQ</span> Social Determinants of Health Database, <span class="notranslate" translate="no">HRSA HPSA</span> designations, <span class="notranslate" translate="no">ACS</span> 5-year 2022; joined on tract <span class="notranslate" translate="no">GEOID</span>.</p>
+
+    <p><strong>Limitations:</strong> <span class="notranslate" translate="no">HPSA</span> status is applied at the county level, so every tract in an HPSA county is flagged even if individual tracts vary. Correlations are descriptive, not causal; findings reflect a single data vintage and exclude Kentucky and Pennsylvania, which have no tract-level <span class="notranslate" translate="no">CDC PLACES</span> disease estimates.</p>
+
+    <p style="font-size:0.85rem;color:var(--fg-muted);">Advisors: Dr. Satish Mahadevan Srinivasan and Professor Jacqueline Markle &nbsp;·&nbsp; <a href="files/patel-wids2026-poster.pdf" download type="application/pdf" style="color:var(--accent);">Poster (PDF)</a></p>
+
     <!-- TODO(Rp): Add HARVEST-AI map image once available; replace figure hidden below -->
     <figure class="research-figure" hidden>
       <div class="research-figure-placeholder">
         <strong style="display:block;margin-bottom:0.3rem;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;">Figure Slot</strong>
         Choropleth or tract-level map of diagnostic deserts goes here
       </div>
-      <figcaption>Census tracts flagged as diagnostic deserts: high health burden in a primary care shortage area. Data: CDC PLACES, AHRQ, HRSA.</figcaption>
+      <figcaption>Census tracts flagged as diagnostic deserts: high health burden in a primary care shortage area.</figcaption>
     </figure>
     <div class="tags" style="margin-top:1rem;">
-      <span class="tag">CDC PLACES</span><span class="tag">AHRQ</span><span class="tag">HRSA</span>
-      <span class="tag">Census Tract</span><span class="tag">Geospatial</span><span class="tag">Python</span>
+      <span class="tag notranslate" translate="no">CDC PLACES</span><span class="tag notranslate" translate="no">AHRQ</span><span class="tag notranslate" translate="no">HRSA</span>
+      <span class="tag notranslate" translate="no">Census Tract</span><span class="tag notranslate" translate="no">Geospatial</span><span class="tag">Python</span>
     </div>
   </div>
 
   <div class="pillar">
-    <span class="pillar-label">Earlier Research</span>
+    <span class="pillar-label">Ongoing research</span>
     <h3>Macro Labor Market Shifts</h3>
     <p>Earlier work on how AI adoption changes the composition of skills that employers actually demand. Using production ETL pipelines on GCP (BigQuery, Dataflow, Cloud Storage), I collected longitudinal job posting data from USAJobs and Jooble, then applied BERTopic and LDA to extract occupational skill signals across CS, MBA, Data Analytics, and AI domains.</p>
     <p>The central research question: as machine learning capabilities expand, which human competencies become scarcer, which become redundant, and which new hybrid skill clusters emerge? Every role was mapped to O*NET 24.2 competency frameworks to enable cross-sector, longitudinal comparisons.</p>
-    <div class="stat-callout">Four domains · 12 O*NET competency families · Longitudinal since 2025 · 53,660 postings collected</div>
+    <div class="stat-callout notranslate" translate="no">Four domains · 12 O*NET 24.2 competency families · Longitudinal since 2025 · 53,660 postings collected</div>
     <!-- TODO(Rp): Insert skill-trend chart or competency network figure when ready -->
     <figure class="research-figure" hidden>
       <div class="research-figure-placeholder">
@@ -98,9 +134,9 @@
       <figcaption>Figure 1 — Skill demand in CS, MBA, Data Analytics and AI job postings, mapped to O*NET 24.2.</figcaption>
     </figure>
     <div class="tags" style="margin-top:1rem;">
-      <span class="tag">BERTopic</span><span class="tag">LDA</span><span class="tag">NLP</span>
-      <span class="tag">BigQuery</span><span class="tag">Dataflow</span><span class="tag">Vertex AI</span>
-      <span class="tag">O*NET 24.2</span><span class="tag">Python</span>
+      <span class="tag notranslate" translate="no">BERTopic</span><span class="tag notranslate" translate="no">LDA</span><span class="tag notranslate" translate="no">NLP</span>
+      <span class="tag notranslate" translate="no">BigQuery</span><span class="tag notranslate" translate="no">Dataflow</span><span class="tag notranslate" translate="no">Vertex AI</span>
+      <span class="tag notranslate" translate="no">O*NET 24.2</span><span class="tag notranslate" translate="no">Python</span>
     </div>
   </div>
 
@@ -119,9 +155,9 @@
       <figcaption>Figure 2 — Share of digital spiritual-facilitation postings by state, 27 states. Lower-income states show a higher share (r = −0.402, p = 0.038).</figcaption>
     </figure>
     <div class="tags" style="margin-top:1rem;">
-      <span class="tag">OLS Regression</span><span class="tag">Moran's I</span>
-      <span class="tag">GeoPandas</span><span class="tag">SerpAPI</span>
-      <span class="tag">Census Data</span><span class="tag">Network Analysis</span><span class="tag">R</span>
+      <span class="tag notranslate" translate="no">OLS Regression</span><span class="tag notranslate" translate="no">Moran's I</span>
+      <span class="tag notranslate" translate="no">GeoPandas</span><span class="tag notranslate" translate="no">SerpAPI</span>
+      <span class="tag notranslate" translate="no">Census Data</span><span class="tag notranslate" translate="no">Network Analysis</span><span class="tag notranslate" translate="no">R</span>
     </div>
   </div>
 
@@ -130,9 +166,9 @@
     <h3>Healthcare Workforce Equity &amp; XAI Ethics</h3>
     <p>Earlier work examined how clinical AI reshapes the skill profiles of roles from diagnostics to telemedicine. The project developed an XAI ethics-by-design framework with fairness audits and real-time streaming pipelines — co-authored with Dr. Satish M. Srinivasan — and produced the 2025 NABET Best Paper Award for "Impact of Artificial Intelligence in the Healthcare Sector".</p>
     <div class="tags" style="margin-top:1rem;">
-      <span class="tag">XAI / SHAP</span><span class="tag">Deep Learning</span>
-      <span class="tag">Kafka</span><span class="tag">Spark</span><span class="tag">Flink</span>
-      <span class="tag">Power BI</span>
+      <span class="tag notranslate" translate="no">XAI / SHAP</span><span class="tag notranslate" translate="no">Deep Learning</span>
+      <span class="tag notranslate" translate="no">Kafka</span><span class="tag notranslate" translate="no">Spark</span><span class="tag notranslate" translate="no">Flink</span>
+      <span class="tag notranslate" translate="no">Power BI</span>
     </div>
     <p style="margin-top:0.75rem;font-size:0.85rem;"><a href="https://www.nabet.us/proceedings-archive/NABET-Proceedings-2025.pdf#page=250" target="_blank" rel="noopener" style="color:var(--accent);">Read the 2025 award paper →</a></p>
   </div>
@@ -165,17 +201,39 @@
 
   <div class="pub-list">
 
+    <!-- Presentations subheading -->
+    <h3 style="font-size:1rem;font-weight:600;margin:2rem 0 0.5rem;color:var(--fg-muted);letter-spacing:0.03em;">Presentations</h3>
+
     <div class="pub-item">
-      <div class="pub-year">2026</div>
+      <div class="pub-year">Dec 2026</div>
+      <div class="pub-body">
+        <h3>Diagnostic Deserts in America: Where chronic disease burden meets primary-care shortage across rural America</h3>
+        <p>Poster · <span class="notranslate" translate="no">WiDS</span> Philadelphia 2026 · December 8, 2026 · The Conference Center at Penn State Great Valley, Malvern, PA (hybrid)</p>
+        <span class="pub-badge pub-badge-forthcoming">Upcoming · Dec 8, 2026</span>
+        <a class="pub-view-btn" href="files/patel-wids2026-poster.pdf" download type="application/pdf">Poster (PDF)</a>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-year">Nov 2026</div>
+      <div class="pub-body">
+        <h3 style="text-wrap:balance;">Architectural Patterns and Orchestration Frameworks in Multi-Agentic AI for Healthcare</h3>
+        <p>NJBDA Research Collaboration Forum 2026 · November 20, 2026 · Rutgers University–Busch Campus, Piscataway, NJ</p>
+        <span class="pub-badge pub-badge-forthcoming">Talk · Nov 20, 2026</span>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-year">Oct 2026</div>
       <div class="pub-body">
         <h3>Building Trust in AI: Ethical Deployment and Regulatory Oversight in Healthcare</h3>
-        <p>NABET 2026 Annual Conference, Session 16 · October 22, 2026</p>
+        <p>NABET Annual Conference 2026, Session 16 · October 22, 2026</p>
         <span class="pub-badge pub-badge-forthcoming">Presented Oct 22, 2026</span>
         <button class="cite-toggle" aria-expanded="false" onclick="rpToggleCite(this)">BibTeX</button>
         <pre class="cite-block notranslate" translate="no" hidden>@inproceedings{patel2026trust,
   author    = {Patel, Rickey},
   title     = {Building Trust in {AI}: Ethical Deployment and Regulatory Oversight in Healthcare},
-  booktitle = {NABET 2026 Annual Conference},
+  booktitle = {NABET Annual Conference 2026},
   year      = {2026},
   note      = {Presented October 22, 2026}
 }</pre>
@@ -183,35 +241,18 @@
     </div>
 
     <div class="pub-item">
-      <div class="pub-year">2026</div>
+      <div class="pub-year">Oct 2026</div>
       <div class="pub-body">
         <h3>Impact and Current State of Artificial Intelligence in the Religious Market</h3>
-        <p>NABET 2026 Annual Conference, Session 16 · October 22, 2026</p>
+        <p>NABET Annual Conference 2026, Session 16 · October 22, 2026</p>
         <span class="pub-badge pub-badge-forthcoming">Presented Oct 22, 2026</span>
         <button class="cite-toggle" aria-expanded="false" onclick="rpToggleCite(this)">BibTeX</button>
         <pre class="cite-block notranslate" translate="no" hidden>@inproceedings{patel2026religious,
   author    = {Patel, Rickey},
   title     = {Impact and Current State of Artificial Intelligence in the Religious Market},
-  booktitle = {NABET 2026 Annual Conference},
+  booktitle = {NABET Annual Conference 2026},
   year      = {2026},
   note      = {Presented October 22, 2026}
-}</pre>
-      </div>
-    </div>
-
-    <div class="pub-item">
-      <div class="pub-year">2026</div>
-      <div class="pub-body">
-        <h3>Architectural Patterns and Orchestration Frameworks in Multi-Agentic AI for Healthcare</h3>
-        <p>NJBDA Research Collaboration Forum 2026 · November 20, 2026 · Rutgers University–Busch Campus, Piscataway, NJ</p>
-        <span class="pub-badge pub-badge-forthcoming">Talk · Nov 20, 2026</span>
-        <button class="cite-toggle" aria-expanded="false" onclick="rpToggleCite(this)">BibTeX</button>
-        <pre class="cite-block notranslate" translate="no" hidden>@misc{patel2026agentic,
-  author       = {Patel, Rickey},
-  title        = {Architectural Patterns and Orchestration Frameworks in Multi-Agentic {AI} for Healthcare},
-  howpublished = {Talk, NJBDA Research Collaboration Forum 2026, Rutgers University--Busch Campus, Piscataway, NJ},
-  year         = {2026},
-  note         = {Presented November 20, 2026}
 }</pre>
       </div>
     </div>
@@ -220,7 +261,7 @@
       <div class="pub-year">2025</div>
       <div class="pub-body">
         <h3>Impact of Artificial Intelligence in the Healthcare Sector</h3>
-        <p>National Association for Business, Economics, and Technology (NABET) Annual Conference · Co-authored with Dr. Satish M. Srinivasan</p>
+        <p>NABET Annual Conference 2025 · Co-authored with Dr. Satish M. Srinivasan</p>
         <span class="pub-badge pub-badge-award">🏆 Best Paper Award</span><a class="pub-view-btn" href="https://www.nabet.us/proceedings-archive/NABET-Proceedings-2025.pdf#page=250" target="_blank" rel="noopener">View</a>
         <button class="cite-toggle" aria-expanded="false" onclick="rpToggleCite(this)">BibTeX</button>
         <pre class="cite-block notranslate" translate="no" hidden>@inproceedings{patel2025healthcare,
@@ -252,7 +293,7 @@
     <a href="index.html">Home</a>
     <a href="research.html">Research</a>
     <a href="pipelines.html">Engineering</a>
-    <a href="talks.html">Talks</a>
+    <a href="talks.html">Presentations</a>
     <a href="teaching.html">Teaching</a>
     <a href="contact.html">Contact</a>
   </div>
