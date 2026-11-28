@@ -125,7 +125,7 @@ var I18N = {
     /* Hero */
     'hero.eyebrow':    'D.Eng. Student · Penn State University',
     'hero.tagline':    'Using public health data and AI to map where diagnostic care falls short.',
-    'hero.bio1':       'I\'m a D.Eng. student at Penn State, advised by Dr. Satish M. Srinivasan. My praxis, HARVEST-AI, combines public data from CDC PLACES, AHRQ and HRSA to find census tracts where high health burden meets a shortage of primary care providers, the places I call diagnostic deserts. My goal is to show where new clinics, screening programs and telehealth would reach the people who need them most.',
+    'hero.bio1':       'I\'m a D.Eng. student at Penn State, advised by Dr. Satish M. Srinivasan. My praxis, HARVEST-AI (Harmonizing Audit & Social Determinant Data Sets), combines public data from CDC PLACES, AHRQ and HRSA to find census tracts where high health burden meets a shortage of primary care providers, the places I call diagnostic deserts. My goal is to show where new clinics, screening programs and telehealth would reach the people who need them most.',
     'hero.bio2':       'Advised by Dr. Satish M. Srinivasan, my doctoral work focuses on building fully automated, GCP-native ETL pipelines to trace longitudinal skill shifts across sectors ranging from healthcare delivery to digital religious labor platforms. I am passionate about bridging the gap between academic labor economics and enterprise software architecture, developing data solutions that champion equity, explainable AI (XAI), and clinical stewardship.',
     'hero.award':      '2025 NABET Best Paper Award — Impact of Artificial Intelligence in the Healthcare Sector',
     /* Credential ticker */
@@ -139,7 +139,7 @@ var I18N = {
     /* Research page */
     'research.page.eyebrow': 'Academic Research',
     'research.page.h1':      'Research & Publications',
-    'research.page.desc':    'My current research is HARVEST-AI, my D.Eng. praxis. I merge tract-level health measures with federal shortage-area designations to rank communities by burden and access, then flag the tracts that fall short on both. Everything is built on publicly available data, so anyone can reproduce and extend the results. Before this, I studied how AI is reshaping the skills employers ask for; that work is below under Earlier Research.',
+    'research.page.desc':    'My current research is HARVEST-AI (Harmonizing Audit & Social Determinant Data Sets), my D.Eng. praxis. I merge tract-level health measures with federal shortage-area designations to rank communities by burden and access, then flag the tracts that fall short on both. Everything is built on publicly available data, so anyone can reproduce and extend the results. Before this, I studied how AI is reshaping the skills employers ask for; that work is below under Earlier Research.',
     'pillar1.label': 'Research Pillar 1',
     'pillar1.h3':    'Macro Labor Market Shifts',
     'pillar1.p1':    'My core doctoral work examines how AI adoption changes the composition of skills that employers actually demand. Using production ETL pipelines on GCP (BigQuery, Dataflow, Cloud Storage), I collect longitudinal job posting data from USAJobs and Jooble, then apply BERTopic and LDA to extract occupational skill signals across CS, MBA, Data Analytics, and AI domains.',
@@ -236,7 +236,7 @@ var I18N = {
     'nav.contact':     'સંપર્ક',
     'hero.eyebrow':    'D.Eng. Student · Penn State University',
     'hero.tagline':    'Using public health data and AI to map where diagnostic care falls short.',
-    'hero.bio1':       'હું Penn State ખાતે D.Eng. Student છું, Dr. Satish M. Srinivasan ના માર્ગદર્શન હેઠળ. મારી praxis, HARVEST-AI, CDC PLACES, AHRQ અને HRSA ના public data ને જોડીને census tracts ઓળખે છે જ્યાં ઊંચો health burden primary care providers ની અછત સાથે ભળે છે — diagnostic deserts. મારું લક્ષ્ય બતાવવાનું છે કે નવા clinics, screening programs અને telehealth ક્યાં સૌથી વધુ જરૂરી છે.',
+    'hero.bio1':       'હું Penn State ખાતે D.Eng. Student છું, Dr. Satish M. Srinivasan ના માર્ગદર્શન હેઠળ. મારી praxis, HARVEST-AI (Harmonizing Audit & Social Determinant Data Sets), CDC PLACES, AHRQ અને HRSA ના public data ને જોડીને census tracts ઓળખે છે જ્યાં ઊંચો health burden primary care providers ની અછત સાથે ભળે છે — diagnostic deserts. મારું લક્ષ્ય બતાવવાનું છે કે નવા clinics, screening programs અને telehealth ક્યાં સૌથી વધુ જરૂરી છે.',
     'hero.bio2':       'Dr. Satish M. Srinivasan ના માર્ગદર્શન હેઠળ, મારું doctoral work GCP-native ETL pipelines બનાવવા પર ધ્યાન આપે છે. Equity, XAI, અને clinical stewardship ને champion કરતા data solutions develop કરવો મારો ઉત્સાહ છે.',
     'hero.award':      '૨૦૨૫ NABET શ્રેષ્ઠ સંશોધન-પત્ર — આરોગ્ય ક્ષેત્રમાં કૃત્રિમ બુદ્ધિની અસર',
     'cred.deng':  'D.Eng. Student · Penn State',
@@ -336,7 +336,7 @@ var I18N = {
     'nav.contact':     'संपर्क',
     'hero.eyebrow':    'D.Eng. Student · Penn State University',
     'hero.tagline':    'Using public health data and AI to map where diagnostic care falls short.',
-    'hero.bio1':       'मैं Penn State में D.Eng. Student हूँ, Dr. Satish M. Srinivasan के मार्गदर्शन में। मेरी praxis, HARVEST-AI, CDC PLACES, AHRQ और HRSA के public data को मिलाकर उन census tracts को खोजती है जहाँ उच्च health burden, primary care providers की कमी से मिलती है — diagnostic deserts। मेरा लक्ष्य यह दिखाना है कि नए clinics, screening programs और telehealth कहाँ सबसे ज़रूरी हैं।',
+    'hero.bio1':       'मैं Penn State में D.Eng. Student हूँ, Dr. Satish M. Srinivasan के मार्गदर्शन में। मेरी praxis, HARVEST-AI (Harmonizing Audit & Social Determinant Data Sets), CDC PLACES, AHRQ और HRSA के public data को मिलाकर उन census tracts को खोजती है जहाँ उच्च health burden, primary care providers की कमी से मिलती है — diagnostic deserts। मेरा लक्ष्य यह दिखाना है कि नए clinics, screening programs और telehealth कहाँ सबसे ज़रूरी हैं।',
     'hero.bio2':       'Dr. Satish M. Srinivasan के मार्गदर्शन में, मेरा doctoral work GCP-native ETL pipelines बनाने पर केंद्रित है। Equity, XAI, और clinical stewardship को champion करने वाले data solutions develop करना मेरा जुनून है।',
     'hero.award':      '2025 NABET सर्वश्रेष्ठ शोध-पत्र — स्वास्थ्य क्षेत्र में कृत्रिम बुद्धिमत्ता का प्रभाव',
     'cred.deng':  'D.Eng. Student · Penn State',
