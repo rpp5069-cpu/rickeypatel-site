@@ -91,26 +91,39 @@
   });
 })();
 
-// ── Contact form (Netlify Forms) ──────────────────────────────────────────
+// ── Contact form (Web3Forms) ──────────────────────────────────────────────
+// Submits to Web3Forms, which emails the message to Rp. Works on GitHub Pages
+// (Netlify Forms only worked while the site was hosted on Netlify).
 (function () {
   document.addEventListener('DOMContentLoaded', function () {
     var form = document.getElementById('contact-form');
     if (!form) return;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var honeypot = form.querySelector('[name="bot-field"]');
-      if (honeypot && honeypot.value) return;
+      var honeypot = form.querySelector('[name="botcheck"]');
+      if (honeypot && honeypot.checked) return;
       var statusEl = document.getElementById('cf-status');
+      if (!form.checkValidity()) { form.reportValidity(); return; }
       var btn = form.querySelector('[type=submit]');
       if (btn) btn.disabled = true;
-      if (statusEl) { statusEl.textContent = ''; statusEl.className = ''; }
-      fetch('/', {
+      if (statusEl) { statusEl.textContent = 'Sending…'; statusEl.className = ''; }
+
+      var data = {};
+      new FormData(form).forEach(function (v, k) { if (k !== 'botcheck') data[k] = v; });
+      data.subject = 'rickeypatel.com — ' + (data.inquiry_type || 'Message') + ' from ' + (data.name || 'a visitor');
+      data.replyto = data.email;
+
+      fetch(form.action, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(new FormData(form)).toString()
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
       })
       .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json().catch(function () { return {}; }).then(function (j) {
+          if (!res.ok || !j.success) throw new Error(j.message || ('HTTP ' + res.status));
+        });
+      })
+      .then(function () {
         if (statusEl) {
           statusEl.textContent = 'Message sent — I\'ll be in touch.';
           statusEl.className = 'cf-status-ok';
