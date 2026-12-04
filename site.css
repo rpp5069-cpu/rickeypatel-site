@@ -280,6 +280,7 @@ abbr[title] { text-decoration:underline dotted; cursor:help; }
 .pub-list { display:flex; flex-direction:column; }
 .pub-item { display:grid; grid-template-columns:5rem 1fr; gap:0.875rem; padding-block:1.25rem; border-bottom:1px solid var(--border); }
 .pub-item:last-child { border-bottom:none; }
+.pub-body { min-width:0; } /* let long BibTeX lines scroll inside .cite-block instead of widening the page */
 .pub-year  { font-size:0.8rem; color:var(--fg-muted); padding-top:0.15rem; font-variant-numeric:tabular-nums; letter-spacing:0.02em; }
 .pub-body h3 { font-size:0.95rem; font-weight:600; margin:0 0 0.25rem; line-height:1.45; text-wrap:balance; }
 .pub-body p  { font-size:0.85rem; color:var(--fg-muted); margin:0; line-height:1.5; }
