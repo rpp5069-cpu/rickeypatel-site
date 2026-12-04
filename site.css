@@ -724,5 +724,11 @@ body:has(.hero-motif) { overflow-x:clip; } /* the blueprint bleeds into the righ
   display:flex; align-items:center; justify-content:center; color:var(--fg-muted); font-size:0.68rem; text-align:center; line-height:1.3;
 }
 .feat-thumb img { width:100%; height:100%; object-fit:cover; border-radius:4px; }
+/* Illustrated project thumbnails (inline SVG, theme-aware) */
+:root { --thumb-hl:#C6613F; }
+:root[data-theme="dark"] { --thumb-hl:#DE805E; }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { --thumb-hl:#DE805E; } }
+.feat-thumb.feat-thumb-svg { width:128px; height:96px; border-radius:6px; }
+.feat-thumb-svg .thumb-svg { width:100%; height:100%; display:block; }
 .feat-card-body { flex:1; min-width:0; }
-@media (max-width:520px) { .feat-card-inner { flex-direction:column; } .feat-thumb { width:100%; height:120px; } }
+@media (max-width:520px) { .feat-card-inner { flex-direction:column; } .feat-thumb, .feat-thumb.feat-thumb-svg { width:100%; height:140px; } }
