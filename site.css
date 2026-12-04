@@ -438,22 +438,27 @@ footer {
 body                                 { top: 0 !important; }
 .goog-te-gadget                      { display: none !important; }
 
-/* ── Hero motif ── */
-.hero { position:relative; overflow:hidden; }
+/* ── Hero motif: diagnostic-deserts dot map ── */
+.hero { position:relative; overflow:visible; }
+body:has(.hero-motif) { overflow-x:clip; } /* the map bleeds into the right margin without adding a horizontal scrollbar */
 .hero-motif {
-  position:absolute; inset:0; pointer-events:none; z-index:0;
-  opacity:1;
+  position:absolute; top:52%; transform:translateY(-50%);
+  right:calc(-1 * clamp(0px, (100vw - 700px) / 2 - 32px, 320px));
+  width:min(640px, 92%); height:auto; aspect-ratio:975/610; pointer-events:none; z-index:0;
+  -webkit-mask-image:linear-gradient(to right, transparent 8%, #000 42%);
+          mask-image:linear-gradient(to right, transparent 8%, #000 42%);
 }
 .hero-body, .hero-avatar { position:relative; z-index:1; }
-.hero-motif .motif-edge { stroke:rgba(30,64,124,.055); }
-.hero-motif .motif-node { fill:rgba(30,64,124,.07); }
-[data-theme="dark"] .hero-motif .motif-edge { stroke:rgba(91,143,204,.06); }
-[data-theme="dark"] .hero-motif .motif-node { fill:rgba(91,143,204,.08); }
+.hero-motif path { fill:none; stroke-width:4.6; stroke-linecap:round; }
+.hero-motif .motif-land   { stroke:rgba(30,64,124,.10); }
+.hero-motif .motif-desert { stroke:rgba(198,97,63,.40); }
+[data-theme="dark"] .hero-motif .motif-land   { stroke:rgba(91,143,204,.12); }
+[data-theme="dark"] .hero-motif .motif-desert { stroke:rgba(222,128,94,.30); }
 @media (prefers-color-scheme:dark) {
-  :root:not([data-theme="light"]) .hero-motif .motif-edge { stroke:rgba(91,143,204,.06); }
-  :root:not([data-theme="light"]) .hero-motif .motif-node { fill:rgba(91,143,204,.08); }
+  :root:not([data-theme="light"]) .hero-motif .motif-land   { stroke:rgba(91,143,204,.12); }
+  :root:not([data-theme="light"]) .hero-motif .motif-desert { stroke:rgba(222,128,94,.30); }
 }
-@media (prefers-reduced-motion:reduce) { .hero-motif { display:none; } }
+@media (max-width:760px) { .hero-motif { display:none; } }
 
 /* ── "Now" line ── */
 .hero-now {
