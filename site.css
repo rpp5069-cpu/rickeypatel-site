@@ -449,24 +449,39 @@ body:has(.hero-motif) { overflow-x:clip; } /* the blueprint bleeds into the righ
           mask-image:radial-gradient(ellipse 75% 75% at 55% 50%, #000 55%, transparent 100%);
 }
 .hero-body, .hero-avatar { position:relative; z-index:1; }
-.hero-motif { --bp:30,64,124; --bp-acc:198,97,63; }
-[data-theme="dark"] .hero-motif { --bp:120,165,220; --bp-acc:222,128,94; }
-@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) .hero-motif { --bp:120,165,220; --bp-acc:222,128,94; } }
-.hero-motif .bp-grid-minor { fill:none; stroke:rgba(var(--bp),.045); stroke-width:1; }
-.hero-motif .bp-grid-major { fill:none; stroke:rgba(var(--bp),.08); stroke-width:1; }
-.hero-motif .bp-line  { fill:none; stroke:rgba(var(--bp),.22); stroke-width:1.4; }
-.hero-motif .bp-arrow { fill:rgba(var(--bp),.28); }
-.hero-motif .bp-node  { fill:rgba(var(--bp),.30); }
-.hero-motif .bp-box   { fill:rgba(var(--bp),.025); stroke:rgba(var(--bp),.26); stroke-width:1.3; }
-.hero-motif .bp-accent { fill:rgba(var(--bp-acc),.06); stroke:rgba(var(--bp-acc),.45); }
-.hero-motif .bp-text  { font:600 10px/1 'JetBrains Mono','Fira Code',ui-monospace,monospace; letter-spacing:.05em; fill:rgba(var(--bp),.45); }
-.hero-motif .bp-accent-text { fill:rgba(var(--bp-acc),.65); }
-.hero-motif .bp-small { font-size:9px; fill:rgba(var(--bp),.30); }
-.hero-motif .bp-dim   { fill:none; stroke:rgba(var(--bp),.20); stroke-width:1; }
-.hero-motif .bp-packet { fill:rgba(var(--bp),.80); }
-.hero-motif .bp-packet-acc { fill:rgba(var(--bp-acc),.95); }
-@media (prefers-reduced-motion:reduce) { .hero-motif .bp-packet { display:none; } }
+:is(.hero-motif,.card-motif) { --bp:30,64,124; --bp-acc:198,97,63; }
+[data-theme="dark"] :is(.hero-motif,.card-motif) { --bp:120,165,220; --bp-acc:222,128,94; }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) :is(.hero-motif,.card-motif) { --bp:120,165,220; --bp-acc:222,128,94; } }
+:is(.hero-motif,.card-motif) .bp-grid-minor { fill:none; stroke:rgba(var(--bp),.045); stroke-width:1; }
+:is(.hero-motif,.card-motif) .bp-grid-major { fill:none; stroke:rgba(var(--bp),.08); stroke-width:1; }
+:is(.hero-motif,.card-motif) .bp-line  { fill:none; stroke:rgba(var(--bp),.22); stroke-width:1.4; }
+:is(.hero-motif,.card-motif) .bp-arrow { fill:rgba(var(--bp),.28); }
+:is(.hero-motif,.card-motif) .bp-node  { fill:rgba(var(--bp),.30); }
+:is(.hero-motif,.card-motif) .bp-box   { fill:rgba(var(--bp),.025); stroke:rgba(var(--bp),.26); stroke-width:1.3; }
+:is(.hero-motif,.card-motif) .bp-accent { fill:rgba(var(--bp-acc),.06); stroke:rgba(var(--bp-acc),.45); }
+:is(.hero-motif,.card-motif) .bp-text  { font:600 10px/1 'JetBrains Mono','Fira Code',ui-monospace,monospace; letter-spacing:.05em; fill:rgba(var(--bp),.45); }
+:is(.hero-motif,.card-motif) .bp-accent-text { fill:rgba(var(--bp-acc),.65); }
+:is(.hero-motif,.card-motif) .bp-small { font-size:9px; fill:rgba(var(--bp),.30); }
+:is(.hero-motif,.card-motif) .bp-dim   { fill:none; stroke:rgba(var(--bp),.20); stroke-width:1; }
+:is(.hero-motif,.card-motif) .bp-packet { fill:rgba(var(--bp),.80); }
+:is(.hero-motif,.card-motif) .bp-packet-acc { fill:rgba(var(--bp-acc),.95); }
+@media (prefers-reduced-motion:reduce) { :is(.hero-motif,.card-motif) .bp-packet { display:none; } }
+:is(.hero-motif,.card-motif) .bp-dash { fill:none; stroke:rgba(var(--bp),.22); stroke-width:1; stroke-dasharray:3 3; }
 @media (max-width:1100px) { .hero-motif { display:none; } }
+
+/* ── Project blueprints: one animated schematic per project, in the right page margin
+      beside its card (same language as the hero motif). Decorative, aria-hidden. ── */
+body:has(.card-motif) { overflow-x:clip; }
+.project-card:has(.card-motif), section:has(> .card-motif) { position:relative; }
+.card-motif {
+  --m:clamp(0px, (100vw - 700px) / 2 - 32px, 300px);
+  position:absolute; top:0.75rem; right:calc(-1 * var(--m));
+  width:calc(var(--m) + 140px); height:auto; aspect-ratio:620/400; pointer-events:none; z-index:0;   /* 140px overlap keeps card text (≤ 60ch) clear */
+  -webkit-mask-image:radial-gradient(ellipse 75% 75% at 55% 50%, #000 55%, transparent 100%);
+          mask-image:radial-gradient(ellipse 75% 75% at 55% 50%, #000 55%, transparent 100%);
+}
+:is(.project-card, section):has(> .card-motif) > :not(.card-motif) { position:relative; z-index:1; }
+@media (max-width:1100px) { .card-motif { display:none; } }
 
 /* ── "Now" line ── */
 .hero-now {
