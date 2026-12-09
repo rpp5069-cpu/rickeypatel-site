@@ -671,6 +671,12 @@ document.addEventListener('click', function (e) {
    Pages that don't load site.js carry the counter tag themselves. */
 (function () {
   var ENDPOINT = 'https://rickeypatel.goatcounter.com/count';
+  /* Count the page itself: drop ?query and #hash (shared links, tracking codes) and treat
+     /index.html as / so one page never splits into several rows. */
+  window.goatcounter = window.goatcounter || {};
+  if (!window.goatcounter.path) {
+    window.goatcounter.path = function () { return location.pathname.replace(/index\.html$/, '') || '/'; };
+  }
   if (!document.querySelector('script[data-goatcounter]')) {
     var s = document.createElement('script');
     s.async = true;
