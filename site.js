@@ -124,6 +124,7 @@
         });
       })
       .then(function () {
+        if (window.rpTrack) window.rpTrack('contact form: sent (' + (data.inquiry_type || 'other') + ')', '/contact.html');
         if (statusEl) {
           statusEl.textContent = 'Message sent — I\'ll be in touch.';
           statusEl.className = 'cf-status-ok';
@@ -662,3 +663,55 @@ document.addEventListener('click', function (e) {
     if (toggle) { toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open menu'); }
   }
 });
+
+/* ── Visitor analytics: GoatCounter (no cookies, no personal data) ──
+   Counts page views, plus events for downloads, outbound links, email links,
+   contact-form messages, and how long a page stays open and visible
+   (30 s / 2 min / 5 min). Dashboard: https://rickeypatel.goatcounter.com
+   Pages that don't load site.js carry the counter tag themselves. */
+(function () {
+  var ENDPOINT = 'https://rickeypatel.goatcounter.com/count';
+  if (!document.querySelector('script[data-goatcounter]')) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', ENDPOINT);
+    document.head.appendChild(s);
+  }
+
+  function track(path, title) {
+    try {
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: path, title: title || location.pathname, event: true });
+      }
+    } catch (e) { /* analytics must never break the page */ }
+  }
+  window.rpTrack = track;
+
+  /* Downloads, outbound links, email */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var page = location.pathname;
+    if (/^mailto:/i.test(href)) { track('email-link', page); return; }
+    var url;
+    try { url = new URL(a.href, location.href); } catch (err) { return; }
+    var file = url.pathname.split('/').pop() || '';
+    if (/\.(pdf|docx?|pptx?|xlsx?|csv|zip)$/i.test(file)) {
+      track('download: ' + file, page);
+    } else if (url.host && url.host !== location.host) {
+      var where = url.host.replace(/^www\./, '');
+      if (where === 'rpp5069-cpu.github.io') where += url.pathname.replace(/\/$/, '');
+      track('outbound: ' + where, page);
+    }
+  }, true);
+
+  /* Time on page: counts visible, open time only */
+  var marks = [[30, '30s+'], [120, '2m+'], [300, '5m+']], shown = 0, seconds = 0;
+  setInterval(function () {
+    if (document.visibilityState !== 'visible' || shown >= marks.length) return;
+    seconds += 5;
+    if (seconds >= marks[shown][0]) { track('time on page: ' + marks[shown][1], location.pathname); shown++; }
+  }, 5000);
+})();
