@@ -149,8 +149,7 @@
   <p class="hero-tagline">
     Using public health data and AI to map where diagnostic care falls short.
   </p>
-  <!-- TODO(Rp): Fill in the "Now" text, then remove hidden -->
-  <p class="hero-now" hidden><strong>Now:</strong> <!-- TODO(Rp): current focus -->&mdash; <span class="hero-updated">Updated <!-- TODO(Rp): month --> 2026</span></p>
+  <p class="hero-now"><strong>Now:</strong> Building out my HARVEST-AI praxis after presenting it at WiDS Philadelphia 2026 &mdash; <span class="hero-updated">Updated December 2026</span></p>
   <p class="hero-bio">
     I'm a D.Eng. student at Penn State, advised by Dr. Satish M. Srinivasan. My praxis, HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets), combines public data from CDC PLACES, AHRQ and HRSA to find census tracts where high health burden meets a shortage of primary care providers, the places I call diagnostic deserts. My goal is to show where new clinics, screening programs and telehealth would reach the people who need them most.
   </p>
@@ -186,32 +185,17 @@
   </div>
 </section>
 
-<!-- EDUCATION -->
-<section id="education">
-  <h2>Certificate in progress</h2>
-  <div class="course-block">
-    <span class="pillar-label">Certificate Program · Penn State</span>
-    <h3>Engineering Leadership &amp; Innovation Management</h3>
-    <p>Currently pursuing this Graduate Certificate alongside the D.Eng. program at Penn State. Focuses on translating advanced engineering execution into strategic organizational leadership — directly informing the design of the Clinical Stewardship Rubric and capstone curriculum.</p>
-    <div class="tags" style="margin-top:0.75rem;">
-      <span class="tag notranslate" translate="no">Penn State</span>
-      <span class="tag notranslate" translate="no">In Progress</span>
-      <span class="tag notranslate" translate="no">Engineering Leadership</span>
-      <span class="tag notranslate" translate="no">Innovation Management</span>
-    </div>
-  </div>
-</section>
 
-<!-- ABOUT — hidden until bio and caption are filled in -->
-<section id="about" hidden>
+<!-- ABOUT -->
+<section id="about">
   <h2>About</h2>
   <div class="about-strip">
     <!-- avatar.jpg is the current photo; replace with final headshot when available -->
     <img src="avatar.jpg" alt="Rickey Patel" width="72" height="72" loading="lazy">
     <div class="about-strip-body">
-      <!-- TODO(Rp): Write a short 1–2 sentence personal bio for this block (distinct from the hero tagline — more personal, less research-focused) -->
-      <p>&mdash;</p>
-      <p class="about-caption"><!-- TODO(Rp): Photo caption, e.g. location or context --></p>
+      <p>Before graduate school, I spent almost four years in specialty-pharmacy patient services at Asembia, coordinating medication access among patients, providers and insurers. I'm a two-time Penn State graduate (B.S. 2021, M.S. 2025), and I live in Scranton, PA.</p>
+      <!-- TODO(Rp): Photo caption, e.g. location or context; remove hidden once filled -->
+      <p class="about-caption" hidden></p>
     </div>
   </div>
 </section>
@@ -276,7 +260,7 @@
         <div class="feat-card-body">
           <p class="feat-card-meta">D.Eng. Praxis · In Progress</p>
           <h3 class="notranslate" translate="no">HARVEST-AI</h3>
-          <p>Identifies 4,167 diagnostic-desert census tracts across 46 states — communities where chronic disease burden is highest and primary-care access is most scarce. Data: <abbr class="notranslate" translate="no" title="Centers for Disease Control and Prevention, PLACES: Local Data for Better Health">CDC PLACES</abbr>, <abbr class="notranslate" translate="no" title="Agency for Healthcare Research and Quality">AHRQ</abbr> and <abbr class="notranslate" translate="no" title="Health Resources and Services Administration">HRSA</abbr>.</p>
+          <p>Identifies 4,167 diagnostic-desert census tracts across 46 states — communities where chronic disease burden is highest and primary-care access is most scarce. Data: Centers for Disease Control and Prevention, PLACES: Local Data for Better Health (<abbr class="notranslate" translate="no" title="Centers for Disease Control and Prevention, PLACES: Local Data for Better Health">CDC PLACES</abbr>), Agency for Healthcare Research and Quality (<abbr class="notranslate" translate="no" title="Agency for Healthcare Research and Quality">AHRQ</abbr>), Health Resources and Services Administration (<abbr class="notranslate" translate="no" title="Health Resources and Services Administration">HRSA</abbr>).</p>
           <div style="display:flex;flex-wrap:wrap;gap:0.4rem 1.25rem;">
             <a class="feat-card-link" href="diagnostic-deserts.html">Open Diagnostic Deserts Explorer →</a>
             <a class="feat-card-link" href="research.html#harvest-ai">View research details →</a>
@@ -290,7 +274,7 @@
         <div class="feat-card-body">
           <p class="feat-card-meta"><span class="status-dot" aria-label="In production"></span>GCP Pipeline · In Production</p>
           <h3>Job Postings Intelligence Pipeline</h3>
-          <p><abbr class="notranslate" translate="no" title="Google Cloud Platform">GCP</abbr>-native pipeline: USAJobs + Jooble → Cloud Run → Pub/Sub → Dataflow → BigQuery → Vertex AI AutoML. <abbr class="notranslate" translate="no" title="Occupational Information Network">O*NET</abbr> 24.2 competency mapping across CS, MBA, Data Analytics, and AI domains.</p>
+          <p>Google Cloud Platform (<abbr class="notranslate" translate="no" title="Google Cloud Platform">GCP</abbr>)-native pipeline: USAJobs + Jooble → Cloud Run → Pub/Sub → Dataflow → BigQuery → Vertex AI AutoML. Occupational Information Network (<abbr class="notranslate" translate="no" title="Occupational Information Network">O*NET</abbr>) 24.2 competency mapping across CS, MBA, Data Analytics, and AI domains.</p>
           <div style="display:flex;flex-wrap:wrap;gap:0.4rem 1.25rem;">
             <a class="feat-card-link" href="https://rpp5069-cpu.github.io/job-pipeline/" target="_blank" rel="noopener">Open live dashboard →</a>
             <a class="feat-card-link" href="pipelines.html#job-pipeline">View engineering details →</a>
@@ -304,7 +288,7 @@
         <div class="feat-card-body">
           <p class="feat-card-meta"><span class="status-dot" aria-label="In production"></span>Independent Research · In Production</p>
           <h3>Religious Job Listings Dataset (RJLD)</h3>
-          <p>Multi-source <abbr class="notranslate" translate="no" title="Internal Revenue Service">IRS</abbr>/Census/SerpAPI pipeline for spiritual facilitation roles. Fine-tuned <abbr class="notranslate" translate="no" title="Robustly Optimized BERT Pretraining Approach">RoBERTa</abbr> multi-label classifier with an inter-annotator agreement gate (κ ≥ 0.6). Key finding: r = −0.402 (p = 0.038) — lower-income states show a higher share of digital postings across 27 states.</p>
+          <p>Multi-source Internal Revenue Service (<abbr class="notranslate" translate="no" title="Internal Revenue Service">IRS</abbr>)/Census/SerpAPI pipeline for spiritual facilitation roles. Fine-tuned Robustly Optimized BERT Pretraining Approach (<abbr class="notranslate" translate="no" title="Robustly Optimized BERT Pretraining Approach">RoBERTa</abbr>) multi-label classifier with an inter-annotator agreement (<abbr class="notranslate" translate="no" title="inter-annotator agreement">IAA</abbr>) gate (κ ≥ 0.6). Key finding: r = −0.402 (p = 0.038) — lower-income states show a higher share of digital postings across 27 states.</p>
           <div style="display:flex;flex-wrap:wrap;gap:0.4rem 1.25rem;">
             <a class="feat-card-link" href="https://rpp5069-cpu.github.io/rjld-gcp/" target="_blank" rel="noopener">Open live dashboard →</a>
             <a class="feat-card-link" href="pipelines.html#rjld">View engineering details →</a>
@@ -318,7 +302,7 @@
         <div class="feat-card-body">
           <p class="feat-card-meta">PSU ROAR HPC · SLURM</p>
           <h3>Job Pipeline — ROAR HPC Variant</h3>
-          <p><abbr class="notranslate" translate="no" title="Google Cloud Platform">GCP</abbr> pipeline adapted for Penn State's ROAR supercomputer: DuckDB replaces BigQuery, a Streamlit analytics dashboard replaces Cloud Run, and <abbr class="notranslate" translate="no" title="Simple Linux Utility for Resource Management">SLURM</abbr> sbatch replaces Cloud Scheduler — full parity, zero cloud dependencies.</p>
+          <p><abbr class="notranslate" translate="no" title="Google Cloud Platform">GCP</abbr> pipeline adapted for Penn State's ROAR supercomputer: DuckDB replaces BigQuery, a Streamlit analytics dashboard replaces Cloud Run, and Simple Linux Utility for Resource Management (<abbr class="notranslate" translate="no" title="Simple Linux Utility for Resource Management">SLURM</abbr>) sbatch replaces Cloud Scheduler — full parity, zero cloud dependencies.</p>
           <a class="feat-card-link" href="pipelines.html#roar">View engineering details →</a>
         </div>
       </div>
@@ -329,10 +313,26 @@
         <div class="feat-card-body">
           <p class="feat-card-meta">Healthcare AI Curriculum Development</p>
           <h3>Healthcare AI Capstone Curriculum</h3>
-          <p>Graduate-level capstone built around HealthRiskAI, a fictional open-source pipeline processing healthcare claims data. Clinical Stewardship rubric with mandatory fairness audits and explainable AI (XAI) ethics-by-design at every milestone. Tech stack: Docker, Kafka, Spark, Hadoop, MongoDB, Kibana, GitHub.</p>
+          <p>Graduate-level capstone built around HealthRiskAI, a fictional open-source pipeline processing healthcare claims data. Clinical Stewardship rubric with mandatory fairness audits and explainable AI (<abbr class="notranslate" translate="no" title="explainable AI">XAI</abbr>) ethics-by-design at every milestone. Tech stack: Docker, Kafka, Spark, Hadoop, MongoDB, Kibana, GitHub.</p>
           <a class="feat-card-link" href="teaching.html#healthcare-ai-capstone">View course details →</a>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <h2>Certificate in progress</h2>
+  <div class="course-block">
+    <span class="pillar-label">Certificate Program · Penn State</span>
+    <h3>Engineering Leadership &amp; Innovation Management</h3>
+    <p>Currently pursuing this Graduate Certificate alongside the D.Eng. program at Penn State. Focuses on translating advanced engineering execution into strategic organizational leadership — directly informing the design of the Clinical Stewardship Rubric and capstone curriculum.</p>
+    <div class="tags" style="margin-top:0.75rem;">
+      <span class="tag notranslate" translate="no">Penn State</span>
+      <span class="tag notranslate" translate="no">In Progress</span>
+      <span class="tag notranslate" translate="no">Engineering Leadership</span>
+      <span class="tag notranslate" translate="no">Innovation Management</span>
     </div>
   </div>
 </section>
@@ -370,7 +370,7 @@
       </div>
     </div>
     <div class="tl-item">
-      <div class="tl-year"><!-- TODO(Rp): month --> 2025</div>
+      <div class="tl-year">Oct 2025</div>
       <div class="tl-body">
         <h3>NABET Best Paper Award</h3>
         <p>"Impact of Artificial Intelligence in the Healthcare Sector" · co-authored with Dr. Satish M. Srinivasan and Samir Shah (Drexel University)</p>
@@ -389,6 +389,7 @@
     <a href="talks.html">Presentations</a>
     <a href="teaching.html">Teaching</a>
     <a href="contact.html">Contact</a>
+    <a href="notes/">Notes</a>
   </div>
   <div class="footer-links">
     <a href="mailto:rpp5069@gmail.com">rpp5069@gmail.com</a>
