@@ -5,7 +5,7 @@
     <link>https://rickeypatel.com/notes/</link>
     <description>Short technical notes on AI pipelines, NLP, GCP engineering, and what I'm learning during the D.Eng. at Penn State.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 27 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://rickeypatel.com/feed.xml" rel="self" type="application/rss+xml"/>
 
     <!-- TODO(Rp): Add <item> entries here when posts are published. Template:
@@ -17,6 +17,14 @@
       <description>Short summary of the post.</description>
     </item>
     -->
+
+    <item>
+      <title>Migrating a Colab Prototype to a Production GCP Pipeline</title>
+      <link>https://rickeypatel.com/notes/migrating-colab-to-gcp.html</link>
+      <guid isPermaLink="true">https://rickeypatel.com/notes/migrating-colab-to-gcp.html</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Notes on the gap between a working Colab notebook and a deployed GCP pipeline — what actually breaks and how to close it.</description>
+    </item>
 
   </channel>
 </rss>
