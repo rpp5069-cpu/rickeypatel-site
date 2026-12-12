@@ -7,7 +7,7 @@
 
 /* ── Critical above-fold ── */
 :root { color-scheme: light; box-sizing: border-box; padding-top: env(safe-area-inset-top,0px); padding-bottom: env(safe-area-inset-bottom,0px); }
-html  { scroll-padding-top: env(safe-area-inset-top,0px); }
+html  { scroll-padding-top: calc(env(safe-area-inset-top,0px) + 5rem); }
 body  { margin:0; padding:0; font: 14px -apple-system,BlinkMacSystemFont,sans-serif; background:#faf9f5; color:#141413; }
 img   { max-width:100%; }
 [hidden]:not([hidden=until-found i]) { display:none!important; }
@@ -237,6 +237,7 @@ p:last-child { margin-bottom:0; }
 }
 .stack-tag:hover          { border-color:var(--accent); }
 .stack-tag.active         { background:var(--accent); color:#fff; border-color:var(--accent); }
+.stack-tag:focus-visible   { outline:2px solid var(--accent); outline-offset:2px; }
 
 /* Stack filter groups */
 .stack-filter-wrap { margin-bottom:2rem; }

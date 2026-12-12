@@ -65,9 +65,24 @@
       document.querySelectorAll('.feat-card').forEach(function (card) { card.style.opacity = '1'; });
     }
 
+    // Make every tag work from the keyboard like a button (Tab to it, Enter or Space to press)
+    function makeButton(tag) {
+      tag.setAttribute('role', 'button');
+      tag.setAttribute('tabindex', '0');
+      tag.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tag.click(); }
+      });
+    }
+    function syncPressed() {
+      if (allTag) allTag.setAttribute('aria-pressed', allTag.classList.contains('active') ? 'true' : 'false');
+      filterTags.forEach(function (t) { t.setAttribute('aria-pressed', t.classList.contains('active') ? 'true' : 'false'); });
+    }
+    if (allTag) makeButton(allTag);
+    filterTags.forEach(makeButton);
+
     if (allTag) {
       allTag.classList.add('active');
-      allTag.addEventListener('click', showAll);
+      allTag.addEventListener('click', function () { showAll(); syncPressed(); });
     }
 
     filterTags.forEach(function (tag) {
@@ -86,8 +101,10 @@
         } else {
           showAll();
         }
+        syncPressed();
       });
     });
+    syncPressed();
   });
 })();
 
