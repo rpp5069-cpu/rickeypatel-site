@@ -246,7 +246,8 @@ p:last-child { margin-bottom:0; }
 .stack-group-label { display:block; width:100%; font-size:0.69rem; color:var(--fg-muted); text-transform:uppercase; letter-spacing:0.07em; font-weight:600; margin-bottom:0.15rem; }
 
 /* Abbreviation tooltips */
-abbr[title] { text-decoration:underline dotted; cursor:help; }
+abbr[title] { text-decoration:underline dotted; text-decoration-color:var(--border); text-underline-offset:3px; cursor:help; }
+abbr[title]:hover { text-decoration-color:currentColor; }
 
 /* ── Featured cards (home) ── */
 .feat-grid { display:flex; flex-direction:column; }
@@ -255,8 +256,8 @@ abbr[title] { text-decoration:underline dotted; cursor:help; }
   transition:opacity .2s;
 }
 .feat-card:last-child { border-bottom:none; }
-.feat-card-meta { font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--fg-muted); margin-bottom:0.35rem; }
-.feat-card h3  { font-family:var(--serif); font-size:1.1rem; font-weight:400; margin:0 0 0.4rem; }
+.feat-card-meta { font-size:0.68rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:var(--fg-muted); margin-bottom:0.35rem; }
+.feat-card h3  { font-family:var(--serif); font-size:1.4rem; font-weight:500; line-height:1.25; color:var(--fg); margin:0 0 0.5rem; }
 .feat-card p   { font-size:0.9rem; color:var(--fg-muted); max-width:60ch; margin:0 0 0.75rem; line-height:1.6; }
 .feat-card-link { font-size:0.85rem; color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:0.3rem; }
 .feat-card-link:hover { text-decoration:underline; }
@@ -301,8 +302,8 @@ abbr[title] { text-decoration:underline dotted; cursor:help; }
 .project-card { padding-block:2rem; border-bottom:1px solid var(--border); }
 .project-card:first-child { padding-top:0; }
 .project-card:last-child  { border-bottom:none; }
-.project-meta { font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--fg-muted); margin-bottom:0.5rem; }
-.project-card h3 { font-family:var(--serif); font-size:1.2rem; font-weight:400; margin:0 0 0.6rem; }
+.project-meta { font-size:0.68rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:var(--fg-muted); margin-bottom:0.5rem; }
+.project-card h3 { font-family:var(--serif); font-size:1.6rem; font-weight:500; line-height:1.2; color:var(--fg); margin:0 0 0.75rem; }
 .project-card p  { font-size:0.925rem; color:var(--fg-muted); margin:0 0 1rem; line-height:1.65; max-width:60ch; }
 .project-links { display:flex; gap:1.25rem; flex-wrap:wrap; margin-bottom:0.875rem; }
 .project-link { font-size:0.875rem; color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:0.3rem; }
@@ -501,7 +502,7 @@ body:has(.card-motif) { overflow-x:clip; }
 .about-strip-body { flex:1; min-width:0; }
 .about-strip-body p { font-size:0.85rem; color:var(--fg-muted); margin:0 0 0.3rem; line-height:1.55; }
 .about-strip-body .about-caption { font-size:0.72rem; color:var(--fg-muted); font-style:italic; }
-@media (max-width:480px) { .about-strip { flex-direction:column; align-items:center; text-align:center; } }
+@media (max-width:480px) { .about-strip { flex-direction:column; } }
 
 /* ── Pull-quote / endorsement ── */
 .pull-quote {
@@ -537,6 +538,7 @@ body:has(.card-motif) { overflow-x:clip; }
 .case-details > div p { margin:0 0 0.5rem; }
 .case-details > div p:last-child { margin:0; }
 @media (prefers-reduced-motion:reduce) { .case-details summary::before { transition:none; } }
+.case-details[hidden] { display:none; }
 
 /* ── Interactive chart slot ── */
 .chart-slot { margin:1.25rem 0; }
