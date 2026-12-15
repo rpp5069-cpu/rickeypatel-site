@@ -466,23 +466,24 @@ function showStep(i){
   tourEl.hidden=false;
   tourEl.innerHTML=`<div class="txt"><div class="k">${s.k} · ${step+1}/${steps.length}</div><h4>${s.h}</h4><p>${s.p}</p></div>
     <div class="nav"><div class="dots">${steps.map((_,j)=>`<i class="${j===step?'on':''}"></i>`).join('')}</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="tPrev">←</button><button class="btn primary" id="tNext">${step===steps.length-1?'Done':'Next →'}</button>${hasSynth?`<button class="btn" id="tNarrate" aria-pressed="${narrationOn}">${narrationOn?'Narration: on':'Narration: off'}</button>`:''}<button class="btn" id="tClose" aria-label="Close tour">✕</button></div></div>`;
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="tPrev">←</button><button class="btn primary" id="tNext">${step===steps.length-1?'Done':'Next →'}</button>${hasSynth?`<button class="btn" id="tNarrate" aria-pressed="${narrationOn}">${narrationOn?'Narration: on':'Narration: off'}</button>${narrationOn?`<span id="tVoiceWrap">${voicePickerHTML()}</span>`:''}`:''}<button class="btn" id="tClose" aria-label="Close tour">✕</button></div></div>`;
   $('#tPrev').onclick=()=>{userAct(); showStep(step-1);};
   $('#tNext').onclick=()=>{userAct(); step===steps.length-1? endTour(): showStep(step+1);};
   $('#tClose').onclick=()=>{userAct(); endTour();};
-  if(hasSynth){const nb=document.getElementById('tNarrate');if(nb)nb.onclick=()=>setNarration(!narrationOn);speechSynthesis.cancel();if(narrationOn)speakStep();}
+  if(hasSynth){const nb=document.getElementById('tNarrate');if(nb)nb.onclick=()=>setNarration(!narrationOn);const vp=document.getElementById('tVoice');if(vp)vp.onchange=()=>{try{localStorage.setItem('tourVoice',vp.value);}catch(e){}if(narrationOn)speakStep();};cancelAll();if(narrationOn)speakStep();}
 }
-function endTour(){if(hasSynth){speechSynthesis.cancel();narrationOn=false;}tourEl.hidden=true;step=-1;}
+function endTour(){if(hasSynth){cancelAll();narrationOn=false;}tourEl.hidden=true;step=-1;}
 
 /* -- narration -- */
 const hasSynth=typeof window.speechSynthesis!=='undefined';
-let narrationOn=false,enVoices=[];
-if(hasSynth){
-  try{narrationOn=localStorage.getItem('tourNarration')==='on';}catch(e){}
-  const loadVoices=()=>{enVoices=speechSynthesis.getVoices().filter(v=>v.lang==='en-US');if(!enVoices.length)enVoices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('en'));};
-  loadVoices();
-  speechSynthesis.addEventListener('voiceschanged',loadVoices);
-}
+let narrationOn=false,uttQueue=[];
+if(hasSynth){try{narrationOn=localStorage.getItem('tourNarration')==='on';}catch(e){}}
+function rankScore(v){if(!v.lang.startsWith('en'))return -1;const n=v.name;const tier=/Natural|Neural/.test(n)?4:/Online/.test(n)?3:/^Google/.test(n)?2:/Enhanced|Premium/.test(n)?1:0;const lang=v.lang==='en-US'?2:v.lang==='en-GB'?1:0;const online=tier>=3&&!v.localService?1:0;return tier*100+lang*10+online;}
+function sortedEnVoices(){return(hasSynth?speechSynthesis.getVoices():[]).filter(v=>rankScore(v)>=0).sort((a,b)=>rankScore(b)-rankScore(a));}
+function autoVoice(vs){return vs[0]||null;}
+function chosenVoice(vs){if(!vs.length)return null;let saved=null;try{saved=localStorage.getItem('tourVoice');}catch(e){}if(saved){const f=vs.find(v=>v.name===saved);if(f)return f;}return autoVoice(vs);}
+function voicePickerHTML(){const vs=sortedEnVoices();if(!vs.length)return'';const best=autoVoice(vs),sel=chosenVoice(vs);const opts=vs.map(v=>`<option value="${v.name.replace(/"/g,'&quot;')}"${v===sel?' selected':''}>${v.name}${v===best?' (recommended)':''}</option>`).join('');return`<label for="tVoice" style="font-size:.82em;align-self:center;white-space:nowrap">Voice</label><select id="tVoice" class="btn" style="max-width:160px;font-size:.82em;padding:3px 5px">${opts}</select>`;}
+if(hasSynth)speechSynthesis.addEventListener('voiceschanged',()=>sortedEnVoices());
 const PRONUN=[
   [/\bHPSA\b/g,'H P S A'],
   [/\bBRFSS\b/g,'B R F S S'],
@@ -499,24 +500,30 @@ function ttsText(html){
   for(const[p,r]of PRONUN)t=t.replace(p,r);
   return t.replace(/[·•▶←→✕★]/g,' ').replace(/\s{2,}/g,' ').trim();
 }
+function splitSentences(text){return text.replace(/([.!?])\s+/g,'$1\n').split('\n').filter(s=>s.trim());}
+function cancelAll(){uttQueue=[];if(hasSynth)speechSynthesis.cancel();}
+function speakFrom(sentences,voice,attempt){
+  if(!hasSynth||!narrationOn||!sentences.length)return;
+  uttQueue=sentences.map(s=>{const utt=new SpeechSynthesisUtterance(s);utt.rate=1.0;utt.pitch=1.0;if(voice)utt.voice=voice;utt.onerror=evt=>{if(evt.error==='canceled'||evt.error==='interrupted')return;uttQueue=[];if(attempt<2){const vs=sortedEnVoices();const nv=attempt===0&&vs.length>1?vs[1]:null;speakFrom(sentences,nv,attempt+1);}};return utt;});
+  (function next(){if(!uttQueue.length||!narrationOn)return;const u=uttQueue.shift();u.onend=next;speechSynthesis.speak(u);})();
+}
 function speakStep(){
   if(!hasSynth||!narrationOn)return;
   const txt=tourEl.querySelector('.txt');if(!txt)return;
-  speechSynthesis.cancel();
-  const utt=new SpeechSynthesisUtterance(ttsText(txt.innerHTML));
-  utt.rate=1.0;utt.pitch=1.0;
-  if(enVoices.length)utt.voice=enVoices[0];
-  speechSynthesis.speak(utt);
+  cancelAll();
+  const vs=sortedEnVoices();
+  speakFrom(splitSentences(ttsText(txt.innerHTML)),chosenVoice(vs),0);
 }
 function setNarration(on){
   narrationOn=on;
   try{localStorage.setItem('tourNarration',on?'on':'off');}catch(e){}
   const btn=document.getElementById('tNarrate');
   if(btn){btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'Narration: on':'Narration: off';}
-  if(!on&&hasSynth)speechSynthesis.cancel();
-  else if(on)speakStep();
+  const oldWrap=document.getElementById('tVoiceWrap');if(oldWrap)oldWrap.remove();
+  if(on&&btn){const wrap=document.createElement('span');wrap.id='tVoiceWrap';wrap.innerHTML=voicePickerHTML();btn.after(wrap);const vp=document.getElementById('tVoice');if(vp)vp.onchange=()=>{try{localStorage.setItem('tourVoice',vp.value);}catch(e){}if(narrationOn)speakStep();};}
+  if(!on&&hasSynth)cancelAll();else if(on)speakStep();
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&hasSynth)speechSynthesis.cancel();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&hasSynth)cancelAll();});
 
 $('#tourBtn').onclick=()=>{userAct(); showStep(0);};
 $('#resetBtn').onclick=()=>{userAct(); endTour(); metric='deserts'; syncSeg(); reset();};
