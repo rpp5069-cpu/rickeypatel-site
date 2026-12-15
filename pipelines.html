@@ -261,7 +261,8 @@
 
       <details class="case-details">
         <summary>Problem</summary>
-        <div><p>A fully <abbr class="notranslate" translate="no" title="Google Cloud Platform">GCP</abbr>-native pipeline collecting job postings across CS, MBA, Data Analytics, and AI domains from <span class="notranslate" translate="no">USAJobs</span> and Jooble, scoring relevance, and mapping every role to <abbr class="notranslate" translate="no" title="Occupational Information Network">O*NET</abbr> 24.2 competency frameworks. Migrated from a <span class="notranslate" translate="no">Google Colab</span> prototype to <span class="notranslate" translate="no">Cloud Run</span>, <span class="notranslate" translate="no">BigQuery</span>, <span class="notranslate" translate="no">Dataflow</span>, and <span class="notranslate" translate="no">Vertex AI</span>, with a weekly <span class="notranslate" translate="no">GitHub Actions</span> schedule triggering each collection run and a nine-phase interactive analytics dashboard.</p></div>
+        <div><p>A fully <abbr class="notranslate" translate="no" title="Google Cloud Platform">GCP</abbr>-native pipeline collecting job postings across CS, MBA, Data Analytics, and AI domains from <span class="notranslate" translate="no">USAJobs</span> and Jooble, scoring relevance, and mapping every role to <abbr class="notranslate" translate="no" title="Occupational Information Network">O*NET</abbr> 24.2 competency frameworks. Migrated from a <span class="notranslate" translate="no">Google Colab</span> prototype to <span class="notranslate" translate="no">Cloud Run</span>, <span class="notranslate" translate="no">BigQuery</span>, <span class="notranslate" translate="no">Dataflow</span>, and <span class="notranslate" translate="no">Vertex AI</span>, with a weekly <span class="notranslate" translate="no">GitHub Actions</span> schedule triggering each collection run and a nine-phase interactive analytics dashboard.</p>
+        <p>The public dashboard lets anyone filter the postings, zoom into a city map of where the jobs are, and search listings by company, location or skill. A separate Greater Philadelphia page ranks the highest-paying jobs in Philadelphia, Delaware, Montgomery, Chester and Bucks counties, with the skills each job asks for, charts that explain themselves on hover, a narrated guide to each chart, and CSV downloads.</p></div>
       </details>
 
       <details class="case-details">
@@ -345,7 +346,7 @@
     <!-- Outcomes row shown outside collapsed details -->
     <p class="methods-label" style="margin:0.75rem 0 0.5rem;">Outcomes</p>
     <div class="outcomes-row">
-      <div class="outcome-cell"><span class="outcome-label">Postings Collected</span><span class="outcome-val">53,660 unique postings (26 weekly snapshots, Jun–Nov 2026)</span></div>
+      <div class="outcome-cell"><span class="outcome-label">Postings Collected</span><span class="outcome-val">80,000+ unique postings since June 2026</span></div>
       <div class="outcome-cell"><span class="outcome-label">Runs / Week</span><span class="outcome-val">Weekly (every Monday)</span></div>
       <div class="outcome-cell"><span class="outcome-label">Infrastructure Cost</span><span class="outcome-val">Under $600/year</span></div>
       <div class="outcome-cell"><span class="outcome-label">Run Time</span><span class="outcome-val">Under 10 minutes (typically 6–9)</span></div>
@@ -355,6 +356,10 @@
       <a class="project-link" href="https://rpp5069-cpu.github.io/job-pipeline/" target="_blank" rel="noopener">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
         Open live dashboard
+      </a>
+      <a class="project-link" href="https://rpp5069-cpu.github.io/job-pipeline/philly.html" target="_blank" rel="noopener">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        Greater Philadelphia jobs
       </a>
       <a class="project-link" href="https://github.com/rpp5069-cpu/job-pipeline" target="_blank" rel="noopener">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12c0-5.523-4.477-10-10-10z"/></svg>
