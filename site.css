@@ -445,6 +445,7 @@ footer {
   .hero        { padding-top:3.5rem; }
   section      { padding-block:3rem; }
   .arch-flow   { row-gap:0.25rem; }
+  .hero-datum-val { font-size:1.75rem; }
 }
 @media (prefers-reduced-motion:reduce) { * { transition:none!important; } }
 
