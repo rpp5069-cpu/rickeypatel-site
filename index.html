@@ -87,6 +87,9 @@
 
 <!-- HERO -->
 <section class="hero">
+  <div class="hero-right">
+  <!-- TODO(Rp): Add headshot@2x.webp and srcset="avatar.webp 1x, headshot@2x.webp 2x" once WebP exports are available -->
+  <img src="avatar.jpg" class="hero-avatar" alt="Rickey Patel" width="180" height="180" loading="eager">
   <!-- Blueprint motif — decorative, aria-hidden: engineering grid + animated schematic of the HARVEST-AI pipeline.
        Packets flow source → ingest → join → score/filter → deserts on a 5.6 s loop; stilled for prefers-reduced-motion. -->
   <svg class="hero-motif" aria-hidden="true" focusable="false" viewBox="0 0 620 400" xmlns="http://www.w3.org/2000/svg">
@@ -146,6 +149,7 @@
     <path class="bp-dim" d="M20 330H601M20 324V336M601 324V336"/>
     <text class="bp-text bp-small" x="310" y="352" text-anchor="middle">83,522 TRACTS → 19,698 HIGH-BURDEN → 2,628 D1 DESERTS</text>
   </svg>
+  </div>
 <svg class="flow-phone hero-flow" aria-hidden="true" focusable="false" viewBox="0 0 320 452" xmlns="http://www.w3.org/2000/svg">
 <text class="fp-note" x="160" y="24" text-anchor="middle">FIG. 1 — HARVEST-AI PIPELINE</text>
 <path id="fpI0" class="fp-line" d="M54 82V97.5H160V117"/><path class="fp-arrow" d="M155 116L160 124L165 116Z"/>
@@ -217,8 +221,7 @@
     </a>
   </div>
   </div>
-  <!-- TODO(Rp): Add headshot@2x.webp and srcset="avatar.webp 1x, headshot@2x.webp 2x" once WebP exports are available -->
-  <img src="avatar.jpg" class="hero-avatar" alt="Rickey Patel" width="180" height="180" loading="eager">
+
 </section>
 
 <!-- CREDENTIAL TICKER -->
@@ -323,7 +326,7 @@
         <div class="feat-card-body">
           <p class="feat-card-meta"><span class="status-dot" role="img" aria-label="In production"></span>GCP Pipeline · In Production</p>
           <h3>Job Postings Intelligence Pipeline</h3>
-          <p><abbr class="notranslate" translate="no" title="Google Cloud Platform">GCP</abbr>-native pipeline: USAJobs + Jooble → Cloud Run → Pub/Sub → Dataflow → BigQuery → Vertex AI AutoML. <abbr class="notranslate" translate="no" title="Occupational Information Network">O*NET</abbr> 24.2 competency mapping across CS, MBA, Data Analytics, and AI domains. The live dashboard includes a Greater Philadelphia page ranking the area's highest-paying jobs and the skills they ask for.</p>
+          <p><abbr class="notranslate" translate="no" title="Google Cloud Platform">GCP</abbr>-native pipeline: USAJobs + Jooble → Cloud Run → Pub/Sub → Dataflow → BigQuery → Vertex AI AutoML. <abbr class="notranslate" translate="no" title="Occupational Information Network">O*NET</abbr> 24.2 competency mapping across CS, MBA, Data Analytics, and AI domains. The live dashboard includes a Greater Philadelphia page ranking the highest-paying jobs in computer science, business, data analytics and AI, and the skills they ask for.</p>
           <div style="display:flex;flex-wrap:wrap;gap:0.4rem 1.25rem;">
             <a class="feat-card-link" href="https://rpp5069-cpu.github.io/job-pipeline/dashboard.html" target="_blank" rel="noopener">Open live dashboard →</a>
             <a class="feat-card-link" href="https://rpp5069-cpu.github.io/job-pipeline/philly.html" target="_blank" rel="noopener">Greater Philadelphia jobs →</a>

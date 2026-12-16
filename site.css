@@ -343,25 +343,21 @@ body:not(:has(.hero)) nav {
   color: var(--ink);
   display: grid;
   grid-template-columns: 1fr;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: auto;
   gap: 0;
   align-items: end;
 }
 
-/* Hero body: left column, spans both rows, pins to bottom */
+/* Hero body: left column, pins to bottom */
 .hero-body {
   grid-column: 1;
-  grid-row: 1 / 3;
+  grid-row: 1;
   align-self: end;
   padding-bottom: .5rem;
 }
 
-/* Avatar: right column top */
+/* Avatar: inside .hero-right flex column */
 .hero-avatar {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: start;
-  justify-self: center;
   position: static !important;
   width: 220px;
   height: 220px;
@@ -373,11 +369,8 @@ body:not(:has(.hero)) nav {
   margin-bottom: 1.5rem;
 }
 
-/* Motif SVG: right column bottom */
+/* Motif SVG: inside .hero-right flex column */
 .hero-motif {
-  grid-column: 2;
-  grid-row: 2;
-  align-self: end;
   position: static !important;
   right: auto !important;
   top: auto !important;
@@ -386,6 +379,18 @@ body:not(:has(.hero)) nav {
   height: auto !important;
   opacity: .18;
   display: block;
+}
+
+/* Right column wrapper: avatar on top, motif below, as a flex column */
+.hero-right {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  align-self: start;
+  padding-top: 1rem;
 }
 
 /* Hero name */
@@ -1589,7 +1594,7 @@ main[tabindex="-1"]:focus { outline: none; }
 /* Google Translate — hide the floating top bar only; keep translated content */
 .goog-te-banner-frame,
 .goog-te-balloon-frame,
-iframe.VIpgJd-ZVi9od-ORHb-OEVmcd,
+body > .skiptranslate > iframe,
 #google_translate_element2 {
   display: none !important;
 }
@@ -1658,6 +1663,9 @@ body { top: 0 !important; }
     padding-top: 80px;
     padding-bottom: 3.5rem;
     gap: 0;
+  }
+  .hero-right {
+    display: contents;
   }
   .hero-body {
     grid-column: 1;
@@ -1836,7 +1844,7 @@ a.btn.btn-outline:hover, button.btn.btn-outline:hover {
 .hero-updated {
   font-size: .75rem;
   color: rgba(var(--ink-rgb),.35);
-  margin-left: .5rem;
+  margin-left: 0;
 }
 
 /* Stack filter (actual class names) */
@@ -2233,8 +2241,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 
 /* ── Hero motif (pipeline diagram) — make visible ──────────────────────── */
 .hero-motif {
-  grid-column: 2;
-  grid-row: 2;
   position: static !important;
   width: 100%;
   max-width: 460px;
@@ -2242,14 +2248,11 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   aspect-ratio: 620 / 400;
   opacity: 0.75;
   display: block;
-  align-self: start;
   margin-bottom: 1rem;
 }
 /* On mobile, show a simplified view */
 @media (max-width: 768px) {
   .hero-motif {
-    grid-column: 1;
-    grid-row: auto;
     max-width: 100%;
     opacity: 0.6;
     margin-top: 1.5rem;
