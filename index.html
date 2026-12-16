@@ -6,7 +6,7 @@
 <title>Rickey Patel — D.Eng. Student · Penn State</title>
 <link rel="canonical" href="https://rickeypatel.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="favicon.svg" sizes="180x180">
@@ -49,13 +49,14 @@
 <script>!function(){try{var t=localStorage.getItem('rp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}}()</script>
 </head>
 <body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
 <nav>
 <div id="google_translate_element" style="display:none"></div>
 <div class="nav-inner">
-  <a class="nav-brand" href="index.html"><img src="nav-avatar.jpg" class="nav-avatar" alt="Rickey Patel" width="32" height="32" loading="eager"><span class="nav-name notranslate" translate="no">Rickey Patel</span></a>
+  <a class="nav-brand" href="index.html"><img src="nav-avatar.jpg" class="nav-avatar" alt="" width="32" height="32" loading="eager"><span class="nav-name notranslate" translate="no">Rickey Patel</span></a>
   <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu" onclick="toggleNav()">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    <svg class="hamburger-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg><svg class="close-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
   </button>
   <div class="nav-collapsible" id="nav-menu">
     <ul class="nav-links">
@@ -80,7 +81,7 @@
 </div>
 </nav>
 
-<main id="top">
+<main id="main-content" tabindex="-1">
 
 <!-- HERO -->
 <section class="hero">
@@ -146,7 +147,7 @@
 
   <div class="hero-body">
   <span class="eyebrow">D.Eng. Student · Penn State University</span>
-  <h1 class="notranslate" translate="no">Rickey Patel</h1>
+  <h1 class="notranslate" translate="no">Rickey <em>Patel</em></h1>
   <div class="hero-datum" aria-label="Research finding: 2,628 diagnostic deserts identified across 45 states">
     <span class="hero-datum-val">2,628</span>
     <span class="hero-datum-desc"><strong>diagnostic deserts</strong> identified — census tracts where chronic-disease burden is highest and primary-care access most scarce, across 45 states</span>
@@ -207,7 +208,13 @@
   <h2>Featured Work</h2>
   <p style="font-size:0.82rem;color:var(--fg-muted);margin-bottom:1rem;">Filter the projects below by tool or data source.</p>
   <div class="stack-filter-wrap">
-    <span class="stack-tag stack-tag-all notranslate" translate="no">All</span>
+    <div class="stack-filter-row-top">
+      <span class="stack-tag stack-tag-all notranslate" translate="no">All</span>
+      <button class="stack-filter-toggle" id="stack-filter-toggle" aria-expanded="false" aria-controls="stack-filter-groups">Filter by tool</button>
+      <span class="stack-filter-count" id="stack-match-count" aria-live="polite"></span>
+      <button class="stack-clear-btn" id="stack-clear-btn" style="display:none">Clear filter</button>
+    </div>
+    <div class="stack-filter-groups" id="stack-filter-groups" hidden>
     <div class="stack-group">
       <span class="stack-group-label">Cloud &amp; pipelines</span>
       <span class="stack-tag notranslate" translate="no" data-filter="GCP" title="Google Cloud Platform">GCP</span>
@@ -253,6 +260,7 @@
       <span class="stack-tag notranslate" translate="no" data-filter="HRSA" title="Health Resources and Services Administration">HRSA</span>
       <span class="stack-tag notranslate" translate="no" data-filter="O*NET" title="Occupational Information Network">O*NET</span>
     </div>
+    </div>
   </div>
 
   <div class="feat-grid">
@@ -274,7 +282,7 @@
       <div class="feat-card-inner">
         <div class="feat-thumb feat-thumb-svg"><!-- APIs → Cloud Run → Pub/Sub → Dataflow → BigQuery, weekly postings --><svg class="thumb-svg" viewBox="0 0 128 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="8" y="15" width="16" height="10" rx="2" fill="none" stroke="var(--accent)" stroke-width="1.4"/><rect x="8" y="29" width="16" height="10" rx="2" fill="none" stroke="var(--accent)" stroke-width="1.4"/><rect x="8" y="43" width="16" height="10" rx="2" fill="none" stroke="var(--accent)" stroke-width="1.4"/><path d="M24 20H30V34M24 34H36M24 48H30V34" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-opacity=".7"/><rect x="36" y="28" width="14" height="12" rx="3" fill="var(--accent)" fill-opacity="0.25" stroke="var(--accent)" stroke-width="1.2"/><path d="M50 34H56" stroke="var(--accent)" stroke-width="1.2"/><rect x="56" y="28" width="14" height="12" rx="3" fill="var(--accent)" fill-opacity="0.45" stroke="var(--accent)" stroke-width="1.2"/><path d="M70 34H76" stroke="var(--accent)" stroke-width="1.2"/><rect x="76" y="28" width="14" height="12" rx="3" fill="var(--accent)" fill-opacity="0.65" stroke="var(--accent)" stroke-width="1.2"/><path d="M90 34H96" stroke="var(--accent)" stroke-width="1.2"/><path d="M98 26v16c0 2.2 5.4 4 12 4s12-1.8 12-4V26" fill="var(--accent)" fill-opacity=".15" stroke="var(--accent)" stroke-width="1.3"/><ellipse cx="110" cy="26" rx="12" ry="4" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1.3"/><path d="M98 34c0 2.2 5.4 4 12 4s12-1.8 12-4" fill="none" stroke="var(--accent)" stroke-width="1" stroke-opacity=".6"/><path d="M96 34h2" stroke="var(--accent)" stroke-width="1.2"/><rect x="12" y="76" width="6" height="10" rx="1" fill="var(--accent)" fill-opacity="0.55"/><rect x="21" y="73" width="6" height="13" rx="1" fill="var(--accent)" fill-opacity="0.55"/><rect x="30" y="74" width="6" height="12" rx="1" fill="var(--accent)" fill-opacity="0.55"/><rect x="39" y="70" width="6" height="16" rx="1" fill="var(--accent)" fill-opacity="0.55"/><rect x="48" y="71" width="6" height="15" rx="1" fill="var(--accent)" fill-opacity="0.55"/><rect x="57" y="67" width="6" height="19" rx="1" fill="var(--accent)" fill-opacity="0.55"/><rect x="66" y="68" width="6" height="18" rx="1" fill="var(--accent)" fill-opacity="0.55"/><rect x="75" y="64" width="6" height="22" rx="1" fill="var(--accent)" fill-opacity="0.55"/><rect x="84" y="65" width="6" height="21" rx="1" fill="var(--accent)" fill-opacity="0.55"/><rect x="93" y="61" width="6" height="25" rx="1" fill="var(--accent)" fill-opacity="0.55"/><rect x="102" y="62" width="6" height="24" rx="1" fill="var(--accent)" fill-opacity="0.55"/><rect x="111" y="58" width="6" height="28" rx="1" fill="var(--thumb-hl)" fill-opacity="1"/><path d="M8 86.5H120" stroke="var(--accent)" stroke-opacity=".35"/></svg></div>
         <div class="feat-card-body">
-          <p class="feat-card-meta"><span class="status-dot" aria-label="In production"></span>GCP Pipeline · In Production</p>
+          <p class="feat-card-meta"><span class="status-dot" role="img" aria-label="In production"></span>GCP Pipeline · In Production</p>
           <h3>Job Postings Intelligence Pipeline</h3>
           <p><abbr class="notranslate" translate="no" title="Google Cloud Platform">GCP</abbr>-native pipeline: USAJobs + Jooble → Cloud Run → Pub/Sub → Dataflow → BigQuery → Vertex AI AutoML. <abbr class="notranslate" translate="no" title="Occupational Information Network">O*NET</abbr> 24.2 competency mapping across CS, MBA, Data Analytics, and AI domains. The live dashboard includes a Greater Philadelphia page ranking the area's highest-paying jobs and the skills they ask for.</p>
           <div style="display:flex;flex-wrap:wrap;gap:0.4rem 1.25rem;">
@@ -289,7 +297,7 @@
       <div class="feat-card-inner">
         <div class="feat-thumb feat-thumb-svg"><!-- 27-state income vs. digital-posting share, r = −0.402 --><svg class="thumb-svg" viewBox="0 0 128 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M14 12V80H118" fill="none" stroke="var(--accent)" stroke-opacity=".4" stroke-width="1.2"/><circle cx="17.3" cy="26.0" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="22.2" cy="26.3" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="25.3" cy="34.0" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="27.0" cy="37.8" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="30.5" cy="37.6" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="34.3" cy="31.5" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="39.3" cy="49.7" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="41.7" cy="37.4" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="47.3" cy="55.6" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="50.7" cy="44.8" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="55.9" cy="39.2" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="59.0" cy="45.8" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="59.8" cy="42.3" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="64.0" cy="59.4" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="67.1" cy="55.4" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="72.6" cy="53.0" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="75.8" cy="47.5" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="77.4" cy="51.3" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="83.5" cy="58.6" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="85.7" cy="62.9" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="89.8" cy="58.3" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="94.8" cy="69.1" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="96.2" cy="66.9" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="100.9" cy="75.4" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="105.3" cy="64.3" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="109.9" cy="62.4" r="2.3" fill="var(--accent)" fill-opacity=".55"/><circle cx="111.3" cy="76.0" r="2.3" fill="var(--accent)" fill-opacity=".55"/><path d="M18 34L114 72" stroke="var(--thumb-hl)" stroke-width="2" stroke-linecap="round"/><text x="116" y="18" text-anchor="end" font-size="9" font-weight="700" font-family="ui-monospace,monospace" fill="var(--thumb-hl)">r = −0.40</text></svg></div>
         <div class="feat-card-body">
-          <p class="feat-card-meta"><span class="status-dot" aria-label="In production"></span>Independent Research · In Production</p>
+          <p class="feat-card-meta"><span class="status-dot" role="img" aria-label="In production"></span>Independent Research · In Production</p>
           <h3>Religious Job Listings Dataset (RJLD)</h3>
           <p>Multi-source <abbr class="notranslate" translate="no" title="Internal Revenue Service">IRS</abbr>/Census/SerpAPI pipeline for spiritual facilitation roles. Fine-tuned <abbr class="notranslate" translate="no" title="Robustly Optimized BERT Pretraining Approach">RoBERTa</abbr> multi-label classifier with an <abbr class="notranslate" translate="no" title="inter-annotator agreement">IAA</abbr> gate (κ ≥ 0.6). Key finding: r = −0.402 (p = 0.038) — lower-income states show a higher share of digital postings across 27 states.</p>
           <div style="display:flex;flex-wrap:wrap;gap:0.4rem 1.25rem;">
@@ -386,7 +394,7 @@
 
 <footer>
   <div class="footer-nav">
-    <a href="index.html">Home</a>
+    <a href="index.html" class="current" aria-current="page">Home</a>
     <a href="research.html">Research</a>
     <a href="pipelines.html">Engineering</a>
     <a href="talks.html">Presentations</a>

@@ -6,7 +6,7 @@
 <title>Engineering — Rickey Patel</title>
 <link rel="canonical" href="https://rickeypatel.com/pipelines.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="Production GCP and HPC pipelines by Rickey Patel: job postings intelligence, RJLD multi-label classification, and ROAR HPC engineering.">
@@ -22,13 +22,14 @@
 <script>!function(){try{var t=localStorage.getItem('rp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}}()</script>
 </head>
 <body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
 <nav>
 <div id="google_translate_element" style="display:none"></div>
 <div class="nav-inner">
-  <a class="nav-brand" href="index.html"><img src="nav-avatar.jpg" class="nav-avatar" alt="Rickey Patel" width="32" height="32" loading="lazy"><span class="nav-name notranslate" translate="no">Rickey Patel</span></a>
+  <a class="nav-brand" href="index.html"><img src="nav-avatar.jpg" class="nav-avatar" alt="" width="32" height="32" loading="lazy"><span class="nav-name notranslate" translate="no">Rickey Patel</span></a>
   <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu" onclick="toggleNav()">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    <svg class="hamburger-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg><svg class="close-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
   </button>
   <div class="nav-collapsible" id="nav-menu">
     <ul class="nav-links">
@@ -53,7 +54,7 @@
 </div>
 </nav>
 
-<main>
+<main id="main-content" tabindex="-1">
 
 <!-- PAGE HERO -->
 <section class="page-hero" style="border-bottom:1px solid var(--border);">
@@ -74,10 +75,13 @@
 
 <!-- PROJECTS -->
 <section id="projects">
+<h2 class="sr-only">Projects</h2>
 <div class="projects-grid">
 
   <!-- HARVEST-AI -->
   <div class="project-card" id="harvest-ai">
+    <p class="project-meta">D.Eng. Praxis · In Progress</p>
+    <h3 class="notranslate" translate="no">HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets)</h3>
   <!-- HARVEST-AI blueprint — decorative, aria-hidden; packets loop every 5.6 s, still for prefers-reduced-motion -->
   <svg class="card-motif" aria-hidden="true" focusable="false" viewBox="0 0 620 400" xmlns="http://www.w3.org/2000/svg">
       <path class="bp-grid-minor" d="M0 0V400M20 0V400M40 0V400M60 0V400M80 0V400M100 0V400M120 0V400M140 0V400M160 0V400M180 0V400M200 0V400M220 0V400M240 0V400M260 0V400M280 0V400M300 0V400M320 0V400M340 0V400M360 0V400M380 0V400M400 0V400M420 0V400M440 0V400M460 0V400M480 0V400M500 0V400M520 0V400M540 0V400M560 0V400M580 0V400M600 0V400M620 0V400M0 0H620M0 20H620M0 40H620M0 60H620M0 80H620M0 100H620M0 120H620M0 140H620M0 160H620M0 180H620M0 200H620M0 220H620M0 240H620M0 260H620M0 280H620M0 300H620M0 320H620M0 340H620M0 360H620M0 380H620M0 400H620"/>
@@ -136,12 +140,10 @@
       <path class="bp-dim" d="M20 330H601M20 324V336M601 324V336"/>
       <text class="bp-text bp-small" x="310" y="352" text-anchor="middle">83,522 TRACTS → 19,698 HIGH-BURDEN → 2,628 D1 DESERTS</text>
     </svg>
-    <p class="project-meta">D.Eng. Praxis · In Progress</p>
-    <h3 class="notranslate" translate="no">HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets)</h3>
 
     <details class="case-details" open>
       <summary>Problem</summary>
-      <div><p>Identifying census tracts where high chronic disease burden meets a shortage of primary care — the places I call diagnostic deserts. A diagnostic desert is a tract in the top quartile of burden (average prevalence of diabetes, heart disease, chronic obstructive pulmonary disease (<abbr class="notranslate" translate="no" title="chronic obstructive pulmonary disease">COPD</abbr>), asthma, depression, and stroke) in a non-metro county with an active primary-care Health Resources and Services Administration (<abbr class="notranslate" translate="no" title="Health Resources and Services Administration">HRSA</abbr>) Health Professional Shortage Area (<abbr class="notranslate" translate="no" title="Health Professional Shortage Area">HPSA</abbr>) designation. <abbr class="notranslate" translate="no" title="Health Resources and Services Administration">HRSA</abbr> designates shortage areas; the Agency for Healthcare Research and Quality (<abbr class="notranslate" translate="no" title="Agency for Healthcare Research and Quality">AHRQ</abbr>) Social Determinants of Health Database supplies the social-factor predictors. Everything runs on publicly available data.</p></div>
+      <div><p>Identifying census tracts where high chronic disease burden meets a shortage of primary care — the places I call diagnostic deserts. A diagnostic desert is a tract in the top quartile of burden (average prevalence of diabetes, heart disease, chronic obstructive pulmonary disease (<abbr class="notranslate" translate="no" title="chronic obstructive pulmonary disease">COPD</abbr>), asthma, depression, and stroke) in a county with an active primary-care Health Resources and Services Administration (<abbr class="notranslate" translate="no" title="Health Resources and Services Administration">HRSA</abbr>) Health Professional Shortage Area (<abbr class="notranslate" translate="no" title="Health Professional Shortage Area">HPSA</abbr>) designation that HRSA codes as both non-metro and rural. <abbr class="notranslate" translate="no" title="Health Resources and Services Administration">HRSA</abbr> designates shortage areas; the Agency for Healthcare Research and Quality (<abbr class="notranslate" translate="no" title="Agency for Healthcare Research and Quality">AHRQ</abbr>) Social Determinants of Health Database supplies the social-factor predictors. Everything runs on publicly available data.</p></div>
     </details>
 
     <details class="case-details">
@@ -213,6 +215,8 @@
 
   <!-- Job Postings Intelligence Pipeline -->
   <div class="project-card" id="job-pipeline">
+    <p class="project-meta"><span class="status-dot" role="img" aria-label="In production"></span>GCP Pipeline · In Production</p>
+    <h3>Job Postings Intelligence Pipeline</h3>
   <!-- Job Postings Intelligence Pipeline blueprint — decorative, aria-hidden; packets loop every 5.6 s, still for prefers-reduced-motion -->
   <svg class="card-motif" aria-hidden="true" focusable="false" viewBox="0 0 620 400" xmlns="http://www.w3.org/2000/svg">
   <path class="bp-grid-minor" d="M0 0V400M20 0V400M40 0V400M60 0V400M80 0V400M100 0V400M120 0V400M140 0V400M160 0V400M180 0V400M200 0V400M220 0V400M240 0V400M260 0V400M280 0V400M300 0V400M320 0V400M340 0V400M360 0V400M380 0V400M400 0V400M420 0V400M440 0V400M460 0V400M480 0V400M500 0V400M520 0V400M540 0V400M560 0V400M580 0V400M600 0V400M620 0V400M0 0H620M0 20H620M0 40H620M0 60H620M0 80H620M0 100H620M0 120H620M0 140H620M0 160H620M0 180H620M0 200H620M0 220H620M0 240H620M0 260H620M0 280H620M0 300H620M0 320H620M0 340H620M0 360H620M0 380H620M0 400H620"/>
@@ -266,8 +270,6 @@
   <path class="bp-dim" d="M20 330H601M20 324V336M601 324V336"/>
   <text class="bp-text bp-small" x="310" y="352" text-anchor="middle">SHA-1 DEDUP → O*NET 24.2 MAPPING → RELEVANCE 0–12 · WEEKLY</text>
   </svg>
-    <p class="project-meta"><span class="status-dot" aria-label="In production"></span>GCP Pipeline · In Production</p>
-    <h3>Job Postings Intelligence Pipeline</h3>
     <div class="case-details">
 
       <details class="case-details">
@@ -348,7 +350,8 @@
       </details>
 
       <figure style="margin:0.5rem 0 1rem;">
-        <img src="img/dashboard-job-pipeline.webp" alt="GCP job pipeline dashboard — skill-demand charts, tier distribution and posting volume by domain" width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:4px;">
+        <img src="img/dashboard-job-pipeline.webp" alt="Demo of the job pipeline dashboard using synthetic data — postings by domain, source split, top skills and a job table" width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:4px;">
+        <figcaption style="font-size:0.8rem;color:var(--fg-muted);margin-top:0.4rem;line-height:1.5;">Demo view with 500 synthetic records. It shows how the dashboard works, not my actual results. <a href="https://rpp5069-cpu.github.io/job-pipeline/dashboard.html" target="_blank" rel="noopener" style="color:var(--accent);">Open the live dashboard</a> for real data.</figcaption>
       </figure>
 
 
@@ -393,6 +396,8 @@
 
   <!-- RJLD -->
   <div class="project-card" id="rjld">
+    <p class="project-meta"><span class="status-dot" role="img" aria-label="In production"></span>Independent Research · In Production</p>
+    <h3>Religious Job Listings Dataset (RJLD)</h3>
   <!-- RJLD blueprint — decorative, aria-hidden; packets loop every 5.6 s, still for prefers-reduced-motion -->
   <svg class="card-motif" aria-hidden="true" focusable="false" viewBox="0 0 620 400" xmlns="http://www.w3.org/2000/svg">
   <path class="bp-grid-minor" d="M0 0V400M20 0V400M40 0V400M60 0V400M80 0V400M100 0V400M120 0V400M140 0V400M160 0V400M180 0V400M200 0V400M220 0V400M240 0V400M260 0V400M280 0V400M300 0V400M320 0V400M340 0V400M360 0V400M380 0V400M400 0V400M420 0V400M440 0V400M460 0V400M480 0V400M500 0V400M520 0V400M540 0V400M560 0V400M580 0V400M600 0V400M620 0V400M0 0H620M0 20H620M0 40H620M0 60H620M0 80H620M0 100H620M0 120H620M0 140H620M0 160H620M0 180H620M0 200H620M0 220H620M0 240H620M0 260H620M0 280H620M0 300H620M0 320H620M0 340H620M0 360H620M0 380H620M0 400H620"/>
@@ -443,8 +448,6 @@
   <path class="bp-dim" d="M20 330H601M20 324V336M601 324V336"/>
   <text class="bp-text bp-small" x="310" y="352" text-anchor="middle">4 THEMATIC LABELS · IAA GATE κ ≥ 0.6 · 27 STATES</text>
   </svg>
-    <p class="project-meta"><span class="status-dot" aria-label="In production"></span>Independent Research · In Production</p>
-    <h3>Religious Job Listings Dataset (RJLD)</h3>
     <div class="case-details">
 
       <details class="case-details">
@@ -538,6 +541,8 @@
 
   <!-- ROAR HPC -->
   <div class="project-card" id="roar">
+    <p class="project-meta">PSU ROAR HPC · SLURM</p>
+    <h3>Job Pipeline — ROAR HPC Variant</h3>
   <!-- ROAR HPC variant blueprint — decorative, aria-hidden; packets loop every 5.6 s, still for prefers-reduced-motion -->
   <svg class="card-motif" aria-hidden="true" focusable="false" viewBox="0 0 620 400" xmlns="http://www.w3.org/2000/svg">
   <path class="bp-grid-minor" d="M0 0V400M20 0V400M40 0V400M60 0V400M80 0V400M100 0V400M120 0V400M140 0V400M160 0V400M180 0V400M200 0V400M220 0V400M240 0V400M260 0V400M280 0V400M300 0V400M320 0V400M340 0V400M360 0V400M380 0V400M400 0V400M420 0V400M440 0V400M460 0V400M480 0V400M500 0V400M520 0V400M540 0V400M560 0V400M580 0V400M600 0V400M620 0V400M0 0H620M0 20H620M0 40H620M0 60H620M0 80H620M0 100H620M0 120H620M0 140H620M0 160H620M0 180H620M0 200H620M0 220H620M0 240H620M0 260H620M0 280H620M0 300H620M0 320H620M0 340H620M0 360H620M0 380H620M0 400H620"/>
@@ -594,8 +599,6 @@
   <path class="bp-dim" d="M20 330H601M20 324V336M601 324V336"/>
   <text class="bp-text bp-small" x="310" y="352" text-anchor="middle">EVERY STAGE RUNS AS A SLURM SBATCH JOB · NO MANAGED CLOUD</text>
   </svg>
-    <p class="project-meta">PSU ROAR HPC · SLURM</p>
-    <h3>Job Pipeline — ROAR HPC Variant</h3>
     <div class="case-details">
 
       <details class="case-details">
@@ -626,7 +629,8 @@
       </details>
 
       <figure style="margin:0.5rem 0 1rem;">
-        <img src="img/dashboard-roar.webp" alt="ROAR HPC Streamlit dashboard — posting counts, skill clusters and RandomForest classifier output" width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:4px;">
+        <img src="img/dashboard-roar.webp" alt="Demo of the ROAR HPC dashboard using synthetic data — postings by domain, relevance tiers, O*NET skill profile and postings over time" width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:4px;">
+        <figcaption style="font-size:0.8rem;color:var(--fg-muted);margin-top:0.4rem;line-height:1.5;">Demo view with 400 synthetic records. It shows how the dashboard works, not my actual results.</figcaption>
       </figure>
 
       <!-- Results hidden until numbers are filled in; remove `hidden` on this <details> too -->

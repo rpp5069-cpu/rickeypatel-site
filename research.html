@@ -6,7 +6,7 @@
 <title>Research &amp; Publications — Rickey Patel</title>
 <link rel="canonical" href="https://rickeypatel.com/research.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="Research — HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets): diagnostic deserts, CDC PLACES, AHRQ, HRSA. Rickey Patel, D.Eng. student, Penn State.">
@@ -22,17 +22,18 @@
 <script>!function(){try{var t=localStorage.getItem('rp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}}()</script>
 </head>
 <body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
 <nav>
 <div id="google_translate_element" style="display:none"></div>
 <div class="nav-inner">
-  <a class="nav-brand" href="index.html"><img src="nav-avatar.jpg" class="nav-avatar" alt="Rickey Patel" width="32" height="32" loading="lazy"><span class="nav-name notranslate" translate="no">Rickey Patel</span></a>
+  <a class="nav-brand" href="index.html"><img src="nav-avatar.jpg" class="nav-avatar" alt="" width="32" height="32" loading="lazy"><span class="nav-name notranslate" translate="no">Rickey Patel</span></a>
   <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu" onclick="toggleNav()">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    <svg class="hamburger-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg><svg class="close-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
   </button>
   <div class="nav-collapsible" id="nav-menu">
     <ul class="nav-links">
-      <li><a href="research.html"  class="current">Research</a></li>
+      <li><a aria-current="page" class="current" href="research.html">Research</a></li>
       <li><a href="pipelines.html">Engineering</a></li>
       <li><a href="talks.html">Presentations</a></li>
       <li><a href="teaching.html" >Teaching</a></li>
@@ -53,7 +54,7 @@
 </div>
 </nav>
 
-<main>
+<main id="main-content" tabindex="-1">
 
 <!-- PAGE HERO -->
 <section class="page-hero" style="border-bottom:1px solid var(--border);">
@@ -78,12 +79,12 @@
     <span class="pillar-label">Doctoral Praxis · In Progress</span>
     <h3 class="notranslate" translate="no">HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets)</h3>
 
-    <p>A <strong>diagnostic desert</strong> is a census tract in the top quartile of chronic disease burden — the average prevalence of diabetes, heart disease, chronic obstructive pulmonary disease (<abbr class="notranslate" translate="no" title="chronic obstructive pulmonary disease">COPD</abbr>), asthma, depression, and stroke — in a non-metro county with an active primary-care <abbr class="notranslate" translate="no" title="Health Resources and Services Administration">HRSA</abbr> Health Professional Shortage Area (<abbr class="notranslate" translate="no" title="Health Professional Shortage Area">HPSA</abbr>) designation.</p>
+    <p>A <strong>diagnostic desert</strong> is a census tract in the top quartile of chronic disease burden — the average prevalence of diabetes, heart disease, chronic obstructive pulmonary disease (<abbr class="notranslate" translate="no" title="chronic obstructive pulmonary disease">COPD</abbr>), asthma, depression, and stroke — in a county with an active primary-care <abbr class="notranslate" translate="no" title="Health Resources and Services Administration">HRSA</abbr> Health Professional Shortage Area (<abbr class="notranslate" translate="no" title="Health Professional Shortage Area">HPSA</abbr>) designation that HRSA codes as both non-metro and rural.</p>
 
     <div class="stat-callout notranslate" translate="no">2,628 diagnostic-desert tracts (D1, CDC PLACES 2025) &nbsp;·&nbsp; 379 counties &nbsp;·&nbsp; 45 states &nbsp;·&nbsp; 3.1% of U.S. tracts</div>
 
     <!-- Funnel: 83,522 → 19,698 → 2,628 D1 (D0 poster: 4,167) -->
-    <div style="margin:1rem 0;" aria-label="Funnel: 83,522 U.S. tracts, 19,698 high-burden tracts, 2,628 D1 diagnostic deserts">
+    <div style="margin:1rem 0;" role="img" aria-label="Funnel: 83,522 U.S. tracts, 19,698 high-burden tracts, 2,628 D1 diagnostic deserts">
       <svg viewBox="0 0 480 56" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;">
         <defs><marker id="arr-f" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--fg-muted)"/></marker></defs>
         <rect x="1"   y="12" width="140" height="30" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
@@ -108,7 +109,7 @@
       <li>What social determinants — poverty, food access, insurance — predict burden in shortage-area tracts?</li>
     </ol>
 
-    <p><strong>Top drivers</strong> (Pearson <em>r</em> with burden): food stamp use (a food insecurity proxy), <em>r</em> = 0.59; poverty rate, <em>r</em> = 0.55; insurance coverage, <em>r</em> ≤ 0.30. Data: <abbr class="notranslate" translate="no" title="Centers for Disease Control and Prevention, PLACES: Local Data for Better Health">CDC PLACES</abbr> 2024, <abbr class="notranslate" translate="no" title="Agency for Healthcare Research and Quality">AHRQ</abbr> Social Determinants of Health (<abbr class="notranslate" translate="no" title="Social Determinants of Health">SDOH</abbr>) Database, <abbr class="notranslate" translate="no" title="Health Resources and Services Administration">HRSA</abbr> <abbr class="notranslate" translate="no" title="Health Professional Shortage Area">HPSA</abbr> designations, <abbr class="notranslate" translate="no" title="American Community Survey">ACS</abbr> 5-year 2022; joined on tract <abbr class="notranslate" translate="no" title="geographic identifier">GEOID</abbr>.</p>
+    <p><strong>Top drivers</strong> (Pearson <em>r</em> with burden): food stamp use (a food insecurity proxy), <em>r</em> = 0.59; poverty rate, <em>r</em> = 0.55; insurance coverage, <em>r</em> ≤ 0.30. Data: <abbr class="notranslate" translate="no" title="Centers for Disease Control and Prevention, PLACES: Local Data for Better Health">CDC PLACES</abbr> 2025, <abbr class="notranslate" translate="no" title="Agency for Healthcare Research and Quality">AHRQ</abbr> Social Determinants of Health (<abbr class="notranslate" translate="no" title="Social Determinants of Health">SDOH</abbr>) Database, <abbr class="notranslate" translate="no" title="Health Resources and Services Administration">HRSA</abbr> <abbr class="notranslate" translate="no" title="Health Professional Shortage Area">HPSA</abbr> designations, <abbr class="notranslate" translate="no" title="American Community Survey">ACS</abbr> 5-year 2022; joined on tract <abbr class="notranslate" translate="no" title="geographic identifier">GEOID</abbr>.</p>
 
     <p><strong>Limitations:</strong> <abbr class="notranslate" translate="no" title="Health Professional Shortage Area">HPSA</abbr> status is applied at the county level, so every tract in an <abbr class="notranslate" translate="no" title="Health Professional Shortage Area">HPSA</abbr> county is flagged even if individual tracts vary. Correlations are descriptive, not causal; findings reflect a single data vintage and exclude Kentucky and Pennsylvania, which have no tract-level <abbr class="notranslate" translate="no" title="Centers for Disease Control and Prevention, PLACES: Local Data for Better Health">CDC PLACES</abbr> disease estimates.</p>
 
@@ -117,7 +118,7 @@
     <div style="margin:1rem 0;">
       <p style="font-size:0.85rem;font-weight:600;margin-bottom:0.4rem;">Data sources</p>
       <ul style="font-size:0.82rem;line-height:1.9;padding-left:1.3rem;margin:0;">
-        <li><a href="https://www.cdc.gov/places" target="_blank" rel="noopener" style="color:var(--accent);" class="notranslate" translate="no">CDC PLACES</a> 2024 — tract-level chronic disease prevalence</li>
+        <li><a href="https://www.cdc.gov/places" target="_blank" rel="noopener" style="color:var(--accent);" class="notranslate" translate="no">CDC PLACES</a> 2025 — tract-level chronic disease prevalence</li>
         <li><a href="https://www.ahrq.gov/sdoh/data-analytics/sdoh-data.html" target="_blank" rel="noopener" style="color:var(--accent);" class="notranslate" translate="no">AHRQ SDOH Database</a> — social determinants by tract</li>
         <li><a href="https://data.hrsa.gov/topics/health-workforce/shortage-areas" target="_blank" rel="noopener" style="color:var(--accent);" class="notranslate" translate="no">HRSA HPSA designations</a> — primary-care shortage areas</li>
         <li><a href="https://www.census.gov/programs-surveys/acs" target="_blank" rel="noopener" style="color:var(--accent);" class="notranslate" translate="no">ACS 5-year estimates 2022</a> — demographic and economic data</li>
@@ -164,7 +165,7 @@
     <h3>Macro Labor Market Shifts</h3>
     <p>Earlier work on how AI adoption changes the composition of skills that employers actually demand. Using production <abbr class="notranslate" translate="no" title="extract, transform, load">ETL</abbr> pipelines on <abbr class="notranslate" translate="no" title="Google Cloud Platform">GCP</abbr> (BigQuery, Dataflow, Cloud Storage), I collected longitudinal job posting data from USAJobs and Jooble, then applied <abbr class="notranslate" translate="no" title="topic modeling with BERT">BERTopic</abbr> and <abbr class="notranslate" translate="no" title="latent Dirichlet allocation">LDA</abbr> to extract occupational skill signals across CS, MBA, Data Analytics, and AI domains.</p>
     <p>The central research question: as machine learning capabilities expand, which human competencies become scarcer, which become redundant, and which new hybrid skill clusters emerge? Every role was mapped to O*NET 24.2 competency frameworks to enable cross-sector, longitudinal comparisons.</p>
-    <div class="stat-callout notranslate" translate="no">Four domains · 12 <abbr class="notranslate" translate="no" title="Occupational Information Network">O*NET</abbr> 24.2 competency families · Longitudinal since 2025 · 53,660 postings collected</div>
+    <div class="stat-callout notranslate" translate="no">Four domains · 12 <abbr class="notranslate" translate="no" title="Occupational Information Network">O*NET</abbr> 24.2 competency families · Longitudinal since 2025 · 53,660 postings collected (Jun–Nov 2026 snapshot)</div>
     <!-- TODO(Rp): Insert skill-trend chart or competency network figure when ready -->
     <figure class="research-figure" hidden>
       <div class="research-figure-placeholder">

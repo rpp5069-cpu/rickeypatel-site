@@ -288,6 +288,7 @@ window.rpToggleCite = function (btn) {
   var isOpen = block.hasAttribute('hidden');
   if (isOpen) {
     block.removeAttribute('hidden');
+    if (!block.hasAttribute('tabindex')) block.setAttribute('tabindex', '0');
     btn.setAttribute('aria-expanded', 'true');
     btn.textContent = 'Hide BibTeX';
     /* Add copy button if not already there */
@@ -770,7 +771,6 @@ document.addEventListener('click', function (e) {
    (30 s / 2 min / 5 min). Dashboard: https://rickeypatel.goatcounter.com
    Pages that don't load site.js carry the counter tag themselves. */
 (function () {
-  if (PREVIEW_MODE) return; /* analytics disabled in preview */
   var ENDPOINT = 'https://rickeypatel.goatcounter.com/count';
   /* Count the page itself: drop ?query and #hash (shared links, tracking codes) and treat
      /index.html as / so one page never splits into several rows. */

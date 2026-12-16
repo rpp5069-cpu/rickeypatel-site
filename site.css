@@ -1963,7 +1963,7 @@ a.btn.btn-outline:hover, button.btn.btn-outline:hover {
 .bp-box.bp-accent { fill: rgba(200,169,110,.15); stroke: var(--gold); stroke-opacity: .7; }
 .bp-text { fill: rgba(245,242,237,.7); font-family: var(--sans); font-size: 12px; }
 .bp-text.bp-accent-text { fill: var(--gold); }
-.bp-text.bp-small { fill: rgba(245,242,237,.35); font-size: 9px; }
+.bp-text.bp-small { fill: rgba(245,242,237,.35); font-size: 12px; }
 .bp-packet { fill: var(--steel); }
 .bp-packet.bp-packet-acc { fill: var(--gold); }
 .bp-node { fill: var(--steel); fill-opacity: .6; }
