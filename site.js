@@ -25,12 +25,49 @@
       if (frame) frame.src = '';
     }, 300);
   };
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') rpCloseDemo(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { rpCloseDemo(); return; }
+    /* Focus trap inside modal */
+    var overlay = document.getElementById('rp-demo-overlay');
+    if (!overlay || !overlay.classList.contains('open')) return;
+    if (e.key !== 'Tab') return;
+    var modal = document.getElementById('rp-demo-modal');
+    if (!modal) return;
+    var focusable = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    var first = focusable[0], last = focusable[focusable.length - 1];
+    if (!first) return;
+    if (e.shiftKey) {
+      if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+    } else {
+      if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  /* Move focus into modal when opened */
+  var _rpDemoOrigFocus = null;
+  var _rpOpenOrig = window.rpOpenDemo;
+  window.rpOpenDemo = function (btn) {
+    _rpDemoOrigFocus = document.activeElement;
+    _rpOpenOrig(btn);
+    setTimeout(function () {
+      var closeBtn = document.getElementById('rp-demo-close');
+      if (closeBtn) closeBtn.focus();
+    }, 50);
+  };
+  var _rpCloseOrig = window.rpCloseDemo;
+  window.rpCloseDemo = function () {
+    _rpCloseOrig();
+    if (_rpDemoOrigFocus) { setTimeout(function () { _rpDemoOrigFocus.focus(); _rpDemoOrigFocus = null; }, 50); }
+  };
 })();
+
+function rpReady(fn) {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+  else fn();
+}
 
 // ── Theme toggle ──────────────────────────────────────────────────────────
 (function () {
-  var saved = localStorage.getItem('rp-theme');
+  var saved = null; try { saved = localStorage.getItem('rp-theme'); } catch (e) {}
   if (saved) document.documentElement.setAttribute('data-theme', saved);
 
   function isDark() {
@@ -40,21 +77,24 @@
   function syncIcon() {
     var moon = document.getElementById('icon-moon');
     var sun  = document.getElementById('icon-sun');
-    if (moon) moon.hidden = isDark();
-    if (sun)  sun.hidden  = !isDark();
+    var dark = isDark();
+    if (moon) { if (dark) moon.setAttribute('hidden',''); else moon.removeAttribute('hidden'); }
+    if (sun)  { if (!dark) sun.setAttribute('hidden',''); else sun.removeAttribute('hidden'); }
+    var btn = document.getElementById('theme-btn');
+    if (btn) btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
   }
   window.toggleTheme = function () {
     var next = isDark() ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('rp-theme', next);
+    try { localStorage.setItem('rp-theme', next); } catch (e) {}
     syncIcon();
   };
-  document.addEventListener('DOMContentLoaded', syncIcon);
+  rpReady(syncIcon);
 })();
 
 // ── Stack tag filtering (home page) ───────────────────────────────────────
 (function () {
-  document.addEventListener('DOMContentLoaded', function () {
+  rpReady(function () {
     var filterTags = document.querySelectorAll('.stack-tag[data-filter]');
     var allTag = document.querySelector('.stack-tag-all');
     if (!filterTags.length && !allTag) return;
@@ -62,7 +102,12 @@
     function showAll() {
       filterTags.forEach(function (t) { t.classList.remove('active'); });
       if (allTag) allTag.classList.add('active');
-      document.querySelectorAll('.feat-card').forEach(function (card) { card.style.opacity = '1'; });
+      document.querySelectorAll('.feat-card').forEach(function (card) {
+        card.style.display = '';
+        card.removeAttribute('data-hidden');
+      });
+      var countEl = document.getElementById('stack-match-count');
+      if (countEl) countEl.textContent = '';
     }
 
     // Make every tag work from the keyboard like a button (Tab to it, Enter or Space to press)
@@ -90,14 +135,22 @@
         var wasActive = tag.classList.contains('active');
         if (allTag) allTag.classList.remove('active');
         filterTags.forEach(function (t) { t.classList.remove('active'); });
-        document.querySelectorAll('.feat-card').forEach(function (card) { card.style.opacity = '1'; });
+        document.querySelectorAll('.feat-card').forEach(function (card) {
+          card.style.display = '';
+          card.removeAttribute('data-hidden');
+        });
         if (!wasActive) {
           tag.classList.add('active');
           var f = tag.dataset.filter.toLowerCase();
+          var matchCount = 0;
           document.querySelectorAll('.feat-card').forEach(function (card) {
             var tags = (card.dataset.tags || '').split(',').map(function (t) { return t.trim().toLowerCase(); });
-            card.style.opacity = tags.indexOf(f) !== -1 ? '1' : '0.22';
+            var matches = tags.indexOf(f) !== -1;
+            if (!matches) { card.style.display = 'none'; card.setAttribute('data-hidden', 'true'); }
+            else { matchCount++; }
           });
+          var countEl = document.getElementById('stack-match-count');
+          if (countEl) countEl.textContent = matchCount + ' project' + (matchCount === 1 ? '' : 's');
         } else {
           showAll();
         }
@@ -112,7 +165,7 @@
 // Submits to Web3Forms, which emails the message to Rp. Works on GitHub Pages
 // (Netlify Forms only worked while the site was hosted on Netlify).
 (function () {
-  document.addEventListener('DOMContentLoaded', function () {
+  rpReady(function () {
     var form = document.getElementById('contact-form');
     if (!form) return;
     form.addEventListener('submit', function (e) {
@@ -123,7 +176,7 @@
       if (!form.checkValidity()) { form.reportValidity(); return; }
       var btn = form.querySelector('[type=submit]');
       if (btn) btn.disabled = true;
-      if (statusEl) { statusEl.textContent = 'Sending…'; statusEl.className = ''; }
+      if (statusEl) { statusEl.textContent = 'Sending…'; statusEl.className = 'sending'; }
 
       var data = {};
       new FormData(form).forEach(function (v, k) { if (k !== 'botcheck') data[k] = v; });
@@ -144,14 +197,14 @@
         if (window.rpTrack) window.rpTrack('contact form: sent (' + (data.inquiry_type || 'other') + ')', '/contact.html');
         if (statusEl) {
           statusEl.textContent = 'Message sent — I\'ll be in touch.';
-          statusEl.className = 'cf-status-ok';
+          statusEl.className = 'success';
         }
         form.reset();
       })
       .catch(function () {
         if (statusEl) {
           statusEl.textContent = 'Something went wrong — please email rpp5069@gmail.com directly.';
-          statusEl.className = 'cf-status-err';
+          statusEl.className = 'error';
         }
       })
       .finally(function () {
@@ -163,7 +216,7 @@
 
 // ── Skill-demand chart (research page) ──────────────────────────────────
 (function () {
-  document.addEventListener('DOMContentLoaded', function () {
+  rpReady(function () {
     var wrap = document.getElementById('skills-chart');
     if (!wrap) return;
 
@@ -229,11 +282,41 @@
 
 // ── BibTeX cite toggle ───────────────────────────────────────────────────
 window.rpToggleCite = function (btn) {
-  var pre = btn.nextElementSibling;
-  if (!pre || pre.tagName !== 'PRE') return;
-  var isOpen = pre.hasAttribute('hidden');
-  if (isOpen) { pre.removeAttribute('hidden'); btn.setAttribute('aria-expanded', 'true'); btn.textContent = 'Hide BibTeX'; }
-  else         { pre.setAttribute('hidden', '');  btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'BibTeX'; }
+  var block = btn.nextElementSibling;
+  if (!block) return;
+  /* Support both old PRE and new .cite-block wrapper */
+  var isOpen = block.hasAttribute('hidden');
+  if (isOpen) {
+    block.removeAttribute('hidden');
+    btn.setAttribute('aria-expanded', 'true');
+    btn.textContent = 'Hide BibTeX';
+    /* Add copy button if not already there */
+    if (block.classList.contains('cite-block') && !block.querySelector('.cite-copy')) {
+      var copyBtn = document.createElement('button');
+      copyBtn.className = 'cite-copy';
+      copyBtn.textContent = 'Copy BibTeX';
+      copyBtn.addEventListener('click', function () {
+        var pre = block.querySelector('pre');
+        if (!pre) return;
+        navigator.clipboard.writeText(pre.textContent || '').then(function () {
+          copyBtn.textContent = 'Copied!';
+          copyBtn.classList.add('copied');
+          setTimeout(function () {
+            copyBtn.textContent = 'Copy BibTeX';
+            copyBtn.classList.remove('copied');
+          }, 2000);
+        }).catch(function () {
+          copyBtn.textContent = 'Copy failed';
+          setTimeout(function () { copyBtn.textContent = 'Copy BibTeX'; }, 2000);
+        });
+      });
+      block.appendChild(copyBtn);
+    }
+  } else {
+    block.setAttribute('hidden', '');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.textContent = 'BibTeX';
+  }
 };
 
 // ── Language picker ───────────────────────────────────────────────────────
@@ -633,7 +716,7 @@ window.rpToggleCite = function (btn) {
     }
   });
 
-  document.addEventListener('DOMContentLoaded', function () {
+  rpReady(function () {
     buildPanel();
 
     var stored = readStorage();
@@ -687,6 +770,7 @@ document.addEventListener('click', function (e) {
    (30 s / 2 min / 5 min). Dashboard: https://rickeypatel.goatcounter.com
    Pages that don't load site.js carry the counter tag themselves. */
 (function () {
+  if (PREVIEW_MODE) return; /* analytics disabled in preview */
   var ENDPOINT = 'https://rickeypatel.goatcounter.com/count';
   /* Count the page itself: drop ?query and #hash (shared links, tracking codes) and treat
      /index.html as / so one page never splits into several rows. */
@@ -737,4 +821,62 @@ document.addEventListener('click', function (e) {
     seconds += 5;
     if (seconds >= marks[shown][0]) { track('time on page: ' + marks[shown][1], location.pathname); shown++; }
   }, 5000);
+})();
+;/* ── Nav transparency: home hero → scroll to navy ──────────────────────── */
+(function () {
+  var nav = document.querySelector('nav');
+  if (!nav) return;
+  /* Inner pages (no .hero): start solid */
+  if (!document.querySelector('.hero')) {
+    nav.classList.add('scrolled');
+    return;
+  }
+  function sync() {
+    nav.classList.toggle('scrolled', window.scrollY > 80);
+  }
+  window.addEventListener('scroll', sync, { passive: true });
+  sync();
+}());
+
+
+// ── Filter toggle button ──────────────────────────────────────────────────
+(function () {
+  rpReady(function () {
+    var toggleBtn = document.getElementById('stack-filter-toggle');
+    var groups    = document.getElementById('stack-filter-groups');
+    var clearBtn  = document.getElementById('stack-clear-btn');
+    var allTag    = document.querySelector('.stack-tag-all');
+    if (!toggleBtn || !groups) return;
+
+    toggleBtn.addEventListener('click', function () {
+      var isOpen = !groups.hidden;
+      groups.hidden = isOpen;
+      groups.classList.toggle('open', !isOpen);
+      toggleBtn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      toggleBtn.classList.toggle('open', !isOpen);
+    });
+
+    if (clearBtn && allTag) {
+      clearBtn.addEventListener('click', function () {
+        allTag.click();
+        clearBtn.style.display = 'none';
+        groups.hidden = true;
+        groups.classList.remove('open');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        toggleBtn.classList.remove('open');
+      });
+    }
+
+    // Show clear button when a filter is active
+    document.addEventListener('click', function (e) {
+      var tag = e.target.closest('.stack-tag[data-filter]');
+      if (!tag) return;
+      if (clearBtn) clearBtn.style.display = '';
+    });
+    if (allTag) {
+      allTag.addEventListener('click', function () {
+        if (clearBtn) clearBtn.style.display = 'none';
+      });
+    }
+  });
 })();
