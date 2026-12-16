@@ -1,1 +1,8 @@
 CLAUDE.md
+node_modules/
+package.json
+package-lock.json
+playwright.config.js
+tests/
+playwright-report/
+test-results/
