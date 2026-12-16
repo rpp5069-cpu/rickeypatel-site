@@ -9,16 +9,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png" sizes="180x180">
 <meta name="description" content="Research — HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets): diagnostic deserts, CDC PLACES, AHRQ, HRSA. Rickey Patel, D.Eng. student, Penn State.">
 <meta property="og:title" content="Research &amp; Publications · Rickey Patel">
 <meta property="og:description" content="Research — HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets): diagnostic deserts, CDC PLACES, AHRQ, HRSA. Rickey Patel, D.Eng. student, Penn State.">
-<meta property="og:url" content="https://rickeypatel.com/research">
+<meta property="og:url" content="https://rickeypatel.com/research.html">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://rickeypatel.com/og-preview.png?v=2">
+<meta property="og:image" content="https://rickeypatel.com/img/og-preview.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Research &amp; Publications · Rickey Patel">
 <meta name="twitter:description" content="Research — HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets): diagnostic deserts, CDC PLACES, AHRQ, HRSA. Rickey Patel, D.Eng. student, Penn State.">
-<meta name="twitter:image" content="https://rickeypatel.com/og-preview.png?v=2">
+<meta name="twitter:image" content="https://rickeypatel.com/img/og-preview.png?v=3">
 <script>!function(){try{var t=localStorage.getItem('rp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}}()</script>
 </head>
 <body>
@@ -33,11 +34,13 @@
   </button>
   <div class="nav-collapsible" id="nav-menu">
     <ul class="nav-links">
+      <li class="phone-menu-only"><a href="index.html">Home</a></li>
       <li><a aria-current="page" class="current" href="research.html">Research</a></li>
       <li><a href="pipelines.html">Engineering</a></li>
       <li><a href="talks.html">Presentations</a></li>
       <li><a href="teaching.html" >Teaching</a></li>
       <li><a href="contact.html"  >Contact</a></li>
+      <li class="phone-menu-only"><a href="notes/">Notes</a></li>
     </ul>
   </div>
   <div class="nav-controls">
@@ -144,7 +147,7 @@
     <span class="pillar-label">Ongoing Research</span>
     <h3>Digital Labor Equity &amp; Spiritual Ecosystems</h3>
     <p>A research thread investigating structural inequities in digital labor platform access among spiritual facilitation roles — chaplains, clergy, and pastoral staff. Drawing on <abbr class="notranslate" translate="no" title="Internal Revenue Service">IRS</abbr>, Census, <abbr class="notranslate" translate="no" title="U.S. Department of Agriculture">USDA</abbr>, and SerpAPI data across national, state, and metro architectures, the analysis spans 27 U.S. states.</p>
-    <p>Key finding: a significant inverse correlation (r = −0.402, p = 0.038) across 27 states: states with lower median household income show a higher share of digital spiritual-facilitation postings.</p>
+    <p>Key finding: in the original 27-state sample, states with lower median household income show a higher share of digital spiritual-facilitation postings (r = −0.402, p = 0.038). The result depends on how postings listed in several states are counted: splitting them evenly across states gives r = −0.273, p = 0.061.</p>
     <div class="stat-callout">r = −0.402 (p = 0.038) · 27 states · <abbr title="Internal Revenue Service">IRS</abbr> + Census + <abbr title="U.S. Department of Agriculture">USDA</abbr> + SerpAPI</div>
     <!-- TODO(Rp): Insert 27-state choropleth map figure when ready -->
     <figure class="research-figure" hidden>
@@ -152,7 +155,7 @@
         <strong style="display:block;margin-bottom:0.3rem;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;">Figure Slot</strong>
         27-state choropleth map (digital spiritual-labor postings vs. median income) goes here
       </div>
-      <figcaption>Figure 2 — Share of digital spiritual-facilitation postings by state, 27 states. Lower-income states show a higher share (r = −0.402, p = 0.038).</figcaption>
+      <figcaption>Figure 2 — Share of digital spiritual-facilitation postings by state, original 27-state sample. Lower-income states show a higher share (r = −0.402, p = 0.038).</figcaption>
     </figure>
     <div class="tags" style="margin-top:1rem;">
       <span class="tag notranslate" translate="no" title="ordinary least squares regression">OLS Regression</span><span class="tag notranslate" translate="no">Moran's I</span>
@@ -167,6 +170,7 @@
     <p>Earlier work on how AI adoption changes the composition of skills that employers actually demand. Using production <abbr class="notranslate" translate="no" title="extract, transform, load">ETL</abbr> pipelines on <abbr class="notranslate" translate="no" title="Google Cloud Platform">GCP</abbr> (BigQuery, Dataflow, Cloud Storage), I collected longitudinal job posting data from USAJobs and Jooble, then applied <abbr class="notranslate" translate="no" title="topic modeling with BERT">BERTopic</abbr> and <abbr class="notranslate" translate="no" title="latent Dirichlet allocation">LDA</abbr> to extract occupational skill signals across CS, MBA, Data Analytics, and AI domains.</p>
     <p>The central research question: as machine learning capabilities expand, which human competencies become scarcer, which become redundant, and which new hybrid skill clusters emerge? Every role was mapped to O*NET 24.2 competency frameworks to enable cross-sector, longitudinal comparisons.</p>
     <div class="stat-callout notranslate" translate="no">Four domains · 12 <abbr class="notranslate" translate="no" title="Occupational Information Network">O*NET</abbr> 24.2 competency families · Longitudinal since 2025 · 53,660 postings collected (Jun–Nov 2026 snapshot)</div>
+    <p style="margin-top:0.5rem;font-size:0.9rem;color:var(--fg-muted);">This is the fixed research snapshot. The live pipeline keeps growing each week.</p>
     <!-- TODO(Rp): Insert skill-trend chart or competency network figure when ready -->
     <figure class="research-figure" hidden>
       <div class="research-figure-placeholder">
@@ -229,7 +233,7 @@
       <div class="pub-year">2026</div>
       <div class="pub-body">
         <h3 style="text-wrap:balance;">Architectural Patterns and Orchestration Frameworks in Multi-Agentic AI for Healthcare: A Structural and Temporal Analysis Using Graph Analytics and Bibliometric Methods</h3>
-        <p>Satish M. Srinivasan, Rickey Patel, Abhishek Tripathi · Submitted to <abbr class="notranslate" translate="no" title="JBDAI">JBDAI</abbr></p>
+        <p>Satish M. Srinivasan, Rickey Patel, Abhishek Tripathi · Under review at <abbr class="notranslate" translate="no" title="JBDAI">JBDAI</abbr></p>
         <p>A systematic review of 191 peer-reviewed studies (2020–2025) using NLP, LDA topic modeling and graph analytics. It identifies four architectural paradigms for multi-agentic AI in healthcare (hierarchical, distributed peer-to-peer, hybrid and workflow-based) and three critical evidence gaps.</p>
         <span class="pub-badge pub-badge-forthcoming">Under review</span>
       </div>

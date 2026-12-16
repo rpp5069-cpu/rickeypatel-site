@@ -215,6 +215,12 @@ body:not(:has(.hero)) nav {
 }
 .nav-name:hover { color: var(--ink); opacity: 1; }
 
+/* Show Home/Notes in phone menu only */
+.phone-menu-only { display: none; }
+@media (max-width: 768px) {
+  .nav-collapsible .phone-menu-only { display: block; }
+}
+
 .nav-links {
   display: flex;
   align-items: center;
@@ -354,7 +360,7 @@ body:not(:has(.hero)) nav {
 .hero-avatar {
   grid-column: 2;
   grid-row: 1;
-  align-self: end;
+  align-self: start;
   justify-self: center;
   position: static !important;
   width: 220px;
@@ -363,7 +369,7 @@ body:not(:has(.hero)) nav {
   border: 2px solid rgba(200,169,110,.3);
   object-fit: cover;
   display: block;
-  margin-top: 5rem;
+  margin-top: 1rem;
   margin-bottom: 1.5rem;
 }
 
@@ -718,6 +724,8 @@ h1.hero-name em,
   background: rgba(26,58,92,.7);
 }
 .feat-card.hidden { display: none; }
+.feat-grid[data-filtered] { display: flex; flex-wrap: wrap; background: rgba(107,143,171,.15); border: 1px solid rgba(107,143,171,.15); }
+.feat-grid[data-filtered] .feat-card { flex: 1 1 calc(33.333% - 2px); min-width: min(280px, 100%); }
 
 .feat-card-inner {
   display: flex;
@@ -1578,9 +1586,10 @@ footer {
 
 main[tabindex="-1"]:focus { outline: none; }
 
-/* Google Translate hide */
+/* Google Translate — hide the floating top bar only; keep translated content */
 .goog-te-banner-frame,
 .goog-te-balloon-frame,
+iframe.VIpgJd-ZVi9od-ORHb-OEVmcd,
 #google_translate_element2 {
   display: none !important;
 }

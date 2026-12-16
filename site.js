@@ -99,6 +99,8 @@ function rpReady(fn) {
     var allTag = document.querySelector('.stack-tag-all');
     if (!filterTags.length && !allTag) return;
 
+    var featGrid = document.querySelector('.feat-grid');
+
     function showAll() {
       filterTags.forEach(function (t) { t.classList.remove('active'); });
       if (allTag) allTag.classList.add('active');
@@ -106,6 +108,7 @@ function rpReady(fn) {
         card.style.display = '';
         card.removeAttribute('data-hidden');
       });
+      if (featGrid) featGrid.removeAttribute('data-filtered');
       var countEl = document.getElementById('stack-match-count');
       if (countEl) countEl.textContent = '';
     }
@@ -149,6 +152,7 @@ function rpReady(fn) {
             if (!matches) { card.style.display = 'none'; card.setAttribute('data-hidden', 'true'); }
             else { matchCount++; }
           });
+          if (featGrid) featGrid.setAttribute('data-filtered', 'true');
           var countEl = document.getElementById('stack-match-count');
           if (countEl) countEl.textContent = matchCount + ' project' + (matchCount === 1 ? '' : 's');
         } else {
@@ -539,7 +543,7 @@ window.rpToggleCite = function (btn) {
 
     var attr = document.createElement('p');
     attr.className = 'lang-attribution';
-    attr.textContent = 'Machine translation by Google — may be inaccurate.';
+    attr.textContent = 'Translated by Google Translate — may be inaccurate.';
 
     panel.appendChild(search);
     panel.appendChild(list);
