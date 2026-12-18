@@ -1,0 +1,198 @@
+WEBVTT
+
+1
+00:00:02.400 --> 00:00:08.396
+This is a short video tour of the Diagnostic Deserts Explorer, from the HARVEST-AI project.
+
+2
+00:00:08.596 --> 00:00:18.581
+A diagnostic desert is a census tract in the top quartile of chronic-disease burden that also sits inside a county with an active primary-care shortage.
+
+3
+00:00:18.781 --> 00:00:26.079
+The tour uses the page's default view: definition D1, with the CDC PLACES 2025 release.
+
+4
+00:00:26.879 --> 00:00:30.144
+Use the search box to find a state or a county.
+
+5
+00:00:30.344 --> 00:00:33.097
+The first switch picks the desert definition.
+
+6
+00:00:33.297 --> 00:00:39.528
+D1 counts only shortage counties that HRSA codes as both non-metro and rural.
+
+7
+00:00:39.728 --> 00:00:44.657
+D0 counts every non-metro shortage county, as on the WiDS poster.
+
+8
+00:00:44.857 --> 00:00:56.101
+The second switch picks the CDC PLACES release: 2025, built on 2023 survey data, or 2024, built on 2022 survey data.
+
+9
+00:00:56.301 --> 00:01:03.620
+Guided tour steps through the main findings, Reset returns to the national view, and the last button opens full screen.
+
+10
+00:01:03.820 --> 00:01:11.544
+There are keyboard shortcuts too: T for the tour, Escape to reset, F for full screen, and the slash key to jump to the search box.
+
+11
+00:01:12.344 --> 00:01:15.396
+The four boxes count what the current view shows.
+
+12
+00:01:15.596 --> 00:01:27.416
+In this view there are 2,628 desert tracts, in 379 of the 485 D1 shortage counties, across 45 states.
+
+13
+00:01:27.616 --> 00:01:31.905
+Together they make up 3.1 percent of all U.S. census tracts.
+
+14
+00:01:32.105 --> 00:01:35.861
+These counts change when you switch the definition or the release.
+
+15
+00:01:36.661 --> 00:01:42.743
+The map shades each state by its number of desert tracts: the darker the state, the more deserts it has.
+
+16
+00:01:42.943 --> 00:01:45.696
+The legend below the map shows the scale.
+
+17
+00:01:45.896 --> 00:01:52.063
+Light grey states have no desert tracts, and striped states have no CDC data in this release.
+
+18
+00:01:52.263 --> 00:01:57.405
+Hover over a state to see its numbers. Here is Arizona, second in the nation.
+
+19
+00:01:57.605 --> 00:02:00.956
+The buttons above the map change what the shading shows.
+
+20
+00:02:01.156 --> 00:02:07.899
+Avg. burden shades each state by how heavy the disease burden is in its deserts, instead of how many there are.
+
+21
+00:02:08.099 --> 00:02:13.668
+Telehealth gap shades each state by the share of its deserts in counties with weak broadband.
+
+22
+00:02:14.468 --> 00:02:21.808
+Click a state to zoom in. Here is North Carolina, which has the most desert tracts in this view: 172.
+
+23
+00:02:22.008 --> 00:02:31.140
+The side panel shows its rank, its share of all U.S. deserts, and how many of its rural shortage counties have a desert: here, 14 of 14.
+
+24
+00:02:31.340 --> 00:02:36.568
+Counties with the most deserts lists the leaders. Robeson County has 33.
+
+25
+00:02:36.768 --> 00:02:44.577
+Hover over a county on the map for its details: desert tracts, burden, broadband, and the shortage designation that qualifies it.
+
+26
+00:02:44.777 --> 00:02:49.493
+Further down, Telehealth readiness splits the state's deserts by home broadband.
+
+27
+00:02:49.693 --> 00:02:56.180
+Chronic conditions and Social factors compare desert tracts, in gold, with the U.S. average, in pale blue.
+
+28
+00:02:56.380 --> 00:03:04.424
+In North Carolina's deserts, for example, diabetes is 17.9 percent, against 12.4 percent nationally.
+
+29
+00:03:04.624 --> 00:03:08.465
+Click United States above the map, or press Escape, to go back.
+
+30
+00:03:09.265 --> 00:03:14.493
+At the national level, the side panel starts with the states that have the most desert tracts.
+
+31
+00:03:14.693 --> 00:03:18.748
+Deserts versus the U.S. average compares six chronic conditions.
+
+32
+00:03:18.948 --> 00:03:26.331
+Diabetes, for example, is 16.4 percent in desert tracts, against 12.4 percent across the U.S.
+
+33
+00:03:26.531 --> 00:03:32.783
+What tracks disease burden lists correlations across 78,815 scored tracts.
+
+34
+00:03:32.983 --> 00:03:40.749
+SNAP use below poverty, at 0.59, and poverty, at 0.55, track burden most closely.
+
+35
+00:03:40.949 --> 00:03:44.620
+The page notes that these figures are descriptive, not causal.
+
+36
+00:03:44.820 --> 00:03:59.797
+Can telehealth reach them? sorts desert tracts by broadband: 1,434 telehealth-ready, 877 partial, and 317 double deserts, short on both doctors and connectivity.
+
+37
+00:03:59.997 --> 00:04:08.148
+The funnel shows how 83,522 census tracts narrow to 2,628 deserts.
+
+38
+00:04:08.348 --> 00:04:13.085
+Kentucky and Pennsylvania have no estimates in the 2025 release.
+
+39
+00:04:13.285 --> 00:04:16.145
+Switch to the 2024 release to see them.
+
+40
+00:04:16.945 --> 00:04:23.133
+To find a place, start typing in the search box. Here, Apache finds Apache County, Arizona.
+
+41
+00:04:23.333 --> 00:04:27.836
+Pick a result, and the map zooms to the state with the county outlined in gold.
+
+42
+00:04:28.636 --> 00:04:32.477
+Press Guided tour for nine short steps through the main findings.
+
+43
+00:04:32.677 --> 00:04:35.175
+Use the arrows to move between steps.
+
+44
+00:04:35.375 --> 00:04:40.645
+Turn on Narration to hear each step read aloud, and choose a voice from the list beside it.
+
+45
+00:04:40.845 --> 00:04:46.159
+Those voices come from your own browser, so the list differs from one computer to another.
+
+46
+00:04:46.359 --> 00:04:52.931
+At the top of the page, Listen reads a short how-to guide aloud, using the voice picked in the menu beside it.
+
+47
+00:04:53.131 --> 00:04:59.788
+Watch the video tour opens this video. Use the Narrator menu under the player to switch voices at any time.
+
+48
+00:04:59.988 --> 00:05:06.731
+If the page sits idle for a minute and a quarter, it plays the tour on its own. Touch anything to take over.
+
+49
+00:05:06.931 --> 00:05:11.369
+The data sources are listed at the foot of the page. Thanks for watching.
+
