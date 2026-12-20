@@ -4202,3 +4202,10 @@ figure figcaption a {
   .nav-inner > .nav-controls { gap: .25rem; }
 }
 @media (prefers-reduced-motion: reduce) { .fp-dot, .bp-packet { display: none; } }
+
+/* Presentations: wider date column that can wrap, so longer or translated dates don't run into titles */
+.pub-item { grid-template-columns: 5.5rem 1fr; }
+.pub-year { white-space: normal; overflow-wrap: break-word; }
+@media (max-width: 480px) {
+  .pub-item { grid-template-columns: 1fr; }
+}

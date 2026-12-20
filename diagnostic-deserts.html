@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <meta name="description" content="Interactive county map of diagnostic-desert census tracts, where chronic-disease burden meets rural primary-care shortage, under definitions D1 and D0 for the CDC PLACES 2025 and 2024 releases. HARVEST-AI, Rickey Patel, Penn State.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png" sizes="180x180">
 <title>Diagnostic Deserts Explorer | Rickey Patel</title>
 <link rel="canonical" href="https://rickeypatel.com/diagnostic-deserts.html">
 <meta property="og:type" content="website">
@@ -150,6 +151,8 @@ h1{margin:2px 0 0;font-size:clamp(22px,2.4vw,32px);font-weight:800;letter-spacin
 #vtDialog .vt-ch button{border-radius:14px;padding:3px 10px}
 #vtDialog .vt-ch button[aria-current="true"]{background:#fff;color:#13284f}
 #vtDialog .vt-note{padding:0 16px 14px;font-size:12px;color:#b9c6dc}
+#vtDialog .vt-phone-tip{display:none;color:#f2c14e}
+@media (max-width:700px){#vtDialog .vt-phone-tip{display:block;padding-bottom:6px}}
 #vtDialog video::cue{font-size:20px;background:rgba(0,0,0,.75)}
 #vtDialog video::cue(b){color:#f2c14e}
 footer{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -235,6 +238,7 @@ footer{font-size:12px;color:var(--muted);display:flex;justify-content:space-betw
     <a id="vtLink" href="#" style="color:#b9c6dc;font-size:12.5px" download>Download this version</a>
   </div>
   <div class="vt-ch" id="vtChapters" aria-label="Chapters"></div>
+  <div class="vt-note vt-phone-tip">On a phone, turn it sideways and tap full screen in the player to read the screen.</div>
   <div class="vt-note">Recorded on the default view (definition D1, CDC PLACES 2025 release). Narration by Kokoro text-to-speech voices (Apache 2.0), with captions in the picture. Switching narrator keeps your place in the video.</div>
 </dialog>
 
