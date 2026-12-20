@@ -1,4 +1,4 @@
-/* Small demos for the Earlier Work section. Everything runs in the browser; nothing is sent anywhere. */
+/* Small demos for the Graduate Coursework and Earlier Work sections. Everything runs in the browser; nothing is sent anywhere. */
 (function () {
   // Touchscreen kiosk screen flow
   document.querySelectorAll('[data-ew="kiosk"]').forEach(function (box) {
@@ -54,5 +54,103 @@
       out.textContent = who + ' picked: ' + f.querySelector('#ew-dog-breed').value + ', ' + s.toLowerCase() + ', ' + w.charAt(0).toLowerCase() + w.slice(1) + ', name idea ' + f.querySelector('#ew-dog-name').value + '.';
     });
     f.addEventListener('reset', function () { out.textContent = ''; });
+  });
+  // My Shuttle: step through the CI pipeline
+  document.querySelectorAll('[data-ew="ci"]').forEach(function (box) {
+    var steps = JSON.parse(box.getAttribute('data-steps'));
+    var list = box.querySelector('.ew-ci-list'), next = box.querySelector('.ew-ci-next');
+    var label = { ok: 'Worked', bad: 'Broke', off: 'Not reached' };
+    var shown = 0;
+    function render() {
+      list.innerHTML = '';
+      steps.slice(0, shown).forEach(function (st) {
+        var li = document.createElement('li'); li.className = 'ew-step ew-step-' + st[0];
+        var b = document.createElement('strong'); b.textContent = st[1] + ' (' + label[st[0]] + '). ';
+        li.appendChild(b); li.appendChild(document.createTextNode(st[2])); list.appendChild(li);
+      });
+      next.disabled = shown >= steps.length;
+    }
+    next.addEventListener('click', function () { if (shown < steps.length) { shown++; render(); } });
+    box.querySelector('.ew-ci-reset').addEventListener('click', function () { shown = 0; render(); next.focus(); });
+    render();
+  });
+
+  // Shopping list: add, cart, delete, sort, export
+  document.querySelectorAll('[data-ew="shop"]').forEach(function (box) {
+    var items = [{ name: 'Bread', cart: false }, { name: 'Apples', cart: true }];
+    var input = box.querySelector('#ew-shop-in'), list = box.querySelector('.ew-shop-list'), out = box.querySelector('.ew-shop-out');
+    function render() {
+      list.innerHTML = '';
+      items.forEach(function (it, i) {
+        var li = document.createElement('li'); if (it.cart) li.className = 'ew-in-cart';
+        var span = document.createElement('span'); span.textContent = it.name;
+        var c = document.createElement('button'); c.type = 'button'; c.className = 'ew-btn ew-btn-quiet ew-mini';
+        c.textContent = it.cart ? 'Uncart' : 'Cart';
+        c.addEventListener('click', function () { it.cart = !it.cart; render(); });
+        var d = document.createElement('button'); d.type = 'button'; d.className = 'ew-btn ew-btn-quiet ew-mini';
+        d.textContent = 'Delete'; d.setAttribute('aria-label', 'Delete ' + it.name);
+        d.addEventListener('click', function () { items.splice(i, 1); render(); });
+        li.appendChild(span); li.appendChild(c); li.appendChild(d); list.appendChild(li);
+      });
+    }
+    function add() { var v = input.value.trim().slice(0, 40); if (v) { items.push({ name: v, cart: false }); input.value = ''; render(); } input.focus(); }
+    box.querySelector('.ew-shop-add').addEventListener('click', add);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+    function sortBy(dir) { items.sort(function (a, b) { return dir * a.name.localeCompare(b.name); }); render(); }
+    box.querySelector('.ew-shop-asc').addEventListener('click', function () { sortBy(1); });
+    box.querySelector('.ew-shop-desc').addEventListener('click', function () { sortBy(-1); });
+    box.querySelector('.ew-shop-exp').addEventListener('click', function () {
+      out.textContent = items.length ? items.map(function (it) { return (it.cart ? '[x] ' : '[ ] ') + it.name; }).join('\n') : '(empty list)';
+    });
+    render();
+  });
+
+  // Gym: path of a customer inquiry through the CRM process
+  document.querySelectorAll('[data-ew="bpm"]').forEach(function (box) {
+    var out = box.querySelector('.ew-bpm-out');
+    function render() {
+      var complex = box.querySelector('input[name="ew-bpm-c"]:checked').value === 'complex';
+      var follow = box.querySelector('input[name="ew-bpm-f"]:checked').value === 'yes';
+      var s = [['Member', 'Sends an inquiry to the CRM'], ['System', 'Acknowledges it automatically'], ['Customer support', 'Categorizes the request'], ['Customer support', 'Decides: simple or complex?']];
+      if (complex) s.push(['Customer support', 'Escalates the request'], ['Technical support', 'Investigates and resolves the issue']);
+      else s.push(['Customer support', 'Gives the first response']);
+      s.push(['Member', 'Receives the response'], ['Customer support', 'Confirms the fix with the member'], ['Customer support', 'Decides: follow-up needed?']);
+      if (follow) s.push(['Support team and manager', 'Review support requests for trends'], ['Support team and manager', 'Make changes based on the feedback']);
+      s.push(['System', 'Documents the interaction'], ['Support team and manager', 'Train staff from what was logged'], ['Member', 'Inquiry resolved']);
+      out.innerHTML = '';
+      s.forEach(function (x) { var li = document.createElement('li'); var b = document.createElement('strong'); b.textContent = x[0] + ': '; li.appendChild(b); li.appendChild(document.createTextNode(x[1])); out.appendChild(li); });
+    }
+    box.querySelectorAll('input').forEach(function (i) { i.addEventListener('change', render); });
+    render();
+  });
+
+  // Oura class proposal: churn reduction what-if
+  document.querySelectorAll('[data-ew="churn"]').forEach(function (box) {
+    var r = box.querySelector('input'), pct = box.querySelector('.ew-churn-pct'), out = box.querySelector('.ew-churn-out');
+    var SUBS = 100000, CHURN = 8, PER_YEAR = 71.88;
+    function row(k, v) { var dt = document.createElement('dt'); dt.textContent = k; var dd = document.createElement('dd'); dd.textContent = v; out.appendChild(dt); out.appendChild(dd); }
+    function render() {
+      var cut = Number(r.value); pct.textContent = cut;
+      var newChurn = CHURN * (1 - cut / 100);
+      var kept = Math.round(SUBS * (CHURN - newChurn) / 100);
+      out.innerHTML = '';
+      row('Churn rate', CHURN + '% drops to ' + newChurn.toFixed(1) + '%');
+      row('Subscribers kept', kept.toLocaleString('en-US'));
+      row('Subscription revenue kept', '$' + Math.round(kept * PER_YEAR).toLocaleString('en-US') + ' a year');
+    }
+    r.addEventListener('input', render);
+    render();
+  });
+
+  // CarMax BI deck: question to data and technique
+  document.querySelectorAll('[data-ew="bi"]').forEach(function (box) {
+    var rows = JSON.parse(box.getAttribute('data-rows'));
+    var sel = box.querySelector('select'), out = box.querySelector('.ew-bi-out');
+    function render() {
+      var x = rows[Number(sel.value)]; out.innerHTML = '';
+      [['Data to use', x[1]], ['Technique', x[2]]].forEach(function (p) { var dt = document.createElement('dt'); dt.textContent = p[0]; var dd = document.createElement('dd'); dd.textContent = p[1]; out.appendChild(dt); out.appendChild(dd); });
+    }
+    sel.addEventListener('change', render);
+    render();
   });
 })();

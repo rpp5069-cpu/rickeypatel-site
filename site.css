@@ -4233,3 +4233,16 @@ figure figcaption a {
 .ew-kiosk-items { list-style: none; padding: 0; margin: 0 0 0.75rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.4rem; }
 .ew-kiosk-items li { border: 1px solid var(--border); border-radius: 4px; padding: 0.5rem 0.6rem; font-size: 0.88rem; }
 @media (max-width: 560px) { .ew-grid2 { grid-template-columns: 1fr; } }
+.ew-steps { margin: 0.75rem 0 0; padding-left: 1.4rem; font-size: 0.88rem; line-height: 1.5; }
+.ew-steps li { margin: 0.3rem 0; }
+.ew-step-ok strong { color: var(--accent); }
+.ew-step-bad strong { color: var(--gold-text); }
+.ew-step-off { color: var(--fg-muted); }
+.ew-range { width: 100%; max-width: 420px; accent-color: var(--accent); }
+.ew-shop-list { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.35rem; }
+.ew-shop-list li { display: flex; align-items: center; gap: 0.5rem; border: 1px solid var(--border); border-radius: 4px; padding: 0.35rem 0.5rem; font-size: 0.88rem; }
+.ew-shop-list li span { flex: 1 1 auto; }
+.ew-shop-list li.ew-in-cart span { text-decoration: line-through; color: var(--fg-muted); }
+.ew-mini { padding: 0.2rem 0.55rem; font-size: 0.78rem; }
+.ew-btn:disabled { opacity: 0.45; cursor: default; }
+.ew-shop-out { margin: 0.6rem 0 0; font-size: 0.82rem; white-space: pre-wrap; min-height: 1.2em; }
