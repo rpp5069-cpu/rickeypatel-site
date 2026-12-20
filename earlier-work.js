@@ -51,7 +51,7 @@
       var who = (first + ' ' + last).trim() || 'You';
       var w = f.querySelector('input[name="ew-dog-w"]:checked').value;
       var s = f.querySelector('input[name="ew-dog-s"]:checked').value;
-      out.textContent = who + ' picked a ' + s.toLowerCase() + ' ' + f.querySelector('#ew-dog-breed').value + ' dog, ' + w + ', maybe named ' + f.querySelector('#ew-dog-name').value + '.';
+      out.textContent = who + ' picked: ' + f.querySelector('#ew-dog-breed').value + ', ' + s.toLowerCase() + ', ' + w.charAt(0).toLowerCase() + w.slice(1) + ', name idea ' + f.querySelector('#ew-dog-name').value + '.';
     });
     f.addEventListener('reset', function () { out.textContent = ''; });
   });
