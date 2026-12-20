@@ -4209,3 +4209,27 @@ figure figcaption a {
 @media (max-width: 480px) {
   .pub-item { grid-template-columns: 1fr; }
 }
+
+/* ── Earlier Work demos (Engineering page) ─────────────────── */
+.ew-demo { margin: 1rem 0 0.5rem; padding: 1rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); max-width: 760px; }
+.ew-note { font-size: 0.8rem; color: var(--fg-muted); margin: 0.6rem 0 0; line-height: 1.5; }
+.ew-label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--fg-muted); margin: 0.5rem 0 0.25rem; }
+.ew-input { width: 100%; box-sizing: border-box; font: inherit; font-size: 0.9rem; padding: 0.45rem 0.6rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--fg); }
+.ew-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.ew-btn { font: inherit; font-size: 0.85rem; font-weight: 600; padding: 0.45rem 0.9rem; border-radius: 4px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.ew-btn-quiet { background: transparent; color: var(--fg); border-color: var(--border); }
+.ew-btn:focus-visible, .ew-kiosk-cat:focus-visible { outline: 2px solid var(--gold-text); outline-offset: 2px; }
+.ew-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.ew-fieldset { border: none; padding: 0; margin: 0.25rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.9rem; }
+.ew-fieldset legend { width: 100%; }
+.ew-dog-out { font-size: 0.9rem; margin: 0.6rem 0 0; min-height: 1.2em; }
+.ew-rsa-out { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 0.75rem; font-size: 0.85rem; margin: 0.75rem 0 0; }
+.ew-rsa-out dt { font-weight: 600; color: var(--fg-muted); }
+.ew-rsa-out dd { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
+.ew-kiosk-screen { border: 1px solid var(--border); border-radius: 6px; padding: 0.9rem; background: var(--bg); min-height: 11rem; }
+.ew-kiosk-title { font-weight: 600; margin: 0 0 0.6rem; }
+.ew-kiosk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.5rem; }
+.ew-kiosk-cat { font: inherit; font-size: 0.9rem; font-weight: 600; padding: 0.9rem 0.6rem; border: 1px solid var(--border); border-radius: 6px; background: var(--accent-pale); color: var(--fg); cursor: pointer; min-height: 3.2rem; }
+.ew-kiosk-items { list-style: none; padding: 0; margin: 0 0 0.75rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.4rem; }
+.ew-kiosk-items li { border: 1px solid var(--border); border-radius: 4px; padding: 0.5rem 0.6rem; font-size: 0.88rem; }
+@media (max-width: 560px) { .ew-grid2 { grid-template-columns: 1fr; } }
