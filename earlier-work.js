@@ -153,4 +153,15 @@
     sel.addEventListener('change', render);
     render();
   });
+  // Generic picker: choose an item, see its details
+  document.querySelectorAll('[data-ew="pick"]').forEach(function (box) {
+    var rows = JSON.parse(box.getAttribute('data-rows')), labels = JSON.parse(box.getAttribute('data-labels'));
+    var sel = box.querySelector('select'), out = box.querySelector('.ew-pick-out');
+    function render() {
+      var x = rows[Number(sel.value)]; out.innerHTML = '';
+      labels.forEach(function (l, i) { var dt = document.createElement('dt'); dt.textContent = l; var dd = document.createElement('dd'); dd.textContent = x[i + 1]; out.appendChild(dt); out.appendChild(dd); });
+    }
+    sel.addEventListener('change', render);
+    render();
+  });
 })();
