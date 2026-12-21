@@ -164,4 +164,54 @@
     sel.addEventListener('change', render);
     render();
   });
+  // Step-through list: each press reveals the next step
+  document.querySelectorAll('[data-ew="walk"]').forEach(function (box) {
+    var steps = JSON.parse(box.getAttribute('data-steps'));
+    var list = box.querySelector('.ew-walk-list'), next = box.querySelector('.ew-walk-next');
+    var shown = 1;
+    function render() {
+      list.innerHTML = '';
+      steps.slice(0, shown).forEach(function (st) {
+        var li = document.createElement('li'); li.className = 'ew-step';
+        var b = document.createElement('strong'); b.textContent = st[0] + '. ';
+        li.appendChild(b); li.appendChild(document.createTextNode(st[1])); list.appendChild(li);
+      });
+      next.disabled = shown >= steps.length;
+    }
+    next.addEventListener('click', function () { if (shown < steps.length) { shown++; render(); } });
+    box.querySelector('.ew-walk-reset').addEventListener('click', function () { shown = 1; render(); next.focus(); });
+    render();
+  });
+
+  // Seal tolerance: share of assemblies outside 0.40-0.60 mm compression
+  document.querySelectorAll('[data-ew="tol"]').forEach(function (box) {
+    var t = box.querySelector('.ew-tol-t'), g = box.querySelector('.ew-tol-g'), out = box.querySelector('.ew-tol-out');
+    function erf(x) { var s = x < 0 ? -1 : 1; x = Math.abs(x); var k = 1 / (1 + 0.3275911 * x);
+      var y = 1 - (((((1.061405429 * k - 1.453152027) * k) + 1.421413741) * k - 0.284496736) * k + 0.254829592) * k * Math.exp(-x * x); return s * y; }
+    function cdf(z) { return 0.5 * (1 + erf(z / Math.SQRT2)); }
+    function row(k, v) { var dt = document.createElement('dt'); dt.textContent = k; var dd = document.createElement('dd'); dd.textContent = v; out.appendChild(dt); out.appendChild(dd); }
+    function render() {
+      var st = Number(t.value), sg = Number(g.value), sd = Math.sqrt(st * st + sg * sg);
+      box.querySelector('.ew-tol-tv').textContent = st.toFixed(3); box.querySelector('.ew-tol-gv').textContent = sg.toFixed(3);
+      var out_ = cdf((0.40 - 0.50) / sd) + (1 - cdf((0.60 - 0.50) / sd));
+      out.innerHTML = '';
+      row('Compression spread', sd.toFixed(3) + ' mm (the two spreads add up as the square root of the sum of squares)');
+      row('Outside tolerance', (100 * out_).toFixed(1) + '% of assemblies, about ' + Math.round(out_ * 1000) + ' in 1,000');
+    }
+    t.addEventListener('input', render); g.addEventListener('input', render);
+    render();
+  });
+
+  // Threshold slider over a small lookup table
+  document.querySelectorAll('[data-ew="thresh"]').forEach(function (box) {
+    var rows = JSON.parse(box.getAttribute('data-rows')), r = box.querySelector('input'), out = box.querySelector('.ew-th-out');
+    function render() {
+      var x = rows[Number(r.value)]; box.querySelector('.ew-th-v').textContent = x[0] + 'th';
+      out.innerHTML = '';
+      [['Cutoff', x[2] + ' unique students over five years'], ['Electives kept', x[1] + ' of 47']].forEach(function (p) {
+        var dt = document.createElement('dt'); dt.textContent = p[0]; var dd = document.createElement('dd'); dd.textContent = p[1]; out.appendChild(dt); out.appendChild(dd); });
+    }
+    r.addEventListener('input', render);
+    render();
+  });
 })();
