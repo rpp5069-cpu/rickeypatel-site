@@ -195,7 +195,7 @@
       box.querySelector('.ew-tol-tv').textContent = st.toFixed(3); box.querySelector('.ew-tol-gv').textContent = sg.toFixed(3);
       var out_ = cdf((0.40 - 0.50) / sd) + (1 - cdf((0.60 - 0.50) / sd));
       out.innerHTML = '';
-      row('Compression spread', sd.toFixed(3) + ' mm (the two spreads add up as the square root of the sum of squares)');
+      row('Compression spread', sd.toFixed(3) + ' mm');
       row('Outside tolerance', (100 * out_).toFixed(1) + '% of assemblies, about ' + Math.round(out_ * 1000) + ' in 1,000');
     }
     t.addEventListener('input', render); g.addEventListener('input', render);
