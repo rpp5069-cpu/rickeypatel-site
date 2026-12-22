@@ -4,7 +4,7 @@
 <body><style>.rp-back,.rp-next{font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0A1628;color:#F0EDE8}.rp-back{display:flex;flex-wrap:wrap;gap:4px 24px;padding:6px 20px}.rp-back a,.rp-next a{color:#F0EDE8;text-decoration:none}.rp-back a{padding:5px 0}.rp-back a:last-child{margin-left:auto}.rp-back a:hover,.rp-next a:hover b{text-decoration:underline}.rp-back a:focus-visible,.rp-next a:focus-visible{outline:2px solid #C8A96E;outline-offset:2px}.rp-next{padding:22px 20px;margin-top:32px}.rp-next a{display:block;max-width:640px;margin:0 auto}.rp-next small{display:block;color:#C8A96E;font-size:13px}.rp-next b{display:block;font-size:18px;margin:2px 0}@media(max-width:480px){.rp-back{gap:2px 16px;padding:6px 16px}.rp-back .rp-story{order:3;flex-basis:100%}}</style><nav class="rp-back" aria-label="Projects"><a href="../">← All projects</a><a class="rp-story" href="../../pipelines.html#dog-adoption">About this project</a><a href="../gym-staffing.html">Next project →</a></nav>
 <main>
 <h1>Dog adoption form</h1>
-<p class="sub">A practice form. Nothing you type leaves this browser, and no real dog is waiting.</p>
+<p class="sub">A practice form. No application is sent, and nothing you type leaves this browser.</p>
 <div class="start"><p><b>What kind of dog would you take home?</b>Fill in the form and it checks your answers, or start from an example.</p><button type="button" id="start">Fill in an example</button></div>
 <form id="adopt" novalidate>
   <label>First name <input name="firstName" autocomplete="given-name"></label><p class="err" data-for="firstName"></p>
@@ -14,10 +14,10 @@
   <fieldset id="weights"><legend>Weight class</legend></fieldset><p class="err" data-for="weight"></p>
   <fieldset id="sexes"><legend>Sex</legend></fieldset><p class="err" data-for="sex"></p>
   <label>Name suggestion (optional) <select name="dogName" id="dogName"><option value="">No preference</option></select></label><p class="err" data-for="dogName"></p>
-  <div class="buttons"><button type="submit">Submit</button><button type="reset">Clear</button></div>
+  <div class="buttons"><button type="submit">Save demo entry</button><button type="reset">Clear</button></div>
   <p id="status" role="status"></p>
 </form>
-<section><h2>Saved applications (<span id="count">0</span>)</h2>
+<section><h2>Saved demo entries (<span id="count">0</span>)</h2>
   <p class="note">Saved only in this browser. Nothing is sent anywhere.</p>
   <ul id="list"></ul><button id="export" type="button">Export as CSV</button></section>
 <section class="shows"><h2>What this shows</h2><p>A form should say what's wrong, right where it's wrong. Each field here has its own message, and nothing is saved until they all pass.</p><p class="note"><b>Behind it:</b> JavaScript with no libraries. My 2020 class version, in C# and WPF, had the layout, but most of it didn't work yet.</p></section>

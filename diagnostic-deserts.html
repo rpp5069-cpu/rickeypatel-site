@@ -1,4 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>try{var t=localStorage.getItem('rp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <meta name="description" content="Interactive county map of diagnostic-desert census tracts, where chronic-disease burden meets rural primary-care shortage, under definitions D1 and D0 for the CDC PLACES 2025 and 2024 releases. HARVEST-AI, Rickey Patel, Penn State.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png" sizes="180x180">
@@ -75,6 +76,7 @@ h1{margin:2px 0 0;font-size:clamp(22px,2.4vw,32px);font-weight:800;letter-spacin
 .crumb button{border:0;background:none;color:var(--navy);font:inherit;font-weight:700;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
 .seg{display:inline-flex;background:var(--chip);border-radius:10px;padding:3px}
 .seg button{border:0;background:none;padding:6px 11px;border-radius:8px;font:inherit;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+.back{display:inline-block;color:var(--navy-ink);font-size:13.5px;font-weight:600;margin:2px 0 0;padding:4px 0}.defs{position:relative}.defs summary{list-style:none;cursor:pointer}.defs summary::-webkit-details-marker{display:none}.defs>div{position:absolute;z-index:20;top:calc(100% + 6px);left:0;width:min(400px,86vw);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.2);font-size:14px;line-height:1.5}.defs p{margin:0 0 8px}.defs p:last-child{margin:0}
 .seg button.on{background:var(--panel);color:var(--navy-ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .mapwrap{position:relative;flex:1;min-height:340px}
 #map{width:100%;height:100%;display:block}
@@ -165,6 +167,7 @@ footer{font-size:12px;color:var(--muted);display:flex;justify-content:space-betw
 <header>
   <div class="brand">
     <div class="eyebrow">HARVEST-AI · WiDS Philadelphia 2026</div>
+    <a class="back" href="research.html#harvest-ai">← About this research</a>
     <h1>Diagnostic Deserts in America</h1>
     <div class="sub">Census tracts in the top quartile of chronic-disease burden <b>and</b> inside a <span id="defsub">non-metro county with an active primary-care shortage (HPSA)</span>.<br><span id="relnote"></span></div>
     <div class="howto">
@@ -179,8 +182,9 @@ footer{font-size:12px;color:var(--muted);display:flex;justify-content:space-betw
       <input id="q" type="search" placeholder="Find a state or county…" autocomplete="off" aria-label="Search states and counties">
       <div class="results" id="results" hidden></div>
     </div>
-    <div class="seg" id="def" role="tablist" aria-label="Desert definition"><button data-d="D1">D1 rural</button><button data-d="D0">D0 (poster)</button></div>
-    <div class="seg" id="rel" role="tablist" aria-label="CDC PLACES release"><button data-r="2025">2025 release</button><button data-r="2024">2024 release</button></div>
+    <div class="seg" id="def" role="group" aria-label="Desert definition"><button data-d="D1" title="Non-metro and rural shortage counties only">D1 rural</button><button data-d="D0" title="All non-metro shortage counties">D0 (poster)</button></div>
+    <div class="seg" id="rel" role="group" aria-label="CDC PLACES release"><button data-r="2025">2025 release</button><button data-r="2024">2024 release</button></div>
+    <details class="defs"><summary class="btn">What do these mean?</summary><div><p><b>D1 rural</b> counts a tract only if HRSA codes its shortage county as both non-metro and rural. It is the stricter definition.</p><p><b>D0 (poster)</b> counts any non-metro shortage county, as on the WiDS poster, so it finds more: 4,167 tracts instead of 2,628 in the 2025 release.</p><p><b>2025 and 2024 release</b> are CDC PLACES data built on 2023 and 2022 survey answers. Hatched states have no tract data in the release you picked.</p></div></details>
     <button class="btn primary" id="tourBtn">▶ Guided tour <span class="kbd">T</span></button>
     <button class="btn" id="resetBtn">Reset <span class="kbd">Esc</span></button>
     <button class="btn" id="fsBtn" title="Full screen (F)">⛶</button>
@@ -188,21 +192,21 @@ footer{font-size:12px;color:var(--muted);display:flex;justify-content:space-betw
 </header>
 
 <section class="kpis" aria-label="Key numbers">
-  <div class="kpi"><b data-count="deserts">0</b><span>diagnostic desert census tracts</span></div>
-  <div class="kpi"><b data-count="dcounties">0</b><span>counties with a desert (of <span data-v="rcounties"></span> <span id="defk">D1</span> shortage counties)</span></div>
-  <div class="kpi"><b data-count="states">0</b><span>states with at least one desert</span></div>
-  <div class="kpi"><b data-count="share" data-dec="1" data-suf="%">0</b><span>of all U.S. census tracts</span></div>
+  <div class="kpi"><b data-count="deserts">2,628</b><span>diagnostic desert census tracts</span></div>
+  <div class="kpi"><b data-count="dcounties">379</b><span>counties with a desert (of <span data-v="rcounties">485</span> <span id="defk">D1</span> shortage counties)</span></div>
+  <div class="kpi"><b data-count="states">45</b><span>states with at least one desert</span></div>
+  <div class="kpi"><b data-count="share" data-dec="1" data-suf="%">3.1%</b><span>of all U.S. census tracts</span></div>
 </section>
 
 <section class="main">
   <div class="card mapcard">
     <div class="maptop">
       <div class="crumb" id="crumb">United States</div>
-      <div class="seg" id="metric" role="tablist" aria-label="Map metric">
-        <button class="on" data-m="deserts">Desert tracts</button>
-        <button data-m="rate">% of state's tracts</button>
-        <button data-m="burden">Avg. burden</button>
-        <button data-m="tele">Telehealth gap</button>
+      <div class="seg" id="metric" role="group" aria-label="Map metric">
+        <button class="on" data-m="deserts" aria-pressed="true">Desert tracts</button>
+        <button data-m="rate" aria-pressed="false">% of state's tracts</button>
+        <button data-m="burden" aria-pressed="false">Avg. burden</button>
+        <button data-m="tele" aria-pressed="false">Telehealth gap</button>
       </div>
     </div>
     <div class="mapwrap" id="mapwrap">
@@ -258,9 +262,9 @@ const {r: REL, d: DEF} = parseHash();
 const D = DEF==='D0' ? (REL==='2024' ? window.HARVEST_DATA_2024 : window.HARVEST_DATA)
                      : (REL==='2024' ? window.HARVEST_DATA_D1_2024 : window.HARVEST_DATA_D1), US = window.US_ATLAS;
 const go=(r,d)=>{ location.hash='release-'+r+(d==='D0'?'-d0':''); location.reload(); };
-document.querySelectorAll('#rel button').forEach(b=>{ b.classList.toggle('on', b.dataset.r===REL);
+document.querySelectorAll('#rel button').forEach(b=>{ b.classList.toggle('on', b.dataset.r===REL); b.setAttribute('aria-pressed', b.dataset.r===REL);
   b.onclick=()=>{ if(b.dataset.r!==REL) go(b.dataset.r, DEF); }; });
-document.querySelectorAll('#def button').forEach(b=>{ b.classList.toggle('on', b.dataset.d===DEF);
+document.querySelectorAll('#def button').forEach(b=>{ b.classList.toggle('on', b.dataset.d===DEF); b.setAttribute('aria-pressed', b.dataset.d===DEF);
   b.onclick=()=>{ if(b.dataset.d!==DEF) go(REL, b.dataset.d); }; });
 window.addEventListener('hashchange',()=>{ const h=parseHash(); if(h.r!==REL || h.d!==DEF) location.reload(); });
 document.getElementById('defsub').innerHTML = DEF==='D1'
@@ -274,17 +278,14 @@ N.share = N.deserts / N.tracts * 100;
 document.getElementById('defk').textContent = DEF;
 document.getElementById('relnote').innerHTML = `Showing <b>definition ${DEF}</b> with the CDC PLACES <b>${N.release} release</b> (${N.brfss} BRFSS). ${fmt(N.core)} deserts appear in both releases.`;
 
-/* ---------- KPIs (count up) ---------- */
+/* ---------- KPIs: always the real numbers, never a count up from zero ---------- */
 document.querySelectorAll('[data-v]').forEach(el => el.textContent = fmt(N[el.dataset.v]));
-function countUp(){
+function showCounts(){
   document.querySelectorAll('[data-count]').forEach(el=>{
-    const key=el.dataset.count, target=N[key], dec=+(el.dataset.dec||0), suf=el.dataset.suf||"";
-    const t0=performance.now(), dur=1300;
-    (function step(t){ const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3), v=target*e;
-      el.textContent=(dec?v.toFixed(dec):fmt(Math.round(v)))+suf; if(p<1) requestAnimationFrame(step); })(t0);
+    const v=N[el.dataset.count], dec=+(el.dataset.dec||0); el.textContent=(dec?v.toFixed(dec):fmt(v))+(el.dataset.suf||"");
   });
 }
-countUp();
+showCounts();
 
 /* ---------- Geometry ---------- */
 const statesFC = topojson.feature(US, US.objects.states).features.filter(f => S[f.id]);
@@ -477,7 +478,7 @@ function legend(){
     <span><i style="background:var(--zero)"></i>No desert tracts</span><span><i style="background:repeating-linear-gradient(45deg,var(--nodata) 0 3px,var(--zero) 3px 6px)"></i>No CDC data</span>`;
 }
 document.querySelectorAll('#metric button').forEach(b=>b.onclick=()=>{userAct();
-  metric=b.dataset.m; document.querySelectorAll('#metric button').forEach(x=>x.classList.toggle('on',x===b)); paintStates(); if(selected) drawCounties(selected);});
+  metric=b.dataset.m; document.querySelectorAll('#metric button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);}); paintStates(); if(selected) drawCounties(selected);});
 
 /* ---------- Search ---------- */
 const index=[...Object.values(S).map(s=>({label:s.name,sub:s.nodata?'no data':`${fmt(s.deserts)} deserts`,st:s.fips,key:(s.name+' '+s.ab).toLowerCase()})),
@@ -512,7 +513,7 @@ const steps=[
 ];
 let step=-1, auto=false, autoTimer=null;
 const tourEl=$('#tour');
-function syncSeg(){ document.querySelectorAll('#metric button').forEach(x=>x.classList.toggle('on',x.dataset.m===metric)); paintStates(); if(selected) drawCounties(selected); }
+function syncSeg(){ document.querySelectorAll('#metric button').forEach(x=>{x.classList.toggle('on',x.dataset.m===metric);x.setAttribute('aria-pressed',x.dataset.m===metric);}); paintStates(); if(selected) drawCounties(selected); }
 function showStep(i){
   step=(i+steps.length)%steps.length; const s=steps[step]; s.go();
   tourEl.hidden=false;
@@ -682,7 +683,7 @@ function userAct(){
   if(auto){ auto=false; clearInterval(autoTimer); $('#attract').hidden=true; endTour(); }
   clearTimeout(idle); idle=setTimeout(startAttract, 75000);
 }
-function startAttract(){ if(vtDialog.open||listening){ userAct(); return; } auto=true; $('#attract').hidden=false; countUp(); showStep(0); autoTimer=setInterval(()=>showStep(step+1), 9000); }
+function startAttract(){ if(vtDialog.open||listening){ userAct(); return; } auto=true; $('#attract').hidden=false; showStep(0); autoTimer=setInterval(()=>showStep(step+1), 9000); }
 ['pointerdown','keydown','wheel'].forEach(ev=>window.addEventListener(ev,e=>{ if(auto) { userAct(); if(ev==='pointerdown'){e.stopPropagation();} } },true));
 
 /* ---------- Keyboard ---------- */

@@ -45,7 +45,7 @@ form.addEventListener('submit', e => {
   if (!r.ok) { $('#status').textContent = 'Please fix the highlighted fields.'; return; }
   const rec = store.add(r.value);
   form.reset(); renderList();
-  $('#status').textContent = `Thanks, ${rec.firstName}. Your application #${rec.id} was saved.`;
+  $('#status').textContent = `Thanks, ${rec.firstName}. Demo entry #${rec.id} is saved in this browser. No application was sent.`;
 });
 form.addEventListener('reset', () => { showErrors({}); $('#status').textContent = ''; });
 $('#export').addEventListener('click', () => {
@@ -58,7 +58,7 @@ $('#start').addEventListener('click', () => {
   const set = { firstName: 'Sam', lastName: 'Rivera', breed: 'Beagles', dogName: 'Milo' };
   for (const [k, v] of Object.entries(set)) form.elements.namedItem(k).value = v;
   for (const s of ['[name=weight][value=medium]', '[name=sex][value=Male]']) form.querySelector(s).checked = true;
-  $('#status').textContent = 'Example filled in. Change anything you like, then press Submit.';
+  $('#status').textContent = 'Example filled in. Change anything you like, then press Save demo entry.';
   form.querySelector('[type=submit]').focus();
 });
 fill(); renderList();

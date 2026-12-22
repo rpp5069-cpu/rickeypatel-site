@@ -82,6 +82,20 @@
   <div class="pillar" id="harvest-ai">
     <span class="pillar-label">Doctoral Praxis · In Progress</span>
     <h3 class="notranslate" translate="no">HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets)</h3>
+    <dl class="snapshot" aria-label="Study at a glance">
+      <div><dt>Question</dt><dd>Where do the highest chronic disease burden and a primary-care shortage overlap?</dd></div>
+      <div><dt>Finding</dt><dd>2,628 census tracts in 45 states (definition D1, CDC PLACES 2025).</dd></div>
+      <div><dt>Limitation</dt><dd>Shortage status is set by county, not by tract, and Kentucky and Pennsylvania have no tract data in this release.</dd></div>
+      <div><dt>Evidence</dt><dd><a href="diagnostic-deserts.html">Interactive map</a> and <a href="files/patel-wids2026-poster.pdf" type="application/pdf" target="_blank" rel="noopener">WiDS poster (PDF)</a>. The poster reports 4,167 because it uses the broader definition D0, which counts every non-metro shortage county.</dd></div>
+    </dl>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="diagnostic-deserts.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Explore the map</a>
+    </div>
+    <figure class="research-map">
+      <a href="diagnostic-deserts.html"><img src="img/harvest-ai-map.svg" width="975" height="668" loading="lazy" alt="U.S. county map of diagnostic desert tracts. North Carolina, Arizona, Maine and Oklahoma have the most. Kentucky and Pennsylvania are hatched because they have no tract data. The ten highest states are listed below."></a>
+      <figcaption>The 2,628 desert tracts, by county, under definition D1 with the CDC PLACES 2025 release (2023 survey data). Kentucky and Pennsylvania have no tract-level data in this release, so blank there doesn't mean no deserts. Color shows the number of tracts, so a large western county can look like more than it is.</figcaption>
+      <details><summary>Show the ten states with the most</summary><div style="overflow-x:auto"><table><thead><tr><th scope="col">State</th><th scope="col">Desert tracts</th><th scope="col">Share of its scored tracts</th></tr></thead><tbody><tr><td>North Carolina</td><td>172</td><td>6.5%</td></tr><tr><td>Arizona</td><td>169</td><td>9.7%</td></tr><tr><td>Maine</td><td>164</td><td>41.0%</td></tr><tr><td>Oklahoma</td><td>153</td><td>12.8%</td></tr><tr><td>California</td><td>150</td><td>1.7%</td></tr><tr><td>Michigan</td><td>144</td><td>5.0%</td></tr><tr><td>Oregon</td><td>130</td><td>13.1%</td></tr><tr><td>Louisiana</td><td>110</td><td>8.0%</td></tr><tr><td>West Virginia</td><td>104</td><td>19.0%</td></tr><tr><td>New Mexico</td><td>96</td><td>15.9%</td></tr></tbody></table></div></details>
+    </figure>
 
     <p>A <strong>diagnostic desert</strong> is a census tract in the top quartile of chronic disease burden — the average prevalence of diabetes, heart disease, chronic obstructive pulmonary disease (<abbr class="notranslate" translate="no" title="chronic obstructive pulmonary disease">COPD</abbr>), asthma, depression, and stroke — in a county with an active primary-care <abbr class="notranslate" translate="no" title="Health Resources and Services Administration">HRSA</abbr> Health Professional Shortage Area (<abbr class="notranslate" translate="no" title="Health Professional Shortage Area">HPSA</abbr>) designation that HRSA codes as both non-metro and rural.</p>
 
@@ -130,14 +144,6 @@
       </ul>
     </div>
 
-    <!-- TODO(Rp): Add HARVEST-AI map image once available; replace figure hidden below -->
-    <figure class="research-figure" hidden>
-      <div class="research-figure-placeholder">
-        <strong style="display:block;margin-bottom:0.3rem;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;">Figure Slot</strong>
-        Choropleth or tract-level map of diagnostic deserts goes here
-      </div>
-      <figcaption>Census tracts flagged as diagnostic deserts: high health burden in a primary care shortage area.</figcaption>
-    </figure>
     <div class="tags" style="margin-top:1rem;">
       <span class="tag notranslate" translate="no" title="Centers for Disease Control and Prevention, PLACES: Local Data for Better Health">CDC PLACES</span><span class="tag notranslate" translate="no" title="Agency for Healthcare Research and Quality, Social Determinants of Health Database">AHRQ SDOH</span><span class="tag notranslate" translate="no" title="Health Resources and Services Administration">HRSA</span>
       <span class="tag notranslate" translate="no">Census Tract</span><span class="tag notranslate" translate="no">Geospatial</span><span class="tag">Python</span>
@@ -147,6 +153,12 @@
   <div class="pillar">
     <span class="pillar-label">Ongoing Research</span>
     <h3>Digital Labor Equity &amp; Spiritual Ecosystems</h3>
+    <dl class="snapshot" aria-label="Study at a glance">
+      <div><dt>Question</dt><dd>Is access to digital job platforms uneven for chaplains, clergy and pastoral staff?</dd></div>
+      <div><dt>Finding</dt><dd>In the original 27-state sample, lower-income states show a higher share of digital postings (r = −0.402, p = 0.038).</dd></div>
+      <div><dt>Limitation</dt><dd>It depends on how multi-state postings are counted. Splitting them evenly gives r = −0.273, p = 0.061.</dd></div>
+      <div><dt>Evidence</dt><dd><a href="https://rpp5069-cpu.github.io/rjld-gcp/" target="_blank" rel="noopener">Live dashboard</a> and <a href="pipelines.html#rjld">how it was built</a></dd></div>
+    </dl>
     <p>A research thread investigating structural inequities in digital labor platform access among spiritual facilitation roles — chaplains, clergy, and pastoral staff. Drawing on <abbr class="notranslate" translate="no" title="Internal Revenue Service">IRS</abbr>, Census, <abbr class="notranslate" translate="no" title="U.S. Department of Agriculture">USDA</abbr>, and SerpAPI data across national, state, and metro architectures, the analysis spans 27 U.S. states.</p>
     <p>Key finding: in the original 27-state sample, states with lower median household income show a higher share of digital spiritual-facilitation postings (r = −0.402, p = 0.038). The result depends on how postings listed in several states are counted: splitting them evenly across states gives r = −0.273, p = 0.061.</p>
     <div class="stat-callout">r = −0.402 (p = 0.038) · 27 states · <abbr title="Internal Revenue Service">IRS</abbr> + Census + <abbr title="U.S. Department of Agriculture">USDA</abbr> + SerpAPI</div>
@@ -168,6 +180,12 @@
   <div class="pillar">
     <span class="pillar-label">Earlier Work</span>
     <h3>Macro Labor Market Shifts</h3>
+    <dl class="snapshot" aria-label="Study at a glance">
+      <div><dt>Question</dt><dd>As machine learning grows, which human skills become scarcer, redundant or combined?</dd></div>
+      <div><dt>So far</dt><dd>53,660 postings collected across four domains and mapped to 12 O*NET 24.2 skill families.</dd></div>
+      <div><dt>Scope</dt><dd>A fixed snapshot from June to November 2026. The live pipeline keeps growing.</dd></div>
+      <div><dt>Evidence</dt><dd><a href="https://rpp5069-cpu.github.io/job-pipeline/dashboard.html" target="_blank" rel="noopener">Live dashboard</a> and <a href="pipelines.html#job-pipeline">how it was built</a></dd></div>
+    </dl>
     <p>Earlier work on how AI adoption changes the composition of skills that employers actually demand. Using production <abbr class="notranslate" translate="no" title="extract, transform, load">ETL</abbr> pipelines on <abbr class="notranslate" translate="no" title="Google Cloud Platform">GCP</abbr> (BigQuery, Dataflow, Cloud Storage), I collected longitudinal job posting data from USAJobs and Jooble, then applied <abbr class="notranslate" translate="no" title="topic modeling with BERT">BERTopic</abbr> and <abbr class="notranslate" translate="no" title="latent Dirichlet allocation">LDA</abbr> to extract occupational skill signals across CS, MBA, Data Analytics, and AI domains.</p>
     <p>The central research question: as machine learning capabilities expand, which human competencies become scarcer, which become redundant, and which new hybrid skill clusters emerge? Every role was mapped to O*NET 24.2 competency frameworks to enable cross-sector, longitudinal comparisons.</p>
     <div class="stat-callout notranslate" translate="no">Four domains · 12 <abbr class="notranslate" translate="no" title="Occupational Information Network">O*NET</abbr> 24.2 competency families · Longitudinal since 2025 · 53,660 postings collected (Jun–Nov 2026 snapshot)</div>
