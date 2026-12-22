@@ -27,7 +27,12 @@ details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--soft)
 textarea{width:100%;min-height:170px;font:13.5px/1.5 ui-monospace,Consolas,monospace;resize:vertical;tab-size:2}.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.err{color:var(--bad);font-weight:600}
 #menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 20px}#menu h3{grid-column:1/-1;font-size:.88rem;color:var(--soft);margin:12px 0 2px;text-transform:capitalize}
 .item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}.item input{width:64px;padding:4px 6px}.item.out{color:var(--soft)}.done{background:var(--goodbg);border-color:var(--good)}
-.schema{columns:240px;font-size:.86rem}.schema div{break-inside:avoid;margin-bottom:10px}.schema b{display:block}</style></head>
+.schema{columns:240px;font-size:.86rem}.schema div{break-inside:avoid;margin-bottom:10px}.schema b{display:block}
+.floor{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:12px;margin-top:14px}.zone{border:1px solid var(--line);border-radius:10px;padding:10px 12px 14px;background:var(--page)}.zone h3{font-size:.9rem;margin:0 0 8px}.zone div{display:flex;flex-wrap:wrap;gap:8px}
+.seat{width:92px;min-height:96px;padding:6px 4px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:.8rem;line-height:1.25;background:var(--surface);border:2px solid var(--line)}.seat svg{width:52px;height:40px;overflow:visible}.seat b{font-size:.86rem}
+.seat .top{fill:var(--rest);stroke:none}.seat .chair{fill:var(--rest);opacity:.55}.seat.free{border-color:var(--good)}.seat.free .top,.seat.free .chair{fill:var(--good)}.seat.free .word{color:var(--good);font-weight:600}.seat.taken{background:var(--badbg);border-color:var(--bad)}.seat.taken .top,.seat.taken .chair{fill:var(--bad)}.seat.taken .word{color:var(--bad);font-weight:600}
+.seat.small{color:var(--soft)}.seat.best{box-shadow:0 0 0 3px var(--goodbg),0 0 0 5px var(--good)}.seat[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:2px}.pickbox{position:sticky;bottom:8px;z-index:2;background:var(--surface);box-shadow:0 4px 16px #0002;margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;min-height:62px}.pickbox p{flex:1 1 220px}@media(max-width:480px){.zone{padding:10px 8px 12px}.zone div{gap:6px}.seat{flex:0 0 calc((100% - 12px)/3);width:auto}}.nudge{display:flex;gap:8px;align-items:end}
+</style></head>
 <body><style>.rp-back,.rp-next{font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0A1628;color:#F0EDE8}.rp-back{display:flex;flex-wrap:wrap;gap:4px 24px;padding:6px 20px}.rp-back a,.rp-next a{color:#F0EDE8;text-decoration:none}.rp-back a{padding:5px 0}.rp-back a:last-child{margin-left:auto}.rp-back a:hover,.rp-next a:hover b{text-decoration:underline}.rp-back a:focus-visible,.rp-next a:focus-visible{outline:2px solid #C8A96E;outline-offset:2px}.rp-next{padding:22px 20px;margin-top:32px}.rp-next a{display:block;max-width:640px;margin:0 auto}.rp-next small{display:block;color:#C8A96E;font-size:13px}.rp-next b{display:block;font-size:18px;margin:2px 0}@media(max-width:480px){.rp-back{gap:2px 16px;padding:6px 16px}.rp-back .rp-story{order:3;flex-basis:100%}}</style><nav class="rp-back" aria-label="Projects"><a href="./">← All projects</a><a class="rp-story" href="../pipelines.html#restaurant-database">About this project</a><a href="./quality-decisions.html">Next project →</a></nav><div class="wrap">
 <h1>Restaurant database</h1>
 <p class="sub">A real SQLite database running in this page. Every person, order and price is made up.</p>
@@ -54,8 +59,8 @@ textarea{width:100%;min-height:170px;font:13.5px/1.5 ui-monospace,Consolas,monos
  <div class="card" id="receipt"><h2>What changed</h2><p class="sub">Your order, its tax and the stock it used will show here.</p></div></div></section>
 
 <section id="p4" role="tabpanel" aria-labelledby="tab-4" hidden><div class="card"><h2>Which tables are free?</h2><p class="take">Reservations in the sample run from October 1 to 10, 2024.</p>
- <div class="bar-row" style="margin-top:0"><label>Date<input id="f-date" type="date" value="2024-10-03" min="2024-10-01" max="2024-10-31"></label><label>Time<input id="f-time" type="time" value="19:00"></label><label>Party size<input id="f-size" type="number" min="1" max="20" value="4"></label><label>Minutes<input id="f-mins" type="number" min="15" max="240" step="15" value="90"></label></div>
- <p id="f-msg" role="status" class="take"></p><div id="f-out"></div></div></section>
+ <div class="bar-row" style="margin-top:0"><label>Date<input id="f-date" type="date" value="2024-10-03" min="2024-10-01" max="2024-10-31"></label><label>Time<input id="f-time" type="time" value="19:00"></label><label>Party size<input id="f-size" type="number" min="1" max="20" value="4"></label><label>Minutes<input id="f-mins" type="number" min="15" max="240" step="15" value="90"></label><div class="nudge"><button type="button" id="f-back">30 min earlier</button><button type="button" id="f-on">30 min later</button></div></div>
+ <p id="f-msg" role="status" class="take"></p><div class="floor" id="floor"></div><div class="pickbox" id="f-pick" role="status"></div><details><summary>Show the free tables as a list</summary><div id="f-out"></div></details></div></section>
 <div class="acts" style="margin-top:20px"><button id="resetdb" type="button">Reset the database</button><button id="save" type="button">Download the database</button><span class="note" id="dbnote">Changes last until you reload the page.</span></div>
 <section class="card shows"><h2>What this shows</h2><p>A database can do more than store things. This one takes the ingredients out of stock by itself when an order comes in, so nobody has to remember to.</p><p class="note"><b>Behind it:</b> 21 tables, arranged so no fact is stored twice, from my INSC 521 design. The page runs real SQLite, so you can write your own queries.</p></section>
 </div>
@@ -486,17 +491,43 @@ $('#order').onsubmit = e => {
 };
 
 // ---- Find a table: query 11, for any time and party, checking the whole stay rather than one moment
+let seatOn = null, booked = null;
+/** A table seen from above, with one chair per seat. */
+function plan(seats, round) {
+  const v = s('svg', { viewBox: '0 0 52 40', 'aria-hidden': 'true' }), chair = (x, y) => v.append(s('rect', { x: x - 4, y: y - 3, width: 8, height: 6, rx: 2.5, class: 'chair' })), top = Math.ceil(seats / 2), low = seats - top, w = Math.max(18, top * 11 + 4);
+  for (const [n, y] of [[top, 4], [low, 36]]) for (let k = 0; k < n; k++) chair(26 + (k - (n - 1) / 2) * 11, y);
+  v.append(s('rect', { x: 26 - w / 2, y: 10, width: w, height: 20, rx: round ? 10 : 4, class: 'top' })); return v;
+}
+const clock = t => { const [H, M] = t.slice(11, 16).split(':').map(Number); return `${H % 12 || 12}:${String(M).padStart(2, '0')} ${H < 12 ? 'AM' : 'PM'}`; };
 function findTable() {
   const date = $('#f-date').value, time = $('#f-time').value, size = +$('#f-size').value, mins = +$('#f-mins').value;
-  if (!date || !time || !(size > 0) || !(mins > 0)) { say('f-msg', 'Fill in all four boxes.'); $('#f-out').replaceChildren(); return; }
-  const free = rows(`SELECT t.table_id, t.location, t.table_type, t.capacity FROM dining_table t WHERE t.capacity >= $size AND NOT EXISTS (
-      SELECT 1 FROM table_reservation tr JOIN reservation r USING (reservation_id) WHERE tr.table_id = t.table_id
-         AND JULIANDAY(r.reservation_time) < JULIANDAY($at) + $mins / 1440.0 - 1e-6 AND JULIANDAY($at) < JULIANDAY(r.reservation_time) + r.duration_minutes / 1440.0 - 1e-6)
-     ORDER BY t.capacity, t.table_id`, { $size: size, $at: `${date} ${time}`, $mins: mins });
-  say('f-msg', ...(free.length ? [[`${free.length} table${free.length === 1 ? '' : 's'} free`], `. Table ${free[0].table_id} is the closest fit, with ${free[0].capacity} seats (${free[0].location}).`] : ['Nothing free for that party then. Try another time or a shorter stay.']));
+  if (!date || !time || !(size > 0) || !(mins > 0)) { say('f-msg', 'Fill in all four boxes.'); for (const id of ['floor', 'f-pick', 'f-out']) $('#' + id).replaceChildren(); return; }
+  const at = `${date} ${time}`, all = rows(`SELECT t.table_id, t.location, t.table_type, t.capacity,
+      (SELECT MIN(r.reservation_time || '|' || STRFTIME('%Y-%m-%d %H:%M', r.reservation_time, '+' || r.duration_minutes || ' minutes')) FROM table_reservation tr JOIN reservation r USING (reservation_id) WHERE tr.table_id = t.table_id
+         AND JULIANDAY(r.reservation_time) < JULIANDAY($at) + $mins / 1440.0 - 1e-6 AND JULIANDAY($at) < JULIANDAY(r.reservation_time) + r.duration_minutes / 1440.0 - 1e-6) AS held
+     FROM dining_table t ORDER BY t.capacity, t.table_id`, { $at: at, $mins: mins });
+  const fits = t => !t.held && t.capacity >= size, free = all.filter(fits), best = free[0], seat = all.find(t => t.table_id === seatOn);
+  say('f-msg', ...(free.length ? [[`${free.length} table${free.length === 1 ? '' : 's'} free`], `. Table ${best.table_id} is the closest fit, with ${best.capacity} seats (${best.location}).`] : ['Nothing free for that party then. Try another time or a shorter stay.']));
+  $('#floor').replaceChildren(...[...new Set(all.map(t => t.location))].sort().map(place => h('section', { class: 'zone' }, h('h3', {}, place[0].toUpperCase() + place.slice(1)), h('div', {}, ...all.filter(t => t.location === place).sort((a, b) => a.table_id - b.table_id).map(t => {
+    const kind = t.held ? 'taken' : fits(t) ? 'free' : 'small', word = { taken: 'Taken', free: 'Free', small: 'Too small' }[kind];
+    return h('button', { type: 'button', class: `seat ${kind}${t === best ? ' best' : ''}`, id: 'seat-' + t.table_id, 'aria-pressed': String(t.table_id === seatOn), 'aria-label': `Table ${t.table_id}, ${t.table_type}, ${t.capacity} seats, ${word}${t === best ? ', closest fit' : ''}`, onclick: () => { seatOn = seatOn === t.table_id ? null : t.table_id; booked = null; findTable(); $('#seat-' + t.table_id).focus(); } },
+      h('b', {}, `Table ${t.table_id}`), plan(t.capacity, t.table_type === 'high-top'), h('span', { class: 'word' }, t === best ? 'Best fit' : word));
+  })))));
+  const until = seat && seat.held && seat.held.split('|');
+  $('#f-pick').replaceChildren(...(!seat ? [h('p', { class: 'sub' }, 'Pick a table to see more or book it.')]
+    : seat.held ? [h('p', {}, h('b', {}, booked === seat.table_id ? `Table ${seat.table_id} is yours. ` : `Table ${seat.table_id} is taken `), booked === seat.table_id ? `The database holds it until ${clock(until[1])}, so no one else can book it.` : `from ${clock(until[0])} to ${clock(until[1])}.`)]
+    : seat.capacity < size ? [h('p', {}, h('b', {}, `Table ${seat.table_id} seats ${seat.capacity}. `), `Your party is ${size}.`)]
+    : [h('p', {}, h('b', {}, `Table ${seat.table_id} is free. `), `A ${seat.table_type} for ${seat.capacity}, ${{ bar: 'at the bar', patio: 'on the patio', window: 'by the window', 'main floor': 'on the main floor' }[seat.location] || seat.location}.`), h('button', { type: 'button', class: 'go', onclick: () => book(seat.table_id, at, size, mins) }, 'Book it')]));
   $('#f-out').replaceChildren(...(free.length ? [table(['Table', 'Where', 'Type', 'Seats'], free.map(t => [t.table_id, t.location, t.table_type, t.capacity]))] : []));
 }
-['f-date', 'f-time', 'f-size', 'f-mins'].forEach(i => { $('#' + i).oninput = findTable; });
+/** Saves the booking the way the app would: one reservation, linked to one table. */
+function book(id, at, size, mins) {
+  db.run("INSERT INTO reservation (customer_id, guest_name, party_size, reservation_time, duration_minutes) VALUES ((SELECT MIN(customer_id) FROM customer), 'You', ?, ?, ?)", [size, at, mins]);
+  db.run('INSERT INTO table_reservation (reservation_id, table_id) VALUES (LAST_INSERT_ROWID(), ?)', [id]); booked = id; findTable(); $('#seat-' + id).focus();
+}
+function shift(by) { const [H, M] = $('#f-time').value.split(':').map(Number); if (Number.isNaN(H + M)) return; const t = Math.min(23 * 60 + 30, Math.max(0, H * 60 + M + by)); $('#f-time').value = `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; booked = null; findTable(); }
+$('#f-back').onclick = () => shift(-30); $('#f-on').onclick = () => shift(30);
+['f-date', 'f-time', 'f-size', 'f-mins'].forEach(i => { $('#' + i).oninput = () => { booked = null; findTable(); }; });
 
 const tabs = [...document.querySelectorAll('[role=tab]')], DRAW = [dashboard, schema, menu, findTable];
 let open = 0;
