@@ -25,13 +25,16 @@ function el(tag, attrs = {}, ...kids) {
 function drawing(markup, cls) { const n = el('span', { class: cls }); n.innerHTML = markup; return n; }
 const icon = name => drawing(`<svg class="i" aria-hidden="true"><use href="#i-${name}"/></svg>`, 'ic');
 const items = n => `${n} item${n === 1 ? '' : 's'}`;
-const say = text => { const live = document.getElementById('live'); if (live) live.textContent = text; };
+/** Tells screen readers what just changed. An amount goes last, so there's no stray full stop for Google to translate. */
+const say = (text, amount) => { const n = amount == null ? '' : price(amount); if (n) n.prepend(' '); document.getElementById('live')?.replaceChildren(text, n); };
+/** A price that Google Translate leaves alone. It would turn $5.99 into 5,99 €. The words around it still get translated. */
+const price = (n, cls = '') => el('span', { class: `${cls} notranslate`.trim(), translate: 'no' }, money(n));
 
 function bar(title, back) {
   return el('header', { class: 'bar' },
     back ? el('button', { class: 'back', 'data-key': 'back', onclick: back }, icon('arrow-left'), 'Back') : el('span', { class: 'sample' }, 'Practice kiosk'),
     el('h1', { tabindex: '-1' }, title),
-    el('button', { class: cart.count ? 'cart-btn full' : 'cart-btn', 'data-key': 'cart', onclick: showCart, 'aria-label': `Cart (${cart.count})${cart.count ? ` ${money(cart.totals().subtotal)}` : ''}, view your order` }, icon('shopping-bag'), el('span', {}, `Cart (${cart.count})`), cart.count ? el('span', { class: 'sub' }, money(cart.totals().subtotal)) : ''));
+    el('button', { class: cart.count ? 'cart-btn full' : 'cart-btn', 'data-key': 'cart', onclick: showCart }, icon('shopping-bag'), el('span', {}, `Cart (${cart.count})`), cart.count ? price(cart.totals().subtotal, 'sub') : '', el('span', { class: 'sr' }, ' View your order')));
 }
 /** Draws a screen. The same button keeps focus when it's still there; a new screen starts at its title. */
 function render(screen, ...nodes) {
@@ -62,8 +65,8 @@ function surprise() {
 function tray() {
   const t = cart.totals();
   return el('aside', { class: 'tray', 'aria-label': 'Your order so far' }, el('h2', {}, 'Your order'),
-    cart.count ? el('ul', {}, cart.items().map(it => el('li', {}, el('b', {}, `${it.qty}×`), el('span', {}, it.name), el('span', { class: 'price' }, money(it.lineTotal))))) : el('p', { class: 'soft' }, 'Nothing yet. Tap something to add it.'),
-    cart.count ? el('button', { class: 'pay', 'data-key': 'review', onclick: showCart }, `Review order, ${money(t.subtotal)}`) : '');
+    cart.count ? el('ul', {}, cart.items().map(it => el('li', {}, el('b', {}, `${it.qty}×`), el('span', {}, it.name), price(it.lineTotal, 'price')))) : el('p', { class: 'soft' }, 'Nothing yet. Tap something to add it.'),
+    cart.count ? el('button', { class: 'pay', 'data-key': 'review', onclick: showCart }, 'Review order, ', price(t.subtotal)) : '');
 }
 function showCategory(c) {
   const qty = Object.fromEntries(cart.items().map(it => [it.id, it.qty]));
@@ -71,8 +74,8 @@ function showCategory(c) {
     el('div', { class: 'browse' },
       el('nav', { class: 'cats', 'aria-label': 'Categories' }, CATEGORIES.map(x => el('button', { 'aria-current': x === c ? 'page' : null, onclick: () => showCategory(x) }, drawing(art(COVER[x.id]), 'pic'), x.name))),
       el('main', { class: 'grid six' }, c.items.map(it =>
-        el('button', { class: 'tile item', 'data-key': it.id, onclick: () => { cart.add(it.id); say(`Added ${it.name}. ${items(cart.count)} in your cart, ${money(cart.totals().subtotal)}.`); showCategory(c); } },
-          drawing(art(it.name), 'pic'), el('span', { class: 'name' }, it.name), el('span', { class: 'price' }, money(it.price)), el('span', { class: qty[it.id] ? 'add on' : 'add' }, qty[it.id] ? `${qty[it.id]} in cart` : '+ Add')))),
+        el('button', { class: 'tile item', 'data-key': it.id, onclick: () => { cart.add(it.id); say(`Added ${it.name}. ${items(cart.count)} in your cart:`, cart.totals().subtotal); showCategory(c); } },
+          drawing(art(it.name), 'pic'), el('span', { class: 'name' }, it.name), price(it.price, 'price'), el('span', { class: qty[it.id] ? 'add on' : 'add' }, qty[it.id] ? `${qty[it.id]} in cart` : '+ Add')))),
       tray()));
   const rail = app.querySelector('.cats'), here = rail.querySelector('[aria-current]');       // on a phone the categories scroll sideways
   rail.scrollLeft = here.offsetLeft - rail.offsetLeft - 24;
@@ -80,16 +83,16 @@ function showCategory(c) {
 function showCart() {
   const t = cart.totals(), none = cart.count === 0;
   const rows = cart.items().map(it => el('li', {}, drawing(art(it.name), 'pic'),
-    el('span', { class: 'what' }, el('b', {}, it.name), el('span', { class: 'price' }, money(it.lineTotal))),
+    el('span', { class: 'what' }, el('b', {}, it.name), price(it.lineTotal, 'price')),
     el('span', { class: 'qty' },
-      el('button', { 'data-key': `less ${it.id}`, onclick: () => { cart.remove(it.id); say(`${it.name} removed. Total ${money(cart.totals().total)}.`); showCart(); }, 'aria-label': `One less ${it.name}` }, icon('minus')),
+      el('button', { 'data-key': `less ${it.id}`, onclick: () => { cart.remove(it.id); say(`${it.name} removed. Total:`, cart.totals().total); showCart(); }, 'aria-label': `One less ${it.name}` }, icon('minus')),
       el('output', {}, String(it.qty)),
-      el('button', { 'data-key': `more ${it.id}`, onclick: () => { cart.add(it.id); say(`${it.name} added. Total ${money(cart.totals().total)}.`); showCart(); }, 'aria-label': `One more ${it.name}` }, icon('plus')))));
+      el('button', { 'data-key': `more ${it.id}`, onclick: () => { cart.add(it.id); say(`${it.name} added. Total:`, cart.totals().total); showCart(); }, 'aria-label': `One more ${it.name}` }, icon('plus')))));
   if (none) return render('cart', bar('Your order', showMenu), el('main', { class: 'cart nothing' }, drawing(art(''), 'pic'), el('h2', {}, 'Your cart is empty'), el('p', { class: 'soft' }, 'Go back to the menu and tap something you like.'), el('button', { class: 'pay', onclick: showMenu }, 'See the menu')));
-  const name = el('input', { id: 'name', maxlength: '20', autocomplete: 'off', value: document.getElementById('name')?.value || '' }), row = (a, b) => el('p', {}, el('span', {}, a), el('span', {}, b));
+  const name = el('input', { id: 'name', maxlength: '20', autocomplete: 'off', value: document.getElementById('name')?.value || '' }), row = (a, n) => el('p', {}, el('span', {}, a), price(n));
   render('cart', bar('Your order', showMenu),
     el('main', { class: 'cart' }, el('ul', {}, rows),
-      el('div', { class: 'sums' }, row('Subtotal', money(t.subtotal)), row('Tax', money(t.tax)), row('Total', money(t.total)),
+      el('div', { class: 'sums' }, row('Subtotal', t.subtotal), row('Tax', t.tax), row('Total', t.total),
         el('label', { for: 'name' }, 'Name to call out (optional)'), name,
         el('button', { class: 'pay', onclick: () => { if (cart.count) showTicket(checkout(cart, name.value)); } }, 'Place order'),
         el('button', { class: 'clear', onclick: () => { cart.clear(); say('Cart emptied.'); showCart(); } }, icon('trash-2'), 'Empty the cart'))));
@@ -98,7 +101,7 @@ function showTicket(o) {
   render('ticket', bar('Thank you!'),
     el('main', { class: 'ticket' }, el('div', { class: 'slip' },
       el('p', { class: 'num' }, `Order #${o.number}`), el('p', {}, `For ${o.name}`),
-      el('ul', {}, o.items.map(it => el('li', {}, el('span', {}, `${it.qty} × ${it.name}`), el('span', {}, money(it.lineTotal))))), el('p', { class: 'total' }, el('span', {}, 'Total with tax'), el('span', {}, money(o.total)))),
+      el('ul', {}, o.items.map(it => el('li', {}, el('span', {}, `${it.qty} × ${it.name}`), price(it.lineTotal)))), el('p', { class: 'total' }, el('span', {}, 'Total with tax'), price(o.total))),
       el('p', {}, 'At a real counter, you\'d pay when your number is called. This one is only practice.'),
       el('button', { class: 'pay', onclick: showMenu }, 'Start a new order')));
 }

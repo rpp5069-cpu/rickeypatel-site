@@ -110,6 +110,8 @@ C["covid-hospital-dashboard.html"] = dict(
   limits=["The numbers are generated, not based on any county’s records.","An open bed isn’t always a staffed bed, and this data can’t tell them apart.","A county total assumes that patients can be moved."],
   again="Pick each hospital in turn and read its fewest ICU beds open. Every one of them reaches 0 at some point, yet the county never drops below 4. That can only happen because their worst days fall on different dates, which is why a total can’t stand in for the parts."))
 
+# In the kiosk, prices are kept from Google Translate, which turns $7.49 into 7,49 €. The space and full stop
+# beside each one stay inside the span, because Google drops them otherwise.
 C["order-kiosk/"] = dict(
  aim="Notice the design choices that let anyone finish an order without instructions.",
  b=dict(problem="A kiosk has to work for someone who’s never seen it, is in a hurry, and may have a line behind them. Every screen has to say what to do next.",
@@ -123,7 +125,7 @@ C["order-kiosk/"] = dict(
   no="One person’s try isn’t a usability test. It takes several people, watched while they do the same task."),
  a=dict(how="The page is plain JavaScript with no libraries. Five categories hold six items each. The cart works in whole cents, then adds a 6% sample tax. Tests cover the menu, the cart math, checkout and a full order through the screens. After a minute with no touches, it clears for the next customer.",
   limits=["The menu and prices are made up, and there’s no payment step.","It hasn’t been tested with customers.","Clearing after a minute protects the next person but could rush someone who reads slowly."],
-  again="Check the math for an Italian hoagie at $7.49 and a coffee at $1.79. The subtotal is $9.28. Six percent is 55.68 cents, which rounds to $0.56, so the total is $9.84. Then try 3 of one item and see whether tax is rounded once for the order or once for each item."))
+  again="Check the math for an Italian hoagie at<span class='notranslate' translate='no'> $7.49 </span>and a coffee at<span class='notranslate' translate='no'> $1.79. </span>The subtotal is<span class='notranslate' translate='no'> $9.28. </span>Six percent is 55.68 cents, which rounds to<span class='notranslate' translate='no'> $0.56, </span>so the total is<span class='notranslate' translate='no'> $9.84. </span>Then try 3 of one item and see whether tax is rounded once for the order or once for each item."))
 
 C["community-rides/"] = dict(
  aim="See how one service gives each person only what they’re allowed to see and do.",
