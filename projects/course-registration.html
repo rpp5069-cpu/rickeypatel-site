@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Course registration — Rickey Patel</title><link rel="canonical" href="https://rickeypatel.com/projects/course-registration.html"><meta name="description" content="Two made-up university systems joined by a service bus. Register students, take one system down and see how they stay in step."><meta property="og:title" content="Course registration · Rickey Patel"><meta property="og:description" content="Two made-up university systems joined by a service bus. Register students, take one system down and see how they stay in step."><meta property="og:url" content="https://rickeypatel.com/projects/course-registration.html"><meta property="og:type" content="website"><meta property="og:image" content="https://rickeypatel.com/img/og-preview.png?v=3"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><script>try{var t=localStorage.getItem('rp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script><style>:root{color-scheme:light;--page:#f3f5f7;--surface:#fff;--ink:#191919;--soft:#5b6168;--line:#dfe3e8;--accent:#1b64be;--c1:#257de0;--c2:#f47230;--c3:#00b894;--rest:#9aa3ad;--good:#006c10;--bad:#b3261e;--goodbg:#e6f5e8;--badbg:#fdeceb;--warnbg:#fff3d6;--warn:#7a5200}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#101214;--surface:#191919;--ink:#efefef;--soft:#a5abb2;--line:#33383d;--accent:#84b9f3;--c1:#338ced;--c2:#e76624;--c3:#00a888;--rest:#6d757d;--good:#5fd06f;--bad:#ff8a80;--goodbg:#12301a;--badbg:#3a1715;--warnbg:#382a08;--warn:#ffd27a}}:root[data-theme="dark"]{color-scheme:dark;--page:#101214;--surface:#191919;--ink:#efefef;--soft:#a5abb2;--line:#33383d;--accent:#84b9f3;--c1:#338ced;--c2:#e76624;--c3:#00a888;--rest:#6d757d;--good:#5fd06f;--bad:#ff8a80;--goodbg:#12301a;--badbg:#3a1715;--warnbg:#382a08;--warn:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 48px}h1{font-size:1.65rem;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}h2{font-size:1.02rem;line-height:1.35;margin:0 0 2px}p{margin:0}
+.sub,.note{color:var(--soft)}.note{font-size:.86rem}.take{margin:0 0 12px;color:var(--soft);font-size:.92rem}.take b{color:var(--ink)}
+.bar-row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:20px 0 16px}label{display:grid;gap:3px;font-size:.82rem;color:var(--soft)}
+select,input,textarea,button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:7px 10px;max-width:100%}input[type=range]{padding:0;width:100%;accent-color:var(--accent)}
+button{cursor:pointer}button:hover{border-color:var(--accent)}button.go{background:#1b64be;border-color:#1b64be;color:#fff;font-weight:600}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kpis{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.kpi{flex:1 1 150px;background:var(--surface);padding:12px 14px;font-size:.84rem;color:var(--soft)}.kpi b{display:block;font-size:1.5rem;line-height:1.25;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}.wide{grid-column:1/-1}
+svg{display:block;width:100%;overflow:visible}line.grid{stroke:var(--line)}.cross{stroke:var(--soft);stroke-dasharray:3 3}.limit{stroke:var(--ink);stroke-dasharray:4 3}
+.ax{font-size:11px;fill:var(--soft)}.cat{font-size:12.5px;fill:var(--ink)}.val{font-size:12px;fill:var(--ink)}.ring{stroke:var(--surface);stroke-width:2}.row.pick{cursor:pointer}.row:hover .bar{opacity:.82}.row.dim .bar{opacity:.35}.row:focus-visible{outline-offset:-2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;margin-bottom:6px}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}.legend i.ln{height:3px;width:16px;vertical-align:middle}
+details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--soft)}.scroll{overflow-x:auto;max-width:100%}table{border-collapse:collapse;width:100%;font-size:.87rem;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--soft);font-weight:600}
+#tip{display:none;position:fixed;z-index:9;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.84rem;box-shadow:0 4px 16px #0003;max-width:280px}#tip .tt{color:var(--soft)}#tip i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}
+.empty{padding:32px 16px;text-align:center;color:var(--soft)}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 16px}[role=tab]{border:0;background:none;border-radius:0;padding:9px 14px;color:var(--soft);border-bottom:3px solid transparent}[role=tab][aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}[hidden]{display:none!important}
+.start{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:14px 16px;margin:16px 0}.start p{flex:1 1 300px;margin:0;color:var(--soft)}.start b{display:block;font-size:1.12rem;line-height:1.35;color:var(--ink)}.start button{background:#1b64be;border-color:#1b64be;color:#fff;font-weight:600}
+.shows{margin-top:24px}.shows p{max-width:75ch;margin-top:6px}
+.start .plain{background:none;color:var(--accent);border-color:var(--accent)}.start .pair{display:flex;flex-wrap:wrap;gap:8px}
+
+.main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px;align-items:start}.stack{display:grid;gap:16px;min-width:0}
+.course{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:.95rem;align-items:start}.course input{margin-top:5px;width:17px;height:17px}.course small{grid-column:2/-1;color:var(--soft);font-size:.86rem}.course small.miss{color:var(--bad)}
+.seats{font-variant-numeric:tabular-nums;color:var(--soft);font-size:.86rem;white-space:nowrap}
+fieldset{border:0;padding:0;margin:0}.modes{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:8px}.modes label{display:flex;gap:7px;align-items:center;color:var(--ink);font-size:.92rem}
+.steps{list-style:none;margin:12px 0 0;padding:0}.steps li{display:grid;grid-template-columns:26px 1fr;gap:0 8px;padding:8px 0;border-top:1px solid var(--line);animation:in .3s both}.steps b{font-weight:600}.steps .m{font-weight:700;grid-row:span 2}.steps .good{color:var(--good)}.steps .bad{color:var(--bad)}.steps .undo{color:var(--warn)}.steps p{color:var(--soft);font-size:.9rem;overflow-wrap:anywhere}
+@keyframes in{from{opacity:0;transform:translateY(5px)}}@media(prefers-reduced-motion:reduce){.steps li{animation:none}}
+.verdict{border-radius:10px;padding:12px 14px;border:1px solid;font-weight:600;margin-top:12px}.verdict.yes{background:var(--goodbg);border-color:var(--good);color:var(--good)}.verdict.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:480px){.pair{grid-template-columns:1fr}}.pair h3{font-size:.9rem;margin:0 0 4px}pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.5 ui-monospace,Consolas,monospace;background:var(--page);padding:10px;border-radius:7px}
+.map{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(16px,.35fr) minmax(0,1fr) minmax(64px,.7fr) minmax(0,1.3fr);align-items:center;margin-bottom:16px;padding:18px 16px}#map-say{grid-column:1/-1;margin-top:14px;text-align:center}.node{border:2px solid var(--c1);border-radius:10px;padding:10px 12px;text-align:center;min-width:0;height:100%;display:grid;align-content:center}.node b{display:block;line-height:1.25}.node span{color:var(--soft);font-size:.86rem}
+.node.down{border-color:var(--bad);border-style:dashed}.node.down span{color:var(--bad);font-weight:600}.bus{border-color:var(--line);border-radius:999px}.link{position:relative;height:0;border-top:3px solid var(--line)}.link.sent{border-color:var(--good)}.link.lost{border-color:var(--bad);border-top-style:dashed}
+.tries{position:absolute;left:50%;transform:translate(-50%,-50%);display:flex;gap:3px;background:var(--surface);padding:0 4px}.tries i{font-style:normal;font-weight:700;width:20px;height:20px;line-height:20px;border-radius:50%;text-align:center;font-size:.78rem;background:var(--badbg);color:var(--bad);animation:in .3s both}.tries .ok{background:var(--goodbg);color:var(--good)}@media(prefers-reduced-motion:reduce){.tries i{animation:none}}@media(max-width:480px){.map{padding:14px 10px;grid-template-columns:minmax(0,1.35fr) 10px minmax(0,.85fr) 34px minmax(0,1.25fr)}.node{padding:8px 4px;font-size:.88rem}.tries{flex-direction:column;top:0}}
+.code5{color:var(--bad);font-weight:600}.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}</style></head>
+<body><style>.rp-back,.rp-next{font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0A1628;color:#F0EDE8}.rp-back{display:flex;flex-wrap:wrap;gap:4px 24px;padding:6px 20px}.rp-back a,.rp-next a{color:#F0EDE8;text-decoration:none}.rp-back a{padding:5px 0}.rp-back a:last-child{margin-left:auto}.rp-back a:hover,.rp-next a:hover b{text-decoration:underline}.rp-back a:focus-visible,.rp-next a:focus-visible{outline:2px solid #C8A96E;outline-offset:2px}.rp-next{padding:22px 20px;margin-top:32px}.rp-next a{display:block;max-width:640px;margin:0 auto}.rp-next small{display:block;color:#C8A96E;font-size:13px}.rp-next b{display:block;font-size:18px;margin:2px 0}@media(max-width:480px){.rp-back{gap:2px 16px;padding:6px 16px}.rp-back .rp-story{order:3;flex-basis:100%}}</style><nav class="rp-back" aria-label="Projects"><a href="./">← All projects</a><a class="rp-story" href="../pipelines.html#course-registration-apis">About this project</a><a href="./quality-decisions.html">Next project →</a></nav><div class="wrap">
+<h1>Course registration</h1>
+<p class="sub">Two separate systems at a made-up university, joined by a service bus. Register a student and watch what each one does.</p>
+<div class="start"><p><b>What if one system goes down halfway through?</b>A student could end up registered in one place and missing from the other. See how the process avoids that.</p><div class="pair"><button type="button" id="start">Take the roster down</button><button type="button" class="plain" id="try-full">Fill the last seat</button></div></div>
+<section class="card map" id="map" aria-label="The two systems and the bus between them"><div class="node"><b>Course system</b><span id="n-course"></span></div><div class="link" id="l-course"></div><div class="node bus"><b>Bus</b><span id="n-bus"></span></div><div class="link" id="l-roster"><span class="tries" id="tries" aria-hidden="true"></span></div><div class="node" id="roster-node"><b>Roster system</b><span id="n-roster"></span></div><p id="map-say" role="status"></p></section>
+<p class="card" id="offline" role="alert" hidden style="margin-top:16px"></p>
+<div class="main"><div class="stack">
+ <form class="card" id="form"><div class="bar-row" style="margin:0 0 4px"><label>Student<select id="student"></select></label></div><p class="note" id="about"></p>
+  <div id="courses"></div><div class="acts"><button class="go" id="go">Register</button><span class="note" id="credits"></span></div></form>
+ <section class="card"><fieldset id="modes"><legend><h2>Roster system</h2></legend><p class="take" style="margin:0">Take it down and register someone to see how the process copes.</p>
+  <div class="modes"><label><input type="radio" name="mode" value="up">Working</label><label><input type="radio" name="mode" value="short">Down for two tries</label><label><input type="radio" name="mode" value="down">Down until fixed</label></div></fieldset></section>
+</div><div class="stack">
+ <section class="card"><h2>What the process did</h2><div id="run" aria-live="polite"><p class="sub">Nothing yet. Pick courses and press Register.</p></div></section>
+ <section class="card"><h2>What each system holds</h2><p class="take" id="step"></p><div class="pair"><div><h3>Course Registration</h3><div id="sys-course"></div></div><div><h3>Student Roster</h3><div id="sys-roster"></div></div></div></section>
+ <section class="card" id="wire" hidden><h2>Calls on the bus</h2><div id="calls"></div><details><summary>How the bus translated the message</summary><p class="note" style="margin:8px 0">The two systems name things differently, so the bus rewrites the message on the way.</p><div class="pair"><pre id="before"></pre><pre id="after"></pre></div></details></section>
+ <div><button type="button" id="reset">Start over</button></div>
+</div></div>
+<section class="card shows"><h2>What this shows</h2><p>When two systems have to agree, the hard part is what happens when one of them fails. The bus tries again, which covers a short outage. If the roster stays down, the process takes the registration back, so the two never disagree.</p><p class="note"><b>Behind it:</b> Four APIs I designed in pseudocode for SWENG 568 in 2025, then built as working services in 2026. On this page both systems run in your browser. The project runs them as two Python services, and a test checks that the answers match.</p></section>
+</div><script>const SETUP={"courses": [["SWENG 500", "Software Engineering Studio", "Dr. Ames", 3, 30], ["SWENG 568", "Enterprise Integration", "Dr. Brooks", 3, 2], ["SWENG 586", "Requirements Engineering", "Dr. Chen", 3, 25], ["SWENG 587", "Software Systems Architecture", "Dr. Diaz", 3, 25], ["SWENG 894", "Capstone", "Dr. Ellis", 3, 15]], "prereqs": [["SWENG 568", "SWENG 500"], ["SWENG 894", "SWENG 586"], ["SWENG 894", "SWENG 587"]], "completed": [["S1001", "SWENG 500"], ["S1002", "SWENG 500"], ["S1003", "SWENG 500"], ["S1003", "SWENG 586"]], "students": ["S1001", "S1002", "S1003", "S1004"], "term": "FA26", "credit_limit": 12, "retries": 2, "short_outage": 2};
+// The two systems, the bus and the process, for a page with no server behind it.
+// Each part follows its Python file step for step, and tests/test_page.py sends both the same requests and compares every answer.
+// SETUP = {courses: [[id, name, instructor, credits, capacity]], prereqs: [[course, requires]], completed: [[student, course]], students, term, credit_limit, retries, short_outage}
+class Refused extends Error { constructor(status, message) { super(message); this.status = status; } }
+const unique = ids => [...new Set(ids)];
+
+/** course_system.py */
+function courseSystem(SETUP) {
+  const course = Object.fromEntries(SETUP.courses.map(([id, name, instructor, credits, capacity]) => [id, { id, name, instructor, credits, capacity }]));
+  const needs = id => SETUP.prereqs.filter(([c]) => c === id).map(([, r]) => r).sort();
+  const selected = {}, registered = [];                      // {"student term": [ids]} and [student, term, course] rows
+  const taken = id => registered.filter(r => r[2] === id).length, mine = (s, t) => registered.filter(r => r[0] === s && r[1] === t).map(r => r[2]).sort();
+  const has = (s, t, c) => registered.some(r => r[0] === s && r[1] === t && r[2] === c);
+  return {
+    catalog: () => Object.keys(course).sort(),
+    saveSelection(s, term, ids) { const list = unique(ids), bad = list.find(c => !course[c]); if (bad) throw new Refused(404, `unknown course ${bad}`); selected[`${s} ${term}`] = list; return [200, { student_id: s, semester: term, course_ids: list }]; },
+    selections: (s, term) => [200, { student_id: s, semester: term, courses: [...(selected[`${s} ${term}`] || [])].sort().map(c => ({ course_id: c, name: course[c].name })) }],
+    details(ids) { return [200, { courses: unique(ids).sort().map(c => ({ course_id: c, name: course[c].name, instructor: course[c].instructor, credits: course[c].credits, seats_left: course[c].capacity - taken(c), prerequisites: needs(c) })) }]; },
+    registrations: (s, term) => [200, { student_id: s, semester: term, courses: mine(s, term).map(c => ({ course_id: c, credits: course[c].credits })) }],
+    /** All or nothing: any failed check stops every course in the request. */
+    register(s, term, list) {
+      const ids = unique(list), done = SETUP.completed.filter(r => r[0] === s).map(r => r[1]), problems = [];
+      for (const c of ids) {
+        const need = needs(c).filter(r => !done.includes(r));
+        if (need.length) problems.push(`${c}: missing prerequisite ${need.join(', ')}`);
+        if (!has(s, term, c) && taken(c) >= course[c].capacity) problems.push(`${c}: full`);
+      }
+      if (problems.length) throw new Refused(409, problems.join('; '));
+      const added = ids.filter(c => !has(s, term, c)); added.forEach(c => registered.push([s, term, c]));
+      return [201, { student_id: s, semester: term, registered: ids, added }];
+    },
+    undo(s, term, ids) { for (const c of ids) { const i = registered.findIndex(r => r[0] === s && r[1] === term && r[2] === c); if (i >= 0) registered.splice(i, 1); } return [200, { removed: ids }]; },
+  };
+}
+
+/** roster_system.py: it names things differently, as a separate system would. */
+function rosterSystem() {
+  const rosters = {};
+  return {
+    failNext: 0,
+    enroll({ studentNumber, term, sections }) {
+      if (this.failNext) { this.failNext--; throw new Refused(503, 'roster system unavailable'); }
+      for (const s of sections) (rosters[`${term} ${s}`] ||= new Set()).add(studentNumber);
+      return [201, { studentNumber, term, sections }];
+    },
+    students: (term, section) => [...(rosters[`${term} ${section}`] || [])].sort(),
+  };
+}
+
+/** esb.py: passes calls along, writes each one down, translates and retries. */
+const toRoster = m => ({ studentNumber: m.student_id, term: m.semester, sections: m.course_ids });
+function serviceBus(retries) {
+  const log = [];
+  const call = (to, method, path, run) => { let status, data; try { [status, data] = run(); } catch (e) { if (!(e instanceof Refused)) throw e; [status, data] = [e.status, { error: e.message }]; } log.push({ to, method, path, status }); return [status, data]; };
+  const publish = (roster, message) => { const body = toRoster(message); let got; for (let i = 0; i <= retries; i++) { got = call('roster', 'POST', '/roster/enrollments', () => roster.enroll(body)); if (got[0] < 500) break; } return got; };
+  return { log, call, publish };
+}
+
+/** process.py: one registration, with a step that undoes it if the roster can't be updated. */
+function runProcess(bus, courses, roster, s, term, limit) {
+  const steps = [], at = `/students/${s}/registrations/${term}`, stop = reason => ({ ok: false, reason, steps });
+  const [s1, sel] = bus.call('course', 'GET', `/students/${s}/selections/${term}`, () => courses.selections(s, term)), ids = sel.courses.map(c => c.course_id);
+  steps.push(['get selected courses', s1, ids]); if (!ids.length) return stop('nothing selected');
+  const [s2, det] = bus.call('course', 'GET', '/courses?ids=' + ids.map(encodeURIComponent).join(','), () => courses.details(ids)); steps.push(['get course details', s2, det.courses.map(c => c.course_id)]);
+  const [s3, now] = bus.call('course', 'GET', at, () => courses.registrations(s, term)), each = Object.fromEntries([...now.courses, ...det.courses].map(c => [c.course_id, c.credits])), credits = Object.values(each).reduce((a, b) => a + b, 0);
+  steps.push(['check credit limit', s3, credits]); if (credits > limit) return stop(`${credits} credits is over the ${limit}-credit limit`);
+  const [s4, reg] = bus.call('course', 'POST', at, () => courses.register(s, term, ids)); steps.push(['update course system', s4, reg]); if (s4 !== 201) return stop(reg.error);
+  const [s5, ros] = bus.publish(roster, { student_id: s, semester: term, course_ids: ids }); steps.push(['update roster system', s5, ros]);
+  if (s5 !== 201) { const [s6] = bus.call('course', 'DELETE', at, () => courses.undo(s, term, reg.added)); steps.push(['undo course registration', s6, reg.added]); return stop('roster update failed; registration rolled back'); }
+  return { ok: true, registered: ids, credits, steps };
+}
+
+/** app.py: the same four requests the page sends to the Python server. Returns {status, data}. */
+function makeSite(SETUP) {
+  const { students, term, credit_limit, retries, short_outage } = SETUP; let courses, roster, bus;
+  const start = () => { courses = courseSystem(SETUP); roster = rosterSystem(); bus = serviceBus(retries); }; start();
+  function state() {
+    const inCourse = {}, inRoster = {}, ids = courses.catalog();
+    for (const s of students) for (const c of courses.registrations(s, term)[1].courses) (inCourse[c.course_id] ||= []).push(s);
+    for (const c of ids) { const names = roster.students(term, c); if (names.length) inRoster[c] = names; }
+    const same = o => JSON.stringify(Object.keys(o).sort().map(k => [k, o[k]])), left = roster.failNext;
+    return { term, credit_limit, students: students.map(s => ({ student_id: s, completed: SETUP.completed.filter(r => r[0] === s).map(r => r[1]).sort() })), courses: courses.details(ids)[1].courses,
+      course_system: inCourse, roster_system: inRoster, in_step: same(inCourse) === same(inRoster), roster_mode: !left ? 'up' : left <= short_outage ? 'short' : 'down' };
+  }
+  const routes = {
+    'GET /api/state': () => state(),
+    'POST /api/register': ({ student_id: s, course_ids: ids }) => {
+      if (!students.includes(s)) throw new Refused(404, `unknown student ${s}`);
+      const from = bus.log.length, [status, saved] = bus.call('course', 'PUT', `/students/${s}/selections/${term}`, () => courses.saveSelection(s, term, ids));
+      if (status !== 200) throw new Refused(status, saved.error);
+      const result = runProcess(bus, courses, roster, s, term, credit_limit), before = { student_id: s, semester: term, course_ids: saved.course_ids };
+      return { result, calls: bus.log.slice(from), translation: { before, after: toRoster(before) }, state: state() };
+    },
+    'POST /api/roster': ({ mode }) => { const modes = { up: 0, short: short_outage, down: Infinity }; if (!Object.hasOwn(modes, mode)) throw new Refused(400, 'mode must be up, short or down'); roster.failNext = modes[mode]; return state(); },
+    'POST /api/reset': () => { start(); return state(); },
+  };
+  return (method, path, body = {}) => { try { return { status: 200, data: structuredClone(routes[`${method} ${path}`](body)) }; } catch (e) { if (!(e instanceof Refused)) throw e; return { status: e.status, data: { error: e.message } }; } };
+}
+if (typeof module !== 'undefined') module.exports = { makeSite };
+
+const $ = s => document.querySelector(s);
+function h(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v === true) e.setAttribute(k, ''); else if (v !== false && v != null) e.setAttribute(k, v); }
+  e.append(...kids.filter(k => k != null)); return e;
+}
+const local = SETUP && makeSite(SETUP);            // no server behind the page: ask the copy of both systems in systems.js
+let S, last = null, student = 'S1001';
+const cart = {};                                   // what is ticked for each student, kept while you switch between them
+async function api(method, path, body) {
+  if (local) { const { status, data } = local(method, path, body); if (status >= 300) throw new Error(data.error); return data; }
+  let r;
+  try { r = await fetch(path, { method, headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }); }
+  catch { throw new Error("The app has stopped answering. Check that 'python -m lionreg app' is still running."); }
+  const data = await r.json(); if (!r.ok) throw new Error(data.error); return data;
+}
+async function guard(fn) { try { $('#offline').hidden = true; await fn(); } catch (e) { $('#offline').textContent = e.message; $('#offline').hidden = false; } }
+const has = c => (S.course_system[c] || []).includes(student);
+const list = a => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+
+function draw() {
+  const me = S.students.find(s => s.student_id === student), picked = cart[student] ||= new Set();
+  $('#student').replaceChildren(...S.students.map(s => new Option(s.student_id, s.student_id, false, s.student_id === student)));
+  $('#about').textContent = me.completed.length ? `Has completed ${list(me.completed)}.` : "Hasn't completed any courses yet.";
+  $('#courses').replaceChildren(...S.courses.map(c => {
+    const mine = has(c.course_id), miss = c.prerequisites.filter(p => !me.completed.includes(p));
+    const note = mine ? 'Already registered' : miss.length ? `Needs ${list(miss)} first` : c.prerequisites.length ? `Prerequisite done: ${list(c.prerequisites)}` : 'No prerequisites';
+    return h('label', { class: 'course' }, h('input', { type: 'checkbox', checked: mine || picked.has(c.course_id), disabled: mine, onchange: e => { picked[e.target.checked ? 'add' : 'delete'](c.course_id); credits(); } }),
+      h('span', {}, h('b', {}, c.course_id), ` ${c.name}`), h('span', { class: 'seats' }, c.seats_left ? `${c.seats_left} seat${c.seats_left === 1 ? '' : 's'} left` : 'Full'),
+      h('small', { class: !mine && miss.length ? 'miss' : null }, `${note}. ${c.instructor}, ${c.credits} credits.`));
+  }));
+  document.querySelectorAll('[name=mode]').forEach(r => { r.checked = r.value === S.roster_mode; });
+  const table = o => { const k = Object.keys(o).sort(); return k.length ? h('table', {}, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Course'), h('th', { scope: 'col' }, 'Students'))), h('tbody', {}, ...k.map(c => h('tr', {}, h('td', {}, c), h('td', { style: 'white-space:normal' }, o[c].join(', ')))))) : h('p', { class: 'sub' }, 'Empty'); };
+  $('#sys-course').replaceChildren(table(S.course_system)); $('#sys-roster').replaceChildren(table(S.roster_system));
+  $('#step').textContent = S.in_step ? '✓ The two systems agree.' : '✗ The two systems disagree.';
+  credits(); drawMap();
+}
+/** The two systems and what the last registration sent between them. */
+function drawMap() {
+  const count = o => Object.values(o).reduce((t, a) => t + a.length, 0), say = n => `${n} registration${n === 1 ? '' : 's'}`, down = S.roster_mode !== 'up';
+  const tries = last ? last.calls.filter(c => c.to === 'roster') : [], got = tries.length && tries[tries.length - 1].status < 400;
+  $('#n-course').textContent = say(count(S.course_system)); $('#n-roster').textContent = `${down ? 'Down, ' : ''}${say(count(S.roster_system))}`; $('#roster-node').className = 'node' + (down ? ' down' : '');
+  $('#n-bus').textContent = !last ? 'Waiting' : tries.length ? `${tries.length} ${tries.length === 1 ? 'try' : 'tries'}` : 'Nothing sent';
+  $('#l-course').className = 'link' + (last ? ' sent' : ''); $('#l-roster').className = 'link' + (!tries.length ? '' : got ? ' sent' : ' lost');
+  $('#map-say').textContent = last ? `${outcome(last, last.who)}. ${S.in_step ? 'The two systems agree.' : 'The two systems disagree.'}` : 'Nothing has been sent yet.';
+  $('#tries').replaceChildren(...tries.map((c, i) => h('i', { class: c.status < 400 ? 'ok' : null, style: `animation-delay:${i * 0.25}s` }, c.status < 400 ? '✓' : '✗')));
+}
+function credits() {
+  const picked = cart[student], n = S.courses.filter(c => has(c.course_id) || picked.has(c.course_id)).reduce((t, c) => t + c.credits, 0);
+  $('#credits').textContent = `${n} of ${S.credit_limit} credits${n > S.credit_limit ? ', over the limit' : ''}`;
+  $('#go').disabled = !S.courses.some(c => picked.has(c.course_id) && !has(c.course_id));
+}
+
+function explain([name, status, data], calls) {
+  const tries = calls.filter(c => c.to === 'roster').length;
+  switch (name) {
+    case 'get selected courses': return [status === 200, 'Read the courses the student picked', list(data)];
+    case 'get course details': return [status === 200, 'Looked up seats, credits and prerequisites', `${data.length} course${data.length === 1 ? '' : 's'} found`];
+    case 'check credit limit': return [data <= S.credit_limit, 'Checked the credit limit', `${data} of ${S.credit_limit} credits, counting courses already registered`];
+    case 'update course system': return status === 201 ? [true, 'Registered in the course system', data.added.length ? `Added ${list(data.added)}` : 'Nothing new to add'] : [false, 'The course system refused', data.error];
+    case 'update roster system': return status === 201 ? [true, 'Updated the roster', tries > 1 ? `It was down, but the bus got through on try ${tries}` : 'Went through on the first try'] : [false, "Couldn't reach the roster", `The bus tried ${tries} times`];
+    default: return ['undo', 'Undid the registration', data.length ? `Removed ${list(data)} so the two systems still agree` : 'Nothing to remove'];
+  }
+}
+/** The process's reason, in a sentence a visitor can follow. */
+const why = reason => (reason.startsWith('roster update failed') ? "the roster couldn't be updated, so the registration was undone" : reason.split('; ').map(x => x.replace(/^(.*): full$/, '$1 is full').replace(/^(.*): missing prerequisite (.*)$/, (all, c, need) => `${c} needs ${list(need.split(', '))} first`)).join(', and '));
+const outcome = (r, who) => (r.result.ok ? `${who} is registered for ${list(r.result.registered)}` : `${who} wasn't registered: ${why(r.result.reason)}`);
+function showRun(r, who) {
+  const mark = { true: ['✓', 'good'], false: ['✗', 'bad'], undo: ['↺', 'undo'] };
+  $('#run').replaceChildren(h('div', { class: 'verdict ' + (r.result.ok ? 'yes' : 'no') }, outcome(r, who)),
+    h('ol', { class: 'steps' }, ...r.result.steps.map((s, i) => { const [ok, title, more] = explain(s, r.calls), [m, k] = mark[ok]; return h('li', { style: `animation-delay:${i * 0.12}s` }, h('span', { class: 'm ' + k }, m), h('b', {}, title), h('p', {}, more)); })));
+  $('#wire').hidden = false;
+  $('#calls').replaceChildren(h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, ...['System', 'Call', 'Answer'].map(t => h('th', { scope: 'col' }, t)))),
+    h('tbody', {}, ...r.calls.map(c => h('tr', {}, h('td', {}, c.to), h('td', {}, `${c.method} ${decodeURIComponent(c.path)}`), h('td', { class: c.status >= 400 ? 'code5' : null }, String(c.status))))))));
+  $('#before').textContent = JSON.stringify(r.translation.before, null, 2); $('#after').textContent = JSON.stringify(r.translation.after, null, 2);
+}
+$('#student').onchange = e => { student = e.target.value; draw(); };
+async function register(who, ids) { const r = await api('POST', '/api/register', { student_id: who, course_ids: ids }); S = r.state; last = { ...r, who }; if (r.result.ok && cart[who]) cart[who].clear(); showRun(r, who); draw(); }
+$('#form').onsubmit = e => { e.preventDefault(); $('#go').disabled = true; guard(async () => { await register(student, [...cart[student]]); look(); }).then(credits); };
+document.querySelectorAll('[name=mode]').forEach(r => { r.onchange = () => guard(async () => { S = await api('POST', '/api/roster', { mode: r.value }); draw(); }); });
+async function reset() { S = await api('POST', '/api/reset'); last = null; for (const k in cart) delete cart[k]; $('#run').replaceChildren(h('p', { class: 'sub' }, 'Nothing yet. Pick courses and press Register.')); $('#wire').hidden = true; draw(); }
+$('#reset').onclick = () => guard(reset);
+guard(async () => { S = await api('GET', '/api/state'); draw(); });
+
+// The two stories offered at the top of the page. Each starts over first.
+const look = () => { const r = $('#map').getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) $('#map').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+$('#start').onclick = () => guard(async () => { await reset(); student = 'S1001'; S = await api('POST', '/api/roster', { mode: 'down' }); cart[student] = new Set(['SWENG 568', 'SWENG 586']); await register(student, ['SWENG 568', 'SWENG 586']); look(); });
+$('#try-full').onclick = () => guard(async () => { await reset(); for (const s of ['S1001', 'S1002', 'S1003']) { student = s; cart[s] = new Set(['SWENG 568']); await register(s, ['SWENG 568']); } look(); });
+</script><aside class="rp-next" aria-label="Next project"><a href="./quality-decisions.html"><small>Next project</small><b>Quality decision tool →</b>Should the plant go ahead? Move the limits and see if the answer changes.</a></aside></body></html>
