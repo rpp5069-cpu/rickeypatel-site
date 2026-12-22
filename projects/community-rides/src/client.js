@@ -176,4 +176,5 @@ $('#try-twice').onclick = attempt(async () => {
 plans = await api('driver', 'GET', '/plans');
 $('#plan').replaceChildren(...plans.map(p => h('option', { value: p.id }, p.discount ? `${p.name}, ${p.discount * 100}% off` : p.name)));
 await show('driver');
+$('#trip-side').hidden = false;                       // nothing to fill in until the cars are here
 fit(); drawMap();                                    // the layout has settled, so the map can take its real size
