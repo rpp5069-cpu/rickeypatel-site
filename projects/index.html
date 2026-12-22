@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://rickeypatel.com/projects/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css?v=a0deb244">
+<link rel="stylesheet" href="../site.css?v=3dd50a8e">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" sizes="180x180">
 <meta name="description" content="Nineteen projects by Rickey Patel you can use in your browser: simulators, dashboards, security demos and small apps, all on made-up data.">
@@ -63,7 +63,7 @@
 <section class="page-hero" style="border-bottom:1px solid var(--border);">
   <span class="eyebrow">Open one and play with it</span>
   <h1>Projects you can try</h1>
-  <p>Nineteen projects that run right in your browser, with nothing to install and no account. All the data in them is made up.</p>
+  <p>Nineteen projects that run right in your browser, with nothing to install and no account. All the data in them is made up. Each one has a guide at three levels: Beginner, Intermediate and Advanced.</p>
 </section>
 
 <section class="try-section" aria-label="Projects">
@@ -279,7 +279,8 @@
   <div class="footer-copy">© 2026 Rickey Patel · Penn State University · Updated December 2026</div>
 </footer>
 
-<script src="../site.js?v=cad4c8e0"></script>
+<script src="../lang.js?v=37a0b3d5"></script>
+<script src="../site.js?v=c80999d0"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); }, all = function (q) { return [].slice.call(document.querySelectorAll(q)); };
@@ -289,7 +290,8 @@
   function draw() {
     var asked = box.value.trim(), parts = asked.toLowerCase().split(/\s+/).filter(Boolean), n = 0;
     cards.forEach(function (c) {
-      c.hidden = (!!topic && c.dataset.topics.split(' ').indexOf(topic) < 0) || !parts.every(function (w) { return c.words.indexOf(w) >= 0; });
+      var now = parts.length ? c.textContent.toLowerCase() : c.words; // the words as shown, which may be translated
+      c.hidden = (!!topic && c.dataset.topics.split(' ').indexOf(topic) < 0) || !parts.every(function (w) { return c.words.indexOf(w) >= 0 || (now !== c.words && now.indexOf(w) >= 0); });
       if (!c.hidden) n++;
     });
     buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.topic === topic)); });

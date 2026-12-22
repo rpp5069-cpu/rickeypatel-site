@@ -1,14 +1,18 @@
-"""Tag site.css and site.js links with a short hash so browsers fetch a new copy after an edit.
+"""Tag the shared style and script links with a short hash so browsers fetch a new copy after an edit.
 
-Run from the repo root after changing either file: python .github/stamp.py
+Run from the repo root after changing any of them: python .github/stamp.py
 """
 import hashlib
 import re
 from pathlib import Path
 
-for name in ("site.css", "site.js"):
+# the file, and how pages link to it once any leading ./ or ../ is taken off
+SHARED = {"site.css": "site.css", "site.js": "site.js", "lang.js": "lang.js",
+          "projects/kit/learn.css": "kit/learn.css", "projects/kit/learn.js": "kit/learn.js"}
+
+for name, linked in SHARED.items():
     tag = hashlib.sha256(Path(name).read_bytes()).hexdigest()[:8]
-    link = re.compile(r'((?:href|src)="(?:\.\./|/)?' + re.escape(name) + r')(?:\?v=\w+)?"')
+    link = re.compile(r'((?:href|src)="(?:\.{1,2}/)*/?' + re.escape(linked) + r')(?:\?v=\w+)?"')
     for page in Path(".").rglob("*.html"):
         old = page.read_bytes().decode()
         new = link.sub(rf'\1?v={tag}"', old)

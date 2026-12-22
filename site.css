@@ -4336,3 +4336,8 @@ article h3[id] { scroll-margin-top: 90px; }
 .try-card:has(.try-shot) .try-go { font-size: 1rem; }
 @media (max-width: 1000px) { .try-tools { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: no-preference) { .try-shot img { transition: transform .2s; } .try-card a:hover .try-shot img, .try-card a:focus-visible .try-shot img { transform: translateY(-4px); } }
+
+/* ── Translation notice (built by lang.js) ─────────────────────────────── */
+.lang-note { position: fixed; inset-inline: 1rem; bottom: 1rem; z-index: 400; width: fit-content; max-width: min(36rem, calc(100vw - 2rem)); margin-inline: auto; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; padding: .7rem 1.1rem; border-radius: 8px; background: #0a1628; color: #f0ede8; border: 1px solid #c8a96e; font: 500 .95rem/1.4 var(--sans); box-shadow: 0 8px 28px rgba(0,0,0,.35); }
+.lang-note[hidden] { display: none; }
+.lang-note button { min-height: 44px; padding: 0 .9rem; border: 1px solid #c8a96e; border-radius: 6px; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
