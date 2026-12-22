@@ -20,6 +20,7 @@ details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--soft)
 .empty{padding:32px 16px;text-align:center;color:var(--soft)}
 [role=tablist]{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 16px}[role=tab]{border:0;background:none;border-radius:0;padding:9px 14px;color:var(--soft);border-bottom:3px solid transparent}[role=tab][aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}[hidden]{display:none!important}
 .start{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:14px 16px;margin:16px 0}.start p{flex:1 1 300px;margin:0;color:var(--soft)}.start b{display:block;font-size:1.12rem;line-height:1.35;color:var(--ink)}.start button{background:#1b64be;border-color:#1b64be;color:#fff;font-weight:600}
+.shows{margin-top:24px}.shows p{max-width:75ch;margin-top:6px}
 
 .two{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}#qlist{max-height:240px}}
 #qlist{list-style:none;margin:0;padding:6px;max-height:560px;overflow:auto}#qlist button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;font-size:.9rem;line-height:1.35}#qlist button[aria-current=true]{background:var(--page);font-weight:600}
@@ -56,6 +57,7 @@ textarea{width:100%;min-height:170px;font:13.5px/1.5 ui-monospace,Consolas,monos
  <div class="bar-row" style="margin-top:0"><label>Date<input id="f-date" type="date" value="2024-10-03" min="2024-10-01" max="2024-10-31"></label><label>Time<input id="f-time" type="time" value="19:00"></label><label>Party size<input id="f-size" type="number" min="1" max="20" value="4"></label><label>Minutes<input id="f-mins" type="number" min="15" max="240" step="15" value="90"></label></div>
  <p id="f-msg" role="status" class="take"></p><div id="f-out"></div></div></section>
 <div class="acts" style="margin-top:20px"><button id="resetdb" type="button">Reset the database</button><button id="save" type="button">Download the database</button><span class="note" id="dbnote">Changes last until you reload the page.</span></div>
+<section class="card shows"><h2>What this shows</h2><p>A database can do more than store things. This one takes the ingredients out of stock by itself when an order comes in, so nobody has to remember to.</p><p class="note"><b>Behind it:</b> 21 tables, arranged so no fact is stored twice, from my INSC 521 design. The page runs real SQLite, so you can write your own queries.</p></section>
 </div>
 <script>
 // We are modularizing this manually because the current modularize setting in Emscripten has some issues:

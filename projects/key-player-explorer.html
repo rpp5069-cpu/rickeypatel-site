@@ -25,6 +25,9 @@ details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--soft)
 .empty{padding:32px 16px;text-align:center;color:var(--soft)}
 [role=tablist]{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 16px}[role=tab]{border:0;background:none;border-radius:0;padding:9px 14px;color:var(--soft);border-bottom:3px solid transparent}[role=tab][aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}[hidden]{display:none!important}
 .start{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:14px 16px;margin:16px 0}.start p{flex:1 1 300px;margin:0;color:var(--soft)}.start b{display:block;font-size:1.12rem;line-height:1.35;color:var(--ink)}.start button{background:#1b64be;border-color:#1b64be;color:#fff;font-weight:600}
+.shows{margin-top:24px}.shows p{max-width:75ch;margin-top:6px}
+.start .plain{background:none;color:var(--accent);border-color:var(--accent)}.start .pair{display:flex;flex-wrap:wrap;gap:8px}
+.dare{margin:0 0 16px}.dare #dare-now{font-weight:600}.dare.won{background:var(--goodbg);border-color:var(--good)}.dare.won #dare-now{color:var(--good)}
 
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:16px;align-items:start}@media (max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}}
 .side{display:grid;gap:16px}.ways{display:grid;gap:8px;margin:14px 0}.ways button{text-align:left}.ways button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.ways small{display:block;color:var(--soft)}
@@ -39,7 +42,7 @@ td button{padding:3px 10px}
 <div class="wrap">
   <h1>Key player explorer</h1>
   <p class="sub" id="about"></p>
-<div class="start"><p><b>Which three people hold this network together?</b>Click the ones you would remove, then check yourself against the best three.</p><button type="button" id="start">Show the best three</button></div>
+<div class="start"><p><b>Which three people hold this network together?</b>Click the ones you would remove, then check yourself against the best three.</p><div class="pair"><button type="button" id="start">Show the best three</button><button type="button" class="plain" id="try-dare">Take the challenge</button></div></div>
   <div class="kpis" id="kpis" style="margin-top:18px"></div>
   <div class="duo">
     <section class="card">
@@ -50,6 +53,8 @@ td button{padding:3px 10px}
       <p class="note">Click a person to remove them or put them back. A bigger circle means more of the shortest paths between other people run through them.</p>
     </section>
     <div class="side">
+
+<section class="card dare" id="dare"><h2>Challenge: find the best three yourself</h2><p class="take">Click three people in the network. No peeking at the buttons below.</p><p id="dare-now" role="status"></p></section>
       <section class="card">
         <h2>Who to remove</h2>
         <label style="margin-top:10px"><span>How many people: <b id="kv"></b></span><input id="k" type="range" min="1" max="6" step="1"></label>
@@ -63,6 +68,7 @@ td button{padding:3px 10px}
     <details><summary>Show everyone as a table</summary><div class="scroll"><table id="people"></table></div></details>
     <p class="note" style="margin-top:10px">A key player in the data is a lead to check, not proof of what anyone did. The answer is only as good as the records behind the ties.</p>
   </section>
+<section class="card shows"><h2>What this shows</h2><p>The people with the most contacts aren't always the ones holding a network together. Compare the three ways of choosing and see how far apart they land.</p><p class="note"><b>Behind it:</b> A search written in Python and checked on the made-up network against every possible group of up to six people. It's my 2026 rebuild of an INSC-DAAN 846 project I first did in R.</p></section>
 </div>
 <script>const DATA={"names":["Boss1","Boss2","Broker1","Broker2","Broker3","Broker4","Seller01","Seller02","Seller03","Seller04","Seller05","Seller06","Seller07","Seller08","Seller09","Seller10","Seller11","Seller12","Seller13","Seller14","Seller15","Seller16","Seller17","Seller18","Seller19","Seller20","Seller21","Seller22"],"edges":[[0,1],[0,2],[0,3],[0,5],[1,4],[2,3],[2,6],[2,7],[2,8],[3,9],[3,10],[3,11],[4,12],[4,13],[4,14],[5,15],[5,16],[5,17],[7,20],[8,21],[12,18],[12,25],[13,14],[14,24],[15,16],[16,26],[16,27],[18,19],[18,22],[21,23]],"pos":[[0.5694,0.5666],[0.437,0.4706],[0.6253,0.7046],[0.5016,0.6863],[0.2991,0.3862],[0.6982,0.4758],[0.6881,0.7927],[0.5944,0.8611],[0.7794,0.7512],[0.46,0.8201],[0.3764,0.7811],[0.3683,0.6903],[0.2713,0.241],[0.2017,0.4698],[0.1381,0.4116],[0.7777,0.3863],[0.859,0.4361],[0.6739,0.3421],[0.1641,0.1381],[0.0224,0.105],[0.5714,1.0],[0.8895,0.8478],[0.1713,0.0],[0.9846,0.9431],[0.0,0.4644],[0.3523,0.1286],[0.9369,0.3077],[1.0,0.4459]],"about":"28 made-up people in a made-up network. Remove a few and see how far it falls apart. No real case data is on this page."};
 // The same math as netkp/measures.py. tests/test_netkp.py checks that the two agree.
@@ -221,6 +227,7 @@ function draw() {
   $("k").value = k; $("kv").textContent = k;
   for (const b of $("ways").children) b.setAttribute("aria-pressed", b.dataset.way === way);
   $("reset").disabled = !gone.length;
+  if (names.length > 4) challenge(f); else $("dare").hidden = true;
   $("cmpTitle").textContent = `Removing ${k} ${k === 1 ? "person" : "people"}, three ways`;
   const rows = Object.keys(WAYS).map((w) => [WAYS[w][0], Net.fragmentation(g, pick(w, k)), w === way]);
   if (!way && gone.length) rows.push([`Your ${gone.length === 1 ? "pick" : gone.length + " picks"}`, f, true]);
@@ -233,6 +240,13 @@ function draw() {
   });
   $("people").replaceChildren(head, ...rowsT);
 }
+/** Only a group picked by hand counts, so the buttons don't win it for you. */
+function challenge(f) {
+  const n = gone.length, best = Net.fragmentation(g, pick('best', 3)), say = (won, text) => { $("dare").classList.toggle("won", won); $("dare-now").textContent = text; };
+  if (way) return say(false, "That one was picked for you. Put everyone back and choose your own.");
+  if (n !== 3) return say(false, n < 3 ? `${3 - n} more to pick.` : `That's ${n}. Put ${n - 3} back.`);
+  say(f >= best - 1e-9, f >= best - 1e-9 ? `You found it. Your three cut off ${pct(f)} of the pairs, and no three can do better.` : `Your three cut off ${pct(f)} of the pairs. The best three cut off ${pct(best)}.`);
+}
 place(); draw(); addEventListener("resize", place);
 
 // The first step offered at the top of the page.
@@ -240,6 +254,7 @@ place(); draw(); addEventListener("resize", place);
   const by = id => document.getElementById(id);
   const put = (id, v) => { const e = by(id); if (e.type === 'checkbox') e.checked = v; else e.value = v; for (const t of ['input', 'change']) e.dispatchEvent(new Event(t, { bubbles: true })); };
   const look = id => { const r = by(id).getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) by(id).scrollIntoView({ block: r.height > innerHeight ? 'start' : 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  by('try-dare').onclick = () => { look('dare'); };
   by('start').onclick = () => { put('k', 3); document.querySelector('[data-way=best]').click(); look('headline'); };
 }
 </script>

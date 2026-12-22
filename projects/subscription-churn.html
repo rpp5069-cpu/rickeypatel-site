@@ -19,6 +19,7 @@ details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--soft)
 .empty{padding:32px 16px;text-align:center;color:var(--soft)}
 [role=tablist]{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 16px}[role=tab]{border:0;background:none;border-radius:0;padding:9px 14px;color:var(--soft);border-bottom:3px solid transparent}[role=tab][aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}[hidden]{display:none!important}
 .start{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:14px 16px;margin:16px 0}.start p{flex:1 1 300px;margin:0;color:var(--soft)}.start b{display:block;font-size:1.12rem;line-height:1.35;color:var(--ink)}.start button{background:#1b64be;border-color:#1b64be;color:#fff;font-weight:600}
+.shows{margin-top:24px}.shows p{max-width:75ch;margin-top:6px}
 
 .two{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 form{display:grid;gap:12px}form input{width:100%}h2.top{font-size:1.25rem;margin:28px 0 4px}.odds{display:grid;gap:12px;margin-top:12px}
@@ -37,6 +38,7 @@ With no outreach, about $575,040 in yearly revenue leaves every month. A subscri
 <div class="kpi">Leavers caught in the riskiest 10%<b>56%</b></div>
 <div class="kpi">Better than picking at random<b>5.6x</b></div></div>
 <section class="card"><h2>What raises the odds of leaving</h2><p class="take">How much the odds go up for a typical step up (one standard deviation) in each factor.</p><div class="odds"><div><span>Monthly plan</span><i style="width:100%"></i><b>1.87x</b></div><div><span>Battery issue</span><i style="width:76%"></i><b>1.42x</b></div><div><span>Support tickets 90d</span><i style="width:75%"></i><b>1.40x</b></div><div><span>Saw price change</span><i style="width:72%"></i><b>1.35x</b></div><div><span>Region CA</span><i style="width:56%"></i><b>1.06x</b></div><div><span>Region UK</span><i style="width:55%"></i><b>1.03x</b></div></div></section>
+<section class="card shows"><h2>What this shows</h2><p>A good model only pays off if people respond. This one finds 56% of the leavers in the riskiest 10%, but the plan still loses money unless at least 4.7% of them stay.</p><p class="note"><b>Behind it:</b> A logistic regression written out in numpy and tested on subscribers it hadn't seen. My DAAN 897 group proposed a model like this in 2025, and I built it in 2026.</p></section>
 </div><script>const f=document.getElementById('calc'),by=id=>document.getElementById(id);
 function run(){const a={};for(const el of f.elements)if(el.name)a[el.name]=(parseFloat(el.value)||0)/(el.dataset.pct?100:1);
 const ch=a.subscribers*a.monthly_churn,re=a.subscribers*a.share_reached,cr=ch*a.churners_in_reached,sv=cr*a.save_rate,kept=sv*a.annual_price,cost=re*a.cost_per_contact,net=12*(kept-cost);
