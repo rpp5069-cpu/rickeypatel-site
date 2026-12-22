@@ -6,14 +6,14 @@ import hashlib
 import re
 from pathlib import Path
 
-# the file, and how pages link to it once any leading ./ or ../ is taken off
+# the file, and how pages link to it once any leading ./, ../ or projects/ is taken off
 SHARED = {"site.css": "site.css", "site.js": "site.js", "lang.js": "lang.js",
           "projects/kit/learn.css": "kit/learn.css", "projects/kit/learn.js": "kit/learn.js",
           "projects/kit/usd.js": "kit/usd.js"}
 
 for name, linked in SHARED.items():
     tag = hashlib.sha256(Path(name).read_bytes()).hexdigest()[:8]
-    link = re.compile(r'((?:href|src)="(?:\.{1,2}/)*/?' + re.escape(linked) + r')(?:\?v=\w+)?"')
+    link = re.compile(r'((?:href|src)="(?:\.{1,2}/)*/?(?:projects/)?' + re.escape(linked) + r')(?:\?v=\w+)?"')
     for page in Path(".").rglob("*.html"):
         old = page.read_bytes().decode()
         new = link.sub(rf'\1?v={tag}"', old)

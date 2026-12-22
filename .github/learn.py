@@ -13,7 +13,8 @@ PICKER = ('<!-- lang:start --><div class="lang-picker-wrap" id="lang-picker-wrap
           'aria-label="Change language" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLangPicker()">' + GLOBE + '</button></div><!-- lang:end -->')
 
 # Pages with dollar amounts that Google Translate would rewrite. kit/usd.js protects them. The kiosk does it in its own code.
-USD = {"community-rides/", "auto-retail-dashboard.html", "restaurant-database.html", "my-shuttle/"}
+USD = {"community-rides/", "auto-retail-dashboard.html", "restaurant-database.html", "my-shuttle/",
+       "subscription-churn.html"}
 
 
 def items(xs, tag="ul"):

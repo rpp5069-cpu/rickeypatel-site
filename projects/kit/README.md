@@ -19,7 +19,7 @@ Every project page has a guide at three levels, Beginner, Intermediate and Advan
 
 - The words live in `.github/learn_content.py`. `.github/learn.py` writes them into the pages, along with the menu and the script tags. Run it again after changing the words, or after copying in a fresh build of an app, then run `.github/stamp.py`.
 - `learn.js` only shows and hides the guide's text, so changing level never touches the app.
-- `usd.js` keeps Google Translate from rewriting dollar amounts, such as $5.99 into 5,99 €. It's on the pages listed under `USD` in `.github/learn.py`.
+- `usd.js` keeps Google Translate from rewriting dollar amounts, such as $5.99 into 5,99 €. It's on the pages listed under `USD` in `.github/learn.py`, and on the Engineering page and the Colab to GCP note.
 - The language choice is one setting, `rp-lang`, handled by `lang.js` in the site's root. Main pages and apps load the same file.
 - Put `class="notranslate" translate="no"` on anything that has to stay as typed, such as code.
 - Numbers in the guides were read off the apps. If an app's data changes, check them again.
