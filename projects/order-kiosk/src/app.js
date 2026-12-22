@@ -1,5 +1,6 @@
 import { CATEGORIES } from './menu.js';
 import { Cart, checkout, money } from './cart.js';
+import { art, COVER } from './art.js';
 
 const cart = new Cart();
 const app = document.getElementById('app');
@@ -21,19 +22,33 @@ function el(tag, attrs = {}, ...kids) {
   kids.flat().forEach(k => n.append(k));
   return n;
 }
+function drawing(markup, cls) { const n = el('span', { class: cls }); n.innerHTML = markup; return n; }
+const icon = name => drawing(`<svg class="i" aria-hidden="true"><use href="#i-${name}"/></svg>`, 'ic');
+const items = n => `${n} item${n === 1 ? '' : 's'}`;
+const say = text => { const live = document.getElementById('live'); if (live) live.textContent = text; };
+
 function bar(title, back) {
   return el('header', { class: 'bar' },
-    back ? el('button', { class: 'back', onclick: back }, '← Back') : el('span'),
-    el('h1', {}, title),
-    el('button', { class: 'cart-btn', onclick: showCart, 'aria-label': `View cart, ${cart.count} item${cart.count === 1 ? '' : 's'}` }, `Cart (${cart.count})`, cart.count ? el('span', { class: 'sub' }, money(cart.totals().subtotal)) : ''));
+    back ? el('button', { class: 'back', 'data-key': 'back', onclick: back }, icon('arrow-left'), 'Back') : el('span', { class: 'sample' }, 'Practice kiosk'),
+    el('h1', { tabindex: '-1' }, title),
+    el('button', { class: cart.count ? 'cart-btn full' : 'cart-btn', 'data-key': 'cart', onclick: showCart, 'aria-label': `Cart (${cart.count})${cart.count ? ` ${money(cart.totals().subtotal)}` : ''}, view your order` }, icon('shopping-bag'), el('span', {}, `Cart (${cart.count})`), cart.count ? el('span', { class: 'sub' }, money(cart.totals().subtotal)) : ''));
 }
-function render(...nodes) { app.replaceChildren(...nodes); resetIdle(); }
+/** Draws a screen. The same button keeps focus when it's still there; a new screen starts at its title. */
+function render(screen, ...nodes) {
+  const key = document.activeElement?.dataset?.key, same = app.dataset.screen === screen, first = !app.dataset.screen;
+  app.replaceChildren(...nodes); app.dataset.screen = screen; resetIdle();
+  if (first) return;
+  const again = same && key && [...app.querySelectorAll('[data-key]')].find(n => n.dataset.key === key && !n.disabled);
+  (again || app.querySelector('h1')).focus({ preventScroll: true });
+  if (!same && app.getBoundingClientRect().top < 0) app.scrollIntoView();
+}
 
 export function showMenu() {
-  render(bar('What would you like?'),
-    el('div', { class: 'start' }, el('p', {}, el('b', {}, 'Hungry?'), 'Pick a category, tap what you want, then open your cart. Or let the kiosk choose a lunch and a drink. No real order is placed.'),
-      el('button', { id: 'start', onclick: surprise }, 'Surprise me')),
-    el('main', { class: 'grid five' }, CATEGORIES.map(c => el('button', { class: 'tile', onclick: () => showCategory(c) }, c.name))));
+  render('menu', bar('What would you like?'),
+    el('main', { class: 'menu' },
+      el('div', { class: 'grid five' }, CATEGORIES.map(c => el('button', { class: 'tile', 'data-key': c.id, onclick: () => showCategory(c) }, drawing(art(COVER[c.id]), 'pic'), el('span', { class: 'name' }, c.name)))),
+      el('div', { class: 'start' }, el('p', {}, el('b', {}, 'Can\'t decide?'), 'The kiosk can pick a lunch and a drink for you. No real order is placed.'),
+        el('button', { id: 'start', 'data-key': 'start', onclick: surprise }, icon('sparkles'), 'Surprise me'))));
 }
 /** Adds one random lunch and one random drink, then opens the cart. */
 function surprise() {
@@ -43,33 +58,48 @@ function surprise() {
   }
   showCart();
 }
+/** The order so far, beside the menu when the screen is wide enough. */
+function tray() {
+  const t = cart.totals();
+  return el('aside', { class: 'tray', 'aria-label': 'Your order so far' }, el('h2', {}, 'Your order'),
+    cart.count ? el('ul', {}, cart.items().map(it => el('li', {}, el('b', {}, `${it.qty}×`), el('span', {}, it.name), el('span', { class: 'price' }, money(it.lineTotal))))) : el('p', { class: 'soft' }, 'Nothing yet. Tap something to add it.'),
+    cart.count ? el('button', { class: 'pay', 'data-key': 'review', onclick: showCart }, `Review order, ${money(t.subtotal)}`) : '');
+}
 function showCategory(c) {
-  render(bar(c.name, showMenu),
-    el('nav', { class: 'cats', 'aria-label': 'Categories' }, CATEGORIES.map(x => el('button', { 'aria-current': x === c ? 'page' : null, onclick: () => showCategory(x) }, x.name))),
-    el('main', { class: 'grid six' }, c.items.map(it =>
-      el('button', { class: 'tile item', onclick: () => { cart.add(it.id); showCategory(c); } },
-        el('span', { class: 'name' }, it.name), el('span', { class: 'price' }, money(it.price)), el('span', { class: 'add' }, '+ Add')))));
+  const qty = Object.fromEntries(cart.items().map(it => [it.id, it.qty]));
+  render(`category ${c.id}`, bar(c.name, showMenu),
+    el('div', { class: 'browse' },
+      el('nav', { class: 'cats', 'aria-label': 'Categories' }, CATEGORIES.map(x => el('button', { 'aria-current': x === c ? 'page' : null, onclick: () => showCategory(x) }, drawing(art(COVER[x.id]), 'pic'), x.name))),
+      el('main', { class: 'grid six' }, c.items.map(it =>
+        el('button', { class: 'tile item', 'data-key': it.id, onclick: () => { cart.add(it.id); say(`Added ${it.name}. ${items(cart.count)} in your cart, ${money(cart.totals().subtotal)}.`); showCategory(c); } },
+          drawing(art(it.name), 'pic'), el('span', { class: 'name' }, it.name), el('span', { class: 'price' }, money(it.price)), el('span', { class: qty[it.id] ? 'add on' : 'add' }, qty[it.id] ? `${qty[it.id]} in cart` : '+ Add')))),
+      tray()));
+  const rail = app.querySelector('.cats'), here = rail.querySelector('[aria-current]');       // on a phone the categories scroll sideways
+  rail.scrollLeft = here.offsetLeft - rail.offsetLeft - 24;
 }
 function showCart() {
-  const t = cart.totals();
-  const rows = cart.items().map(it => el('li', {},
-    el('span', {}, `${it.qty} × ${it.name}`), el('span', {}, money(it.lineTotal)),
+  const t = cart.totals(), none = cart.count === 0;
+  const rows = cart.items().map(it => el('li', {}, drawing(art(it.name), 'pic'),
+    el('span', { class: 'what' }, el('b', {}, it.name), el('span', { class: 'price' }, money(it.lineTotal))),
     el('span', { class: 'qty' },
-      el('button', { onclick: () => { cart.remove(it.id); showCart(); }, 'aria-label': `One less ${it.name}` }, '−'),
-      el('button', { onclick: () => { cart.add(it.id); showCart(); }, 'aria-label': `One more ${it.name}` }, '+'))));
-  const name = el('input', { id: 'name', placeholder: 'Name for your order (optional)', maxlength: '20' });
-  render(bar('Your order', showMenu),
-    el('main', { class: 'cart' },
-      rows.length ? el('ul', {}, rows) : el('p', {}, 'Your cart is empty.'),
-      el('p', { class: 'sum' }, `Subtotal ${money(t.subtotal)} · Tax ${money(t.tax)} · Total ${money(t.total)}`),
-      name,
-      el('button', { class: 'pay', disabled: cart.count === 0, onclick: () => { if (cart.count) showTicket(checkout(cart, name.value)); } }, 'Place order')));
+      el('button', { 'data-key': `less ${it.id}`, onclick: () => { cart.remove(it.id); say(`${it.name} removed. Total ${money(cart.totals().total)}.`); showCart(); }, 'aria-label': `One less ${it.name}` }, icon('minus')),
+      el('output', {}, String(it.qty)),
+      el('button', { 'data-key': `more ${it.id}`, onclick: () => { cart.add(it.id); say(`${it.name} added. Total ${money(cart.totals().total)}.`); showCart(); }, 'aria-label': `One more ${it.name}` }, icon('plus')))));
+  if (none) return render('cart', bar('Your order', showMenu), el('main', { class: 'cart nothing' }, drawing(art(''), 'pic'), el('h2', {}, 'Your cart is empty'), el('p', { class: 'soft' }, 'Go back to the menu and tap something you like.'), el('button', { class: 'pay', onclick: showMenu }, 'See the menu')));
+  const name = el('input', { id: 'name', maxlength: '20', autocomplete: 'off', value: document.getElementById('name')?.value || '' }), row = (a, b) => el('p', {}, el('span', {}, a), el('span', {}, b));
+  render('cart', bar('Your order', showMenu),
+    el('main', { class: 'cart' }, el('ul', {}, rows),
+      el('div', { class: 'sums' }, row('Subtotal', money(t.subtotal)), row('Tax', money(t.tax)), row('Total', money(t.total)),
+        el('label', { for: 'name' }, 'Name to call out (optional)'), name,
+        el('button', { class: 'pay', onclick: () => { if (cart.count) showTicket(checkout(cart, name.value)); } }, 'Place order'),
+        el('button', { class: 'clear', onclick: () => { cart.clear(); say('Cart emptied.'); showCart(); } }, icon('trash-2'), 'Empty the cart'))));
 }
 function showTicket(o) {
-  render(bar('Thank you!'),
-    el('main', { class: 'ticket' },
-      el('p', { class: 'num' }, `Order #${o.number}`), el('p', {}, `For ${o.name} · ${money(o.total)}`),
-      el('p', {}, 'Please pay at the counter when your number is called.'),
+  render('ticket', bar('Thank you!'),
+    el('main', { class: 'ticket' }, el('div', { class: 'slip' },
+      el('p', { class: 'num' }, `Order #${o.number}`), el('p', {}, `For ${o.name}`),
+      el('ul', {}, o.items.map(it => el('li', {}, el('span', {}, `${it.qty} × ${it.name}`), el('span', {}, money(it.lineTotal))))), el('p', { class: 'total' }, el('span', {}, 'Total with tax'), el('span', {}, money(o.total)))),
+      el('p', {}, 'At a real counter, you\'d pay when your number is called. This one is only practice.'),
       el('button', { class: 'pay', onclick: showMenu }, 'Start a new order')));
 }
 showMenu();

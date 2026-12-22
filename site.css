@@ -4326,3 +4326,13 @@ article h3[id] { scroll-margin-top: 90px; }
   .scf td::before { content: attr(data-l); font-size: .875rem; font-weight: 600; color: var(--gold-text); }
 }
 .made-for { font-size: 1rem; text-transform: none; letter-spacing: 0; color: var(--fg); margin: 1.5rem 0 .2rem; }
+
+/* Project cards: a close-up of the app, framed in that app's own color */
+.try-tools { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 1rem 1.5rem; align-items: end; }
+.try-tools .try-search { margin: 0; max-width: none; }
+.try-shot { display: block; overflow: hidden; background: var(--app); padding: 1rem 1rem 0; border-radius: 9px 9px 0 0; }
+.try-card .try-shot img { border: 0; border-radius: 7px 7px 0 0; box-shadow: 0 0 0 1px rgba(10,22,40,.18), 0 6px 18px rgba(10,22,40,.28); }
+.try-card:has(.try-shot) a { border-radius: 10px; }
+.try-card:has(.try-shot) .try-go { font-size: 1rem; }
+@media (max-width: 1000px) { .try-tools { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: no-preference) { .try-shot img { transition: transform .2s; } .try-card a:hover .try-shot img, .try-card a:focus-visible .try-shot img { transform: translateY(-4px); } }

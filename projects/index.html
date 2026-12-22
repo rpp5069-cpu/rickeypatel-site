@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://rickeypatel.com/projects/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css?v=b42ad69b">
+<link rel="stylesheet" href="../site.css?v=a0deb244">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" sizes="180x180">
 <meta name="description" content="Nineteen projects by Rickey Patel you can use in your browser: simulators, dashboards, security demos and small apps, all on made-up data.">
@@ -67,6 +67,7 @@
 </section>
 
 <section class="try-section" aria-label="Projects">
+  <div class="try-tools">
   <div class="try-search"><label for="try-q">Search projects</label><div class="try-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="try-q" type="search" placeholder="Try python, beds or encryption" autocomplete="off" aria-describedby="try-count"></div></div>
   <div class="try-filters" role="group" aria-label="Show projects about">
     <button type="button" data-topic="" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg>All 19</button>
@@ -76,177 +77,178 @@
     <button type="button" data-topic="data" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-7"/></svg>Data</button>
     <button type="button" data-topic="everyday" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1.5 10h-13zM8 9l3-6M16 9l-3-6"/></svg>Everyday apps</button>
   </div>
+  </div>
   <p class="try-count" id="try-count" role="status"></p>
   <ul class="try-grid">
     <li class="try-card" data-topics="business" data-words="python simulation queue business process bpm insc 526">
       <a href="gym-staffing.html">
-        <img src="../img/projects/gym-staffing.webp" alt="" width="800" height="500" loading="lazy">
+        <span class="try-shot" style="--app:#b8500b"><img src="../img/projects/gym-staffing.webp?v=537044" alt="" width="800" height="500" loading="lazy"></span>
         <h2>Gym staffing simulator</h2>
         <p>Can one person run the front desk of a busy gym? Change the staff and watch the line grow or shrink.</p>
         <ul class="try-tags" aria-label="Topics"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>Business</li></ul>
-        <span class="try-go" aria-hidden="true">Try it →</span>
+        <span class="try-go" aria-hidden="true">Staff the gym →</span>
       </a>
     </li>
     <li class="try-card" data-topics="health security" data-words="python hipaa de-identification healthcare ai fairness bias consent insc 539">
       <a href="privacy-explorer.html">
-        <img src="../img/projects/privacy-explorer.webp" alt="" width="800" height="500" loading="lazy">
+        <span class="try-shot" style="--app:#0f766e"><img src="../img/projects/privacy-explorer.webp?v=dd2ede" alt="" width="800" height="500" loading="lazy"></span>
         <h2>Patient privacy explorer</h2>
         <p>Does removing names keep patients private? Switch each safeguard off and see what leaks.</p>
         <ul class="try-tags" aria-label="Topics"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.6-9-9.3C1.6 7.4 3.6 4.5 6.8 4.500c2.2 0 3.9 1.2 5.2 3 1.3-1.8 3-3 5.2-3 3.2 0 5.2 2.9 3.8 6.200C19 15.4 12 20 12 20z"/><path d="M4 12h4l1.5-3 3 6 1.5-3h6"/></svg>Health</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Security</li></ul>
-        <span class="try-go" aria-hidden="true">Try it →</span>
+        <span class="try-go" aria-hidden="true">Find what leaks →</span>
       </a>
     </li>
     <li class="try-card" data-topics="security" data-words="python cybersecurity hacking login password burp suite insc 561">
       <a href="web-attack-replay.html">
-        <img src="../img/projects/web-attack-replay.webp" alt="" width="800" height="500" loading="lazy">
+        <span class="try-shot" style="--app:#334155"><img src="../img/projects/web-attack-replay.webp?v=e2a5da" alt="" width="800" height="500" loading="lazy"></span>
         <h2>Web attack replay</h2>
         <p>Watch four attacks on a practice shop, step by step, then see the fixes stop them.</p>
         <ul class="try-tags" aria-label="Topics"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Security</li></ul>
-        <span class="try-go" aria-hidden="true">Try it →</span>
+        <span class="try-go" aria-hidden="true">Step through an attack →</span>
       </a>
     </li>
     <li class="try-card" data-topics="security data" data-words="python social network analysis graph trafficking r igraph insc-daan 846">
       <a href="key-player-explorer.html">
-        <img src="../img/projects/key-player-explorer.webp" alt="" width="800" height="500" loading="lazy">
+        <span class="try-shot" style="--app:#7a2e6b"><img src="../img/projects/key-player-explorer.webp?v=2b0ac3" alt="" width="800" height="500" loading="lazy"></span>
         <h2>Key player explorer</h2>
         <p>Which few people hold a network together? Take them out and watch it split apart.</p>
         <ul class="try-tags" aria-label="Topics"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Security</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-7"/></svg>Data</li></ul>
-        <span class="try-go" aria-hidden="true">Try it →</span>
+        <span class="try-go" aria-hidden="true">Break up the network →</span>
       </a>
     </li>
     <li class="try-card" data-topics="business data" data-words="python sql sqlite business intelligence warehouse electric ev carmax insc 831">
       <a href="auto-retail-dashboard.html">
-        <img src="../img/projects/auto-retail-dashboard.webp" alt="" width="800" height="500" loading="lazy">
+        <span class="try-shot" style="--app:#1f5fa8"><img src="../img/projects/auto-retail-dashboard.webp?v=14282d" alt="" width="800" height="500" loading="lazy"></span>
         <h2>Used-car retail dashboard</h2>
         <p>Which cars make money, and which sit on the lot too long? Filter two years of made-up sales.</p>
         <ul class="try-tags" aria-label="Topics"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>Business</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-7"/></svg>Data</li></ul>
-        <span class="try-go" aria-hidden="true">Try it →</span>
+        <span class="try-go" aria-hidden="true">Explore the sales →</span>
       </a>
     </li>
     <li class="try-card" data-topics="security" data-words="java javascript cryptography encryption blowfish signatures keys ist 454">
       <a href="rsa-playground.html">
-        <img src="../img/projects/rsa-playground.webp" alt="" width="800" height="500" loading="lazy">
+        <span class="try-shot" style="--app:#80610f"><img src="../img/projects/rsa-playground.webp?v=17dbad" alt="" width="800" height="500" loading="lazy"></span>
         <h2>RSA playground</h2>
         <p>Make your own keys, send a secret message, then see how a careless one gets cracked.</p>
         <ul class="try-tags" aria-label="Topics"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Security</li></ul>
-        <span class="try-go" aria-hidden="true">Try it →</span>
+        <span class="try-go" aria-hidden="true">Make your keys →</span>
       </a>
     </li>
     <li class="try-card" data-topics="health data" data-words="python icu beds ventilators power bi public health internship ist 495">
       <a href="covid-hospital-dashboard.html">
-        <img src="../img/projects/covid-hospital-dashboard.webp" alt="" width="800" height="500" loading="lazy">
+        <span class="try-shot" style="--app:#0e7490"><img src="../img/projects/covid-hospital-dashboard.webp?v=e018ec" alt="" width="800" height="500" loading="lazy"></span>
         <h2>COVID-19 hospital dashboard</h2>
         <p>Follow open beds, ventilators and tests through spring 2020 at eight made-up hospitals.</p>
         <ul class="try-tags" aria-label="Topics"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.6-9-9.3C1.6 7.4 3.6 4.5 6.8 4.500c2.2 0 3.9 1.2 5.2 3 1.3-1.8 3-3 5.2-3 3.2 0 5.2 2.9 3.8 6.200C19 15.4 12 20 12 20z"/><path d="M4 12h4l1.5-3 3 6 1.5-3h6"/></svg>Health</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-7"/></svg>Data</li></ul>
-        <span class="try-go" aria-hidden="true">Try it →</span>
+        <span class="try-go" aria-hidden="true">Follow the beds →</span>
       </a>
     </li>
     <li class="try-card" data-topics="everyday" data-words="javascript c# wpf food menu cart checkout">
       <a href="order-kiosk/">
-        <img src="../img/projects/order-kiosk.webp" alt="" width="800" height="500" loading="lazy">
+        <span class="try-shot" style="--app:#b3261e"><img src="../img/projects/order-kiosk.webp?v=b20e84" alt="" width="800" height="500" loading="lazy"></span>
         <h2>Touchscreen order kiosk</h2>
         <p>Order lunch the way you would at a convenience store: tap, add to cart, check out.</p>
         <ul class="try-tags" aria-label="Topics"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1.5 10h-13zM8 9l3-6M16 9l-3-6"/></svg>Everyday apps</li></ul>
-        <span class="try-go" aria-hidden="true">Try it →</span>
+        <span class="try-go" aria-hidden="true">Order lunch →</span>
       </a>
     </li>
     <li class="try-card" data-topics="everyday" data-words="javascript node express rest api car sharing rental map driver lender mobile app react native capstone ist 440w">
       <a href="community-rides/">
-        <img src="../img/projects/community-rides.webp" alt="" width="800" height="500" loading="lazy">
+        <span class="try-shot" style="--app:#0b6a58"><img src="../img/projects/community-rides.webp?v=31cbbd" alt="" width="800" height="500" loading="lazy"></span>
         <h2>Community Rides</h2>
         <p>Borrow a car nearby, see the price, then switch sides to the lender or the manager.</p>
         <ul class="try-tags" aria-label="Topics"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1.5 10h-13zM8 9l3-6M16 9l-3-6"/></svg>Everyday apps</li></ul>
-        <span class="try-go" aria-hidden="true">Try it →</span>
+        <span class="try-go" aria-hidden="true">Book a car →</span>
       </a>
     </li>
     <li class="try-card" data-topics="everyday" data-words="javascript node express docker jenkins github actions devops ci cd pipeline tests deploy bus ride fare map ist 412">
       <a href="my-shuttle/">
-        <img src="../img/projects/my-shuttle.webp" alt="" width="800" height="500" loading="lazy">
+        <span class="try-shot" style="--app:#f5b81f"><img src="../img/projects/my-shuttle.webp?v=dbee01" alt="" width="800" height="500" loading="lazy"></span>
         <h2>My Shuttle</h2>
         <p>Push a broken change to a shuttle site and see whether the pipeline stops it before riders notice.</p>
         <ul class="try-tags" aria-label="Topics"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1.5 10h-13zM8 9l3-6M16 9l-3-6"/></svg>Everyday apps</li></ul>
-        <span class="try-go" aria-hidden="true">Try it →</span>
+        <span class="try-go" aria-hidden="true">Push a change →</span>
       </a>
     </li>
     <li class="try-card" data-topics="business data" data-words="sql sqlite database reservations bcnf erd insc 521">
       <a href="restaurant-database.html">
-        <img src="../img/projects/restaurant-database.webp" alt="" width="800" height="500" loading="lazy">
+        <span class="try-shot" style="--app:#9a3412"><img src="../img/projects/restaurant-database.webp?v=079148" alt="" width="800" height="500" loading="lazy"></span>
         <h2>Restaurant database app</h2>
         <p>Run a small restaurant from its database: check sales, place an order, find a free table.</p>
         <ul class="try-tags" aria-label="Topics"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>Business</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-7"/></svg>Data</li></ul>
-        <span class="try-go" aria-hidden="true">Try it →</span>
+        <span class="try-go" aria-hidden="true">Run the restaurant →</span>
       </a>
     </li>
     <li class="try-card" data-topics="business data" data-words="python javascript api rest esb enterprise service bus bpm integration sqlite university students sweng 568">
       <a href="course-registration.html">
-        <img src="../img/projects/course-registration.webp" alt="" width="800" height="500" loading="lazy">
+        <span class="try-shot" style="--app:#3b3f9c"><img src="../img/projects/course-registration.webp?v=b37d6e" alt="" width="800" height="500" loading="lazy"></span>
         <h2>Course registration</h2>
         <p>Register students across two systems, then take one down and watch the process undo itself.</p>
         <ul class="try-tags" aria-label="Topics"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>Business</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-7"/></svg>Data</li></ul>
-        <span class="try-go" aria-hidden="true">Try it →</span>
+        <span class="try-go" aria-hidden="true">Register a student →</span>
       </a>
     </li>
     <li class="try-card" data-topics="business data" data-words="python statistics t-test monte carlo manufacturing engr 897">
       <a href="quality-decisions.html">
-        <img src="../img/projects/quality-decisions.webp" alt="" width="800" height="500" loading="lazy">
+        <span class="try-shot" style="--app:#3f5f7a"><img src="../img/projects/quality-decisions.webp?v=2d5b7e" alt="" width="800" height="500" loading="lazy"></span>
         <h2>Quality decision tool</h2>
         <p>Should the plant go ahead? Move the limits and see if the answer changes.</p>
         <ul class="try-tags" aria-label="Topics"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>Business</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-7"/></svg>Data</li></ul>
-        <span class="try-go" aria-hidden="true">Try it →</span>
+        <span class="try-go" aria-hidden="true">Make the call →</span>
       </a>
     </li>
     <li class="try-card" data-topics="health data" data-words="python epidemiology cancer odds ratio smoking tobacco data visualization daan 871">
       <a href="coffee-tea-dashboard.html">
-        <img src="../img/projects/coffee-tea-dashboard.webp" alt="" width="800" height="500" loading="lazy">
+        <span class="try-shot" style="--app:#6b4226"><img src="../img/projects/coffee-tea-dashboard.webp?v=e34e6e" alt="" width="800" height="500" loading="lazy"></span>
         <h2>Coffee and tea dashboard</h2>
         <p>Is coffee risky, or is it the smoking? See how the numbers move once you account for tobacco.</p>
         <ul class="try-tags" aria-label="Topics"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.6-9-9.3C1.6 7.4 3.6 4.5 6.8 4.500c2.2 0 3.9 1.2 5.2 3 1.3-1.8 3-3 5.2-3 3.2 0 5.2 2.9 3.8 6.200C19 15.4 12 20 12 20z"/><path d="M4 12h4l1.5-3 3 6 1.5-3h6"/></svg>Health</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-7"/></svg>Data</li></ul>
-        <span class="try-go" aria-hidden="true">Try it →</span>
+        <span class="try-go" aria-hidden="true">Check the coffee →</span>
       </a>
     </li>
     <li class="try-card" data-topics="data" data-words="python data mining apriori clustering curriculum courses daan 545">
       <a href="bfa-track-builder.html">
-        <img src="../img/projects/bfa-track-builder.webp" alt="" width="800" height="500" loading="lazy">
+        <span class="try-shot" style="--app:#a62663"><img src="../img/projects/bfa-track-builder.webp?v=a7d8a8" alt="" width="800" height="500" loading="lazy"></span>
         <h2>BFA track builder</h2>
         <p>Group art electives into four tracks and see how well they match what students took.</p>
         <ul class="try-tags" aria-label="Topics"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-7"/></svg>Data</li></ul>
-        <span class="try-go" aria-hidden="true">Try it →</span>
+        <span class="try-go" aria-hidden="true">Build the tracks →</span>
       </a>
     </li>
     <li class="try-card" data-topics="security" data-words="python linux tls hmac aes rabbitmq integrity ist 411">
       <a href="project-diamond.html">
-        <img src="../img/projects/project-diamond.webp" alt="" width="800" height="500" loading="lazy">
+        <span class="try-shot" style="--app:#0369a1"><img src="../img/projects/project-diamond.webp?v=e8a7a7" alt="" width="800" height="500" loading="lazy"></span>
         <h2>Project Diamond relay</h2>
         <p>Send a message through four apps, tamper with it on the way, and see which check catches you.</p>
         <ul class="try-tags" aria-label="Topics"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Security</li></ul>
-        <span class="try-go" aria-hidden="true">Try it →</span>
+        <span class="try-go" aria-hidden="true">Send a message →</span>
       </a>
     </li>
     <li class="try-card" data-topics="business data" data-words="python machine learning model logistic regression retention oura daan 897">
       <a href="subscription-churn.html">
-        <img src="../img/projects/subscription-churn.webp" alt="" width="800" height="500" loading="lazy">
+        <span class="try-shot" style="--app:#5b3fa3"><img src="../img/projects/subscription-churn.webp?v=2d46a7" alt="" width="800" height="500" loading="lazy"></span>
         <h2>Subscription churn model</h2>
         <p>Who is about to cancel, and what is it worth to keep them? Change the numbers and find out.</p>
         <ul class="try-tags" aria-label="Topics"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>Business</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-7"/></svg>Data</li></ul>
-        <span class="try-go" aria-hidden="true">Try it →</span>
+        <span class="try-go" aria-hidden="true">Find who might leave →</span>
       </a>
     </li>
     <li class="try-card" data-topics="everyday" data-words="java javascript csv grocery to-do ist 261">
       <a href="shopping-lists.html">
-        <img src="../img/projects/shopping-lists.webp" alt="" width="800" height="500" loading="lazy">
+        <span class="try-shot" style="--app:#3f7f35"><img src="../img/projects/shopping-lists.webp?v=297366" alt="" width="800" height="500" loading="lazy"></span>
         <h2>Shopping lists</h2>
         <p>Keep a few shopping lists, check things off and move them in or out as a file.</p>
         <ul class="try-tags" aria-label="Topics"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1.5 10h-13zM8 9l3-6M16 9l-3-6"/></svg>Everyday apps</li></ul>
-        <span class="try-go" aria-hidden="true">Try it →</span>
+        <span class="try-go" aria-hidden="true">Start a list →</span>
       </a>
     </li>
     <li class="try-card" data-topics="everyday" data-words="javascript c# wpf validation pet">
       <a href="dog-adoption-form/">
-        <img src="../img/projects/dog-adoption-form.webp" alt="" width="800" height="500" loading="lazy">
+        <span class="try-shot" style="--app:#a8540a"><img src="../img/projects/dog-adoption-form.webp?v=e677cc" alt="" width="800" height="500" loading="lazy"></span>
         <h2>Dog adoption form</h2>
         <p>Fill in an adoption form that checks your answers and saves them in your browser.</p>
         <ul class="try-tags" aria-label="Topics"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1.5 10h-13zM8 9l3-6M16 9l-3-6"/></svg>Everyday apps</li></ul>
-        <span class="try-go" aria-hidden="true">Try it →</span>
+        <span class="try-go" aria-hidden="true">Fill in the form →</span>
       </a>
     </li>
   </ul>
