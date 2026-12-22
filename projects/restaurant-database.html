@@ -489,7 +489,12 @@ function run() {
     const before = db.exec('SELECT total_changes()')[0].values[0][0], t0 = performance.now(), res = db.exec($('#sql').value), ms = performance.now() - t0;
     const changed = db.exec('SELECT total_changes()')[0].values[0][0] - before, n = res.length ? res[res.length - 1].values.length : 0;
     msg.textContent = res.length ? `${n} row${n === 1 ? '' : 's'} in ${ms.toFixed(1)} ms.${n > 200 ? ' Showing the first 200.' : ''}` : changed ? `Done. ${changed} row${changed === 1 ? '' : 's'} changed, counting any changed by triggers.` : 'Done. No rows came back.';
-    if (n) { const r = res[res.length - 1]; out.replaceChildren(table(r.columns, r.values.slice(0, 200))); }
+    if (n) {
+      const r = res[res.length - 1], t = table(r.columns, r.values.slice(0, 200));
+      // Google Translate rewrites some prices, dates and emails and leaves others, so keep any cell with a digit as the database gave it
+      t.querySelectorAll('td').forEach(c => { if (/\d/.test(c.textContent)) { c.translate = false; c.classList.add('notranslate'); } });
+      out.replaceChildren(t);
+    }
   } catch (e) { msg.className = 'err'; msg.textContent = `SQLite says: ${e.message}`; }
 }
 function schema() {
