@@ -21,6 +21,7 @@ details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--soft)
 [role=tablist]{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 16px}[role=tab]{border:0;background:none;border-radius:0;padding:9px 14px;color:var(--soft);border-bottom:3px solid transparent}[role=tab][aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}[hidden]{display:none!important}
 .start{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:14px 16px;margin:16px 0}.start p{flex:1 1 300px;margin:0;color:var(--soft)}.start b{display:block;font-size:1.12rem;line-height:1.35;color:var(--ink)}.start button{background:#1b64be;border-color:#1b64be;color:#fff;font-weight:600}
 .shows{margin-top:24px}.shows p{max-width:75ch;margin-top:6px}
+.share{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:-4px 0 16px;color:var(--soft);font-size:.92rem}.share button{min-height:40px}.share span{flex:1 1 220px}.share span button{margin-left:4px}.share input{display:block;width:100%;margin-top:6px}
 
 .two{display:grid;grid-template-columns:minmax(240px,340px) minmax(0,1fr);gap:16px;align-items:start;margin-top:18px}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
 .controls{display:grid;gap:13px}textarea{width:100%;min-height:210px;font:13px/1.5 ui-monospace,Consolas,monospace;resize:vertical}.err{color:var(--bad);font-size:.88rem}
@@ -92,6 +93,56 @@ function open(key, blob) { const rk = expand(key), nonce = blob.slice(0, 12), ct
 function canon(v) { if (Array.isArray(v)) return `[${v.map(canon).join(', ')}]`; if (v && typeof v === 'object') return `{${Object.keys(v).sort().map(k => `${canon(k)}: ${canon(v[k])}`).join(', ')}}`; return JSON.stringify(v).replace(/[\u007f-\uffff]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')); }
 if (typeof module !== 'undefined') module.exports = { utf8, text, hex, sha256, hmac, seal, open, canon };
 
+/** Adds a "Copy link" button. The link keeps what was changed on this page after the # in its address, so it opens the same way.
+ *  ids: the controls to remember.
+ *  extra: for anything that isn't a control. read() returns it as {name: text}, and write() puts it back, or returns false if it doesn't fit.
+ *         after() runs once everything is back, and leaves is a sentence on what the link leaves out. */
+function shareLink(ids, extra = {}) {
+  const by = id => document.getElementById(id), value = id => (by(id).type === 'checkbox' ? String(+by(id).checked) : by(id).value);
+  const now = () => ({ ...Object.fromEntries(ids.map(id => [id, value(id)])), ...(extra.read ? extra.read() : {}) }), start = now();
+  const button = document.createElement('button'), said = document.createElement('span'), box = document.createElement('div');
+  button.type = 'button'; button.id = 'copy-link'; button.textContent = 'Copy link to this setup'; said.setAttribute('role', 'status'); box.className = 'share'; box.append(button, said);
+  document.querySelector('.start').after(box);
+
+  /** A link can be edited by hand, so nothing goes in that the control itself wouldn't allow. */
+  function fits(e, v) {
+    if (e.type === 'checkbox') return v === '0' || v === '1';
+    if (e.tagName === 'SELECT') return [...e.options].some(o => o.value === v);
+    if (e.type === 'range' || e.type === 'number') return /^-?\d+(\.\d+)?$/.test(v) && (e.min === '' || +v >= +e.min) && (e.max === '' || +v <= +e.max);
+    return e.type === 'time' ? /^([01]\d|2[0-3]):[0-5]\d$/.test(v) : e.type === 'date' ? /^\d{4}-\d\d-\d\d$/.test(v) && !Number.isNaN(Date.parse(v)) && (!e.min || v >= e.min) && (!e.max || v <= e.max) : false;
+  }
+  function put(id, v) {
+    const e = by(id); if (!fits(e, v)) return false;
+    if (e.type === 'checkbox') e.checked = v === '1'; else e.value = v;
+    for (const t of ['input', 'change']) e.dispatchEvent(new Event(t, { bubbles: true }));
+    return true;
+  }
+  const hash = location.hash.slice(1);
+  if (hash.includes('=')) {
+    const asked = Object.fromEntries(new URLSearchParams(hash)), names = Object.keys(asked), mine = names.filter(n => Object.hasOwn(start, n) && !ids.includes(n));
+    let good = ids.filter(id => Object.hasOwn(asked, id) && put(id, asked[id])).length;
+    if (mine.length && extra.write({ ...extra.read(), ...Object.fromEntries(mine.map(n => [n, asked[n]])) }) !== false) good += mine.length;
+    if (good && extra.after) extra.after();
+    const fresh = document.createElement('button'); fresh.type = 'button'; fresh.id = 'start-fresh'; fresh.textContent = 'Start fresh';
+    fresh.onclick = () => { history.replaceState(null, '', location.pathname + location.search); location.reload(); };
+    said.replaceChildren(good === names.length ? 'You opened a shared setup. ' : good ? 'You opened a shared setup, but part of the link didn\'t fit this page. ' : 'That link\'s settings didn\'t fit this page, so this is the usual start. ', ...(good ? [fresh] : []));
+  }
+  addEventListener('hashchange', () => { if (location.hash.includes('=')) location.reload(); });
+
+  button.onclick = async () => {
+    // Controls go in when they've changed. The rest goes in together, since one part can depend on another.
+    const state = now(), touched = Object.keys(state).some(k => state[k] !== start[k]);
+    const changed = Object.keys(state).filter(k => (ids.includes(k) ? state[k] !== start[k] && fits(by(k), state[k]) : touched && (state[k] || start[k])));
+    const link = location.href.split('#')[0] + (changed.length ? '#' + new URLSearchParams(changed.map(k => [k, state[k]])) : '');
+    const note = (changed.length ? 'It opens this page the way you have it now.' : 'You haven\'t changed anything yet, so it opens the usual page.') + (extra.leaves ? ' ' + extra.leaves : '');
+    try { await navigator.clipboard.writeText(link); said.textContent = 'Link copied. ' + note; } catch {
+      const field = document.createElement('input'); field.readOnly = true; field.value = link; field.setAttribute('aria-label', 'Link to this setup');
+      said.replaceChildren('Copy this link. ' + note, field); field.focus(); field.select();
+    }
+  };
+}
+if (typeof module !== 'undefined') module.exports = { shareLink };
+
 const SVG = (t, a, x) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) e.setAttribute(k, a[k]); if (x != null) e.textContent = x; return e; };
 const APPS = [[20, 20, 'App1', 'gets and checks'], [470, 20, 'App2', 'adds a hash'], [470, 250, 'App3', 'checks the hash'], [20, 250, 'App4', 'encrypts']];
 const HOPS = [['M170,50H470', 'TLS socket', 320, 40], ['M545,80V250', 'shared folder', 0, 0], ['M470,280H170', 'remote call', 320, 270], ['M95,250V80', 'message queue', 0, 0]];
@@ -152,4 +203,7 @@ send();   // open with one payload on its way
   const look = id => { const r = by(id).getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) by(id).scrollIntoView({ block: r.height > innerHeight ? 'start' : 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   by('start').onclick = () => { put('where', 'folder'); send(); look('verdict'); };
 }
+
+// "Copy link": what a link to this page remembers.
+shareLink(['where'], { after: send, leaves: 'Any payload you typed stays out of it.' });
 </script><aside class="rp-next" aria-label="Next project"><a href="./subscription-churn.html"><small>Next project</small><b>Subscription churn model →</b>Who is about to cancel, and what is it worth to keep them? Change the numbers and find out.</a></aside></body></html>

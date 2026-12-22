@@ -19,6 +19,7 @@ details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--soft)
 [role=tablist]{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 16px}[role=tab]{border:0;background:none;border-radius:0;padding:9px 14px;color:var(--soft);border-bottom:3px solid transparent}[role=tab][aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}[hidden]{display:none!important}
 .start{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:14px 16px;margin:16px 0}.start p{flex:1 1 300px;margin:0;color:var(--soft)}.start b{display:block;font-size:1.12rem;line-height:1.35;color:var(--ink)}.start button{background:#1b64be;border-color:#1b64be;color:#fff;font-weight:600}
 .shows{margin-top:24px}.shows p{max-width:75ch;margin-top:6px}
+.share{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:-4px 0 16px;color:var(--soft);font-size:.92rem}.share button{min-height:40px}.share span{flex:1 1 220px}.share span button{margin-left:4px}.share input{display:block;width:100%;margin-top:6px}
 
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));gap:16px}figure{margin:0}.chart{height:auto}.ax{font-size:11px}figcaption{margin-top:6px}
 @media(max-width:600px){.ax{font-size:18px}.alt{display:none}}.view{display:none}.view.on{display:block}.pickrow{margin:16px 0 8px}.beds{display:grid;gap:7px;margin:12px 0 4px}.bed{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 9.5em;gap:12px;align-items:center;font-size:.92rem}.bed .track{height:22px;border-radius:4px;background:var(--page);border:1px solid var(--line);overflow:hidden}.bed .track i{display:block;height:100%;background:var(--c1);transition:width .25s}.bed.full .track i{background:var(--bad)}.bed.full b{color:var(--bad)}.bed b{font-weight:600}
@@ -31,4 +32,53 @@ by('bedsay').textContent=(full?full+(full===1?' hospital was':' hospitals were')
 function stop(){clearInterval(timer);timer=0;by('play').textContent='Play the spring'}
 by('when').oninput=()=>{stop();drawBeds()};
 by('play').onclick=()=>{if(timer)return stop();const w=by('when');if(+w.value>=+w.max)w.value=0;by('play').textContent='Pause';timer=setInterval(()=>{w.value=+w.value+1;drawBeds();if(+w.value>=+w.max)stop()},130)};
-drawBeds();const pick=document.getElementById('pick');pick.onchange=()=>{document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+pick.value))};document.getElementById('start').onclick=()=>{pick.value='H01';pick.onchange();const v=document.querySelector('.view.on'),r=v.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)v.scrollIntoView()}</script><aside class="rp-next" aria-label="Next project"><a href="./order-kiosk/"><small>Next project</small><b>Touchscreen order kiosk →</b>Order lunch the way you would at a convenience store: tap, add to cart, check out.</a></aside></body></html>
+drawBeds();const pick=document.getElementById('pick');pick.onchange=()=>{document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+pick.value))};document.getElementById('start').onclick=()=>{pick.value='H01';pick.onchange();const v=document.querySelector('.view.on'),r=v.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)v.scrollIntoView()};/** Adds a "Copy link" button. The link keeps what was changed on this page after the # in its address, so it opens the same way.
+ *  ids: the controls to remember.
+ *  extra: for anything that isn't a control. read() returns it as {name: text}, and write() puts it back, or returns false if it doesn't fit.
+ *         after() runs once everything is back, and leaves is a sentence on what the link leaves out. */
+function shareLink(ids, extra = {}) {
+  const by = id => document.getElementById(id), value = id => (by(id).type === 'checkbox' ? String(+by(id).checked) : by(id).value);
+  const now = () => ({ ...Object.fromEntries(ids.map(id => [id, value(id)])), ...(extra.read ? extra.read() : {}) }), start = now();
+  const button = document.createElement('button'), said = document.createElement('span'), box = document.createElement('div');
+  button.type = 'button'; button.id = 'copy-link'; button.textContent = 'Copy link to this setup'; said.setAttribute('role', 'status'); box.className = 'share'; box.append(button, said);
+  document.querySelector('.start').after(box);
+
+  /** A link can be edited by hand, so nothing goes in that the control itself wouldn't allow. */
+  function fits(e, v) {
+    if (e.type === 'checkbox') return v === '0' || v === '1';
+    if (e.tagName === 'SELECT') return [...e.options].some(o => o.value === v);
+    if (e.type === 'range' || e.type === 'number') return /^-?\d+(\.\d+)?$/.test(v) && (e.min === '' || +v >= +e.min) && (e.max === '' || +v <= +e.max);
+    return e.type === 'time' ? /^([01]\d|2[0-3]):[0-5]\d$/.test(v) : e.type === 'date' ? /^\d{4}-\d\d-\d\d$/.test(v) && !Number.isNaN(Date.parse(v)) && (!e.min || v >= e.min) && (!e.max || v <= e.max) : false;
+  }
+  function put(id, v) {
+    const e = by(id); if (!fits(e, v)) return false;
+    if (e.type === 'checkbox') e.checked = v === '1'; else e.value = v;
+    for (const t of ['input', 'change']) e.dispatchEvent(new Event(t, { bubbles: true }));
+    return true;
+  }
+  const hash = location.hash.slice(1);
+  if (hash.includes('=')) {
+    const asked = Object.fromEntries(new URLSearchParams(hash)), names = Object.keys(asked), mine = names.filter(n => Object.hasOwn(start, n) && !ids.includes(n));
+    let good = ids.filter(id => Object.hasOwn(asked, id) && put(id, asked[id])).length;
+    if (mine.length && extra.write({ ...extra.read(), ...Object.fromEntries(mine.map(n => [n, asked[n]])) }) !== false) good += mine.length;
+    if (good && extra.after) extra.after();
+    const fresh = document.createElement('button'); fresh.type = 'button'; fresh.id = 'start-fresh'; fresh.textContent = 'Start fresh';
+    fresh.onclick = () => { history.replaceState(null, '', location.pathname + location.search); location.reload(); };
+    said.replaceChildren(good === names.length ? 'You opened a shared setup. ' : good ? 'You opened a shared setup, but part of the link didn\'t fit this page. ' : 'That link\'s settings didn\'t fit this page, so this is the usual start. ', ...(good ? [fresh] : []));
+  }
+  addEventListener('hashchange', () => { if (location.hash.includes('=')) location.reload(); });
+
+  button.onclick = async () => {
+    // Controls go in when they've changed. The rest goes in together, since one part can depend on another.
+    const state = now(), touched = Object.keys(state).some(k => state[k] !== start[k]);
+    const changed = Object.keys(state).filter(k => (ids.includes(k) ? state[k] !== start[k] && fits(by(k), state[k]) : touched && (state[k] || start[k])));
+    const link = location.href.split('#')[0] + (changed.length ? '#' + new URLSearchParams(changed.map(k => [k, state[k]])) : '');
+    const note = (changed.length ? 'It opens this page the way you have it now.' : 'You haven\'t changed anything yet, so it opens the usual page.') + (extra.leaves ? ' ' + extra.leaves : '');
+    try { await navigator.clipboard.writeText(link); said.textContent = 'Link copied. ' + note; } catch {
+      const field = document.createElement('input'); field.readOnly = true; field.value = link; field.setAttribute('aria-label', 'Link to this setup');
+      said.replaceChildren('Copy this link. ' + note, field); field.focus(); field.select();
+    }
+  };
+}
+if (typeof module !== 'undefined') module.exports = { shareLink };
+shareLink(['when','pick']);</script><aside class="rp-next" aria-label="Next project"><a href="./order-kiosk/"><small>Next project</small><b>Touchscreen order kiosk →</b>Order lunch the way you would at a convenience store: tap, add to cart, check out.</a></aside></body></html>

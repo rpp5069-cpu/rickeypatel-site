@@ -21,6 +21,7 @@ details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--soft)
 [role=tablist]{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 16px}[role=tab]{border:0;background:none;border-radius:0;padding:9px 14px;color:var(--soft);border-bottom:3px solid transparent}[role=tab][aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}[hidden]{display:none!important}
 .start{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:14px 16px;margin:16px 0}.start p{flex:1 1 300px;margin:0;color:var(--soft)}.start b{display:block;font-size:1.12rem;line-height:1.35;color:var(--ink)}.start button{background:#1b64be;border-color:#1b64be;color:#fff;font-weight:600}
 .shows{margin-top:24px}.shows p{max-width:75ch;margin-top:6px}
+.share{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:-4px 0 16px;color:var(--soft);font-size:.92rem}.share button{min-height:40px}.share span{flex:1 1 220px}.share span button{margin-left:4px}.share input{display:block;width:100%;margin-top:6px}
 
 .two{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}#qlist{max-height:240px}}
 #qlist{list-style:none;margin:0;padding:6px;max-height:560px;overflow:auto}#qlist button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;font-size:.9rem;line-height:1.35}#qlist button[aria-current=true]{background:var(--page);font-weight:600}
@@ -399,6 +400,56 @@ function barChart(el, groups, series, fmt, opts = {}) {
 const css = v => `var(--${v})`;
 let resizeT; const onResize = fn => addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(fn, 120); });
 
+/** Adds a "Copy link" button. The link keeps what was changed on this page after the # in its address, so it opens the same way.
+ *  ids: the controls to remember.
+ *  extra: for anything that isn't a control. read() returns it as {name: text}, and write() puts it back, or returns false if it doesn't fit.
+ *         after() runs once everything is back, and leaves is a sentence on what the link leaves out. */
+function shareLink(ids, extra = {}) {
+  const by = id => document.getElementById(id), value = id => (by(id).type === 'checkbox' ? String(+by(id).checked) : by(id).value);
+  const now = () => ({ ...Object.fromEntries(ids.map(id => [id, value(id)])), ...(extra.read ? extra.read() : {}) }), start = now();
+  const button = document.createElement('button'), said = document.createElement('span'), box = document.createElement('div');
+  button.type = 'button'; button.id = 'copy-link'; button.textContent = 'Copy link to this setup'; said.setAttribute('role', 'status'); box.className = 'share'; box.append(button, said);
+  document.querySelector('.start').after(box);
+
+  /** A link can be edited by hand, so nothing goes in that the control itself wouldn't allow. */
+  function fits(e, v) {
+    if (e.type === 'checkbox') return v === '0' || v === '1';
+    if (e.tagName === 'SELECT') return [...e.options].some(o => o.value === v);
+    if (e.type === 'range' || e.type === 'number') return /^-?\d+(\.\d+)?$/.test(v) && (e.min === '' || +v >= +e.min) && (e.max === '' || +v <= +e.max);
+    return e.type === 'time' ? /^([01]\d|2[0-3]):[0-5]\d$/.test(v) : e.type === 'date' ? /^\d{4}-\d\d-\d\d$/.test(v) && !Number.isNaN(Date.parse(v)) && (!e.min || v >= e.min) && (!e.max || v <= e.max) : false;
+  }
+  function put(id, v) {
+    const e = by(id); if (!fits(e, v)) return false;
+    if (e.type === 'checkbox') e.checked = v === '1'; else e.value = v;
+    for (const t of ['input', 'change']) e.dispatchEvent(new Event(t, { bubbles: true }));
+    return true;
+  }
+  const hash = location.hash.slice(1);
+  if (hash.includes('=')) {
+    const asked = Object.fromEntries(new URLSearchParams(hash)), names = Object.keys(asked), mine = names.filter(n => Object.hasOwn(start, n) && !ids.includes(n));
+    let good = ids.filter(id => Object.hasOwn(asked, id) && put(id, asked[id])).length;
+    if (mine.length && extra.write({ ...extra.read(), ...Object.fromEntries(mine.map(n => [n, asked[n]])) }) !== false) good += mine.length;
+    if (good && extra.after) extra.after();
+    const fresh = document.createElement('button'); fresh.type = 'button'; fresh.id = 'start-fresh'; fresh.textContent = 'Start fresh';
+    fresh.onclick = () => { history.replaceState(null, '', location.pathname + location.search); location.reload(); };
+    said.replaceChildren(good === names.length ? 'You opened a shared setup. ' : good ? 'You opened a shared setup, but part of the link didn\'t fit this page. ' : 'That link\'s settings didn\'t fit this page, so this is the usual start. ', ...(good ? [fresh] : []));
+  }
+  addEventListener('hashchange', () => { if (location.hash.includes('=')) location.reload(); });
+
+  button.onclick = async () => {
+    // Controls go in when they've changed. The rest goes in together, since one part can depend on another.
+    const state = now(), touched = Object.keys(state).some(k => state[k] !== start[k]);
+    const changed = Object.keys(state).filter(k => (ids.includes(k) ? state[k] !== start[k] && fits(by(k), state[k]) : touched && (state[k] || start[k])));
+    const link = location.href.split('#')[0] + (changed.length ? '#' + new URLSearchParams(changed.map(k => [k, state[k]])) : '');
+    const note = (changed.length ? 'It opens this page the way you have it now.' : 'You haven\'t changed anything yet, so it opens the usual page.') + (extra.leaves ? ' ' + extra.leaves : '');
+    try { await navigator.clipboard.writeText(link); said.textContent = 'Link copied. ' + note; } catch {
+      const field = document.createElement('input'); field.readOnly = true; field.value = link; field.setAttribute('aria-label', 'Link to this setup');
+      said.replaceChildren('Copy this link. ' + note, field); field.focus(); field.select();
+    }
+  };
+}
+if (typeof module !== 'undefined') module.exports = { shareLink };
+
 const bytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
 const usd = v => '$' + Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), day = d => new Date(d + 'T12:00').toLocaleString('en-US', { month: 'short', day: 'numeric' });
 const say = (id, ...parts) => $('#' + id).replaceChildren(...parts.map(p => (Array.isArray(p) ? h('b', {}, p[0]) : p)));
@@ -541,7 +592,7 @@ $('#save').onclick = () => { if (!SQL) return; const a = h('a', { href: URL.crea
 initSqlJs({ wasmBinary: bytes(WASM64) }).then(S => {
   SQL = S; openDb(); $('#loading').hidden = true;
   $('#qlist').replaceChildren(...[...QUERIES, null].map(q => h('li', {}, h('button', { type: 'button', 'data-q': q ? q.id : 'own', onclick: () => pickQuery(q) }, q ? `${q.id}. ${q.about}` : 'Write your own'))));
-  pickQuery(QUERIES[0]); show(0); onResize(() => { if (open === 0) draw(); });
+  pickQuery(QUERIES[0]); show(0); onResize(() => { if (open === 0) draw(); }); share();
 }).catch(e => { $('#loading').textContent = `The database couldn't start in this browser: ${e.message}`; });
 
 // The first step offered at the top of the page.
@@ -551,5 +602,14 @@ initSqlJs({ wasmBinary: bytes(WASM64) }).then(S => {
   const look = id => { const r = by(id).getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) by(id).scrollIntoView({ block: r.height > innerHeight ? 'start' : 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   by('try-table').onclick = () => { if (!by('loading').hidden) return; by('tab-4').click(); look('f-msg'); };
   by('start').onclick = () => { if (by('loading') && !by('loading').hidden) return; by('tab-3').click(); look('order'); };
+}
+
+// "Copy link": what a link to this page remembers.
+function share() {
+  shareLink(['f-date', 'f-time', 'f-size', 'f-mins'], { read: () => ({ tab: String(open + 1), query: current ? current.id : '', table: seatOn ? String(seatOn) : '' }), leaves: 'Orders, bookings and any SQL you typed stay out of it.', write: v => {
+    const q = QUERIES.find(x => x.id === v.query), seat = v.table && rows('SELECT table_id FROM dining_table WHERE table_id = ?', [v.table])[0];
+    if (!/^[1-4]$/.test(v.tab) || (v.query && !q) || (v.table && !seat)) return false;
+    if (q && q !== current) pickQuery(q); seatOn = seat ? seat.table_id : null; show(v.tab - 1);
+  } });
 }
 </script><aside class="rp-next" aria-label="Next project"><a href="./quality-decisions.html"><small>Next project</small><b>Quality decision tool →</b>Should the plant go ahead? Move the limits and see if the answer changes.</a></aside></body></html>

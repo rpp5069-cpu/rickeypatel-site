@@ -28,6 +28,7 @@ details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--soft)
 .shows{margin-top:24px}.shows p{max-width:75ch;margin-top:6px}
 .start .plain{background:none;color:var(--accent);border-color:var(--accent)}.start .pair{display:flex;flex-wrap:wrap;gap:8px}
 .dare{margin:0 0 16px}.dare #dare-now{font-weight:600}.dare.won{background:var(--goodbg);border-color:var(--good)}.dare.won #dare-now{color:var(--good)}
+.share{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:-4px 0 16px;color:var(--soft);font-size:.92rem}.share button{min-height:40px}.share span{flex:1 1 220px}.share span button{margin-left:4px}.share input{display:block;width:100%;margin-top:6px}
 
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:16px;align-items:start}@media (max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}}
 .side{display:grid;gap:16px}.ways{display:grid;gap:8px;margin:14px 0}.ways button{text-align:left}.ways button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.ways small{display:block;color:var(--soft)}
@@ -157,6 +158,56 @@ const Net = (() => {
 })();
 if (typeof module !== "undefined") module.exports = Net;
 
+/** Adds a "Copy link" button. The link keeps what was changed on this page after the # in its address, so it opens the same way.
+ *  ids: the controls to remember.
+ *  extra: for anything that isn't a control. read() returns it as {name: text}, and write() puts it back, or returns false if it doesn't fit.
+ *         after() runs once everything is back, and leaves is a sentence on what the link leaves out. */
+function shareLink(ids, extra = {}) {
+  const by = id => document.getElementById(id), value = id => (by(id).type === 'checkbox' ? String(+by(id).checked) : by(id).value);
+  const now = () => ({ ...Object.fromEntries(ids.map(id => [id, value(id)])), ...(extra.read ? extra.read() : {}) }), start = now();
+  const button = document.createElement('button'), said = document.createElement('span'), box = document.createElement('div');
+  button.type = 'button'; button.id = 'copy-link'; button.textContent = 'Copy link to this setup'; said.setAttribute('role', 'status'); box.className = 'share'; box.append(button, said);
+  document.querySelector('.start').after(box);
+
+  /** A link can be edited by hand, so nothing goes in that the control itself wouldn't allow. */
+  function fits(e, v) {
+    if (e.type === 'checkbox') return v === '0' || v === '1';
+    if (e.tagName === 'SELECT') return [...e.options].some(o => o.value === v);
+    if (e.type === 'range' || e.type === 'number') return /^-?\d+(\.\d+)?$/.test(v) && (e.min === '' || +v >= +e.min) && (e.max === '' || +v <= +e.max);
+    return e.type === 'time' ? /^([01]\d|2[0-3]):[0-5]\d$/.test(v) : e.type === 'date' ? /^\d{4}-\d\d-\d\d$/.test(v) && !Number.isNaN(Date.parse(v)) && (!e.min || v >= e.min) && (!e.max || v <= e.max) : false;
+  }
+  function put(id, v) {
+    const e = by(id); if (!fits(e, v)) return false;
+    if (e.type === 'checkbox') e.checked = v === '1'; else e.value = v;
+    for (const t of ['input', 'change']) e.dispatchEvent(new Event(t, { bubbles: true }));
+    return true;
+  }
+  const hash = location.hash.slice(1);
+  if (hash.includes('=')) {
+    const asked = Object.fromEntries(new URLSearchParams(hash)), names = Object.keys(asked), mine = names.filter(n => Object.hasOwn(start, n) && !ids.includes(n));
+    let good = ids.filter(id => Object.hasOwn(asked, id) && put(id, asked[id])).length;
+    if (mine.length && extra.write({ ...extra.read(), ...Object.fromEntries(mine.map(n => [n, asked[n]])) }) !== false) good += mine.length;
+    if (good && extra.after) extra.after();
+    const fresh = document.createElement('button'); fresh.type = 'button'; fresh.id = 'start-fresh'; fresh.textContent = 'Start fresh';
+    fresh.onclick = () => { history.replaceState(null, '', location.pathname + location.search); location.reload(); };
+    said.replaceChildren(good === names.length ? 'You opened a shared setup. ' : good ? 'You opened a shared setup, but part of the link didn\'t fit this page. ' : 'That link\'s settings didn\'t fit this page, so this is the usual start. ', ...(good ? [fresh] : []));
+  }
+  addEventListener('hashchange', () => { if (location.hash.includes('=')) location.reload(); });
+
+  button.onclick = async () => {
+    // Controls go in when they've changed. The rest goes in together, since one part can depend on another.
+    const state = now(), touched = Object.keys(state).some(k => state[k] !== start[k]);
+    const changed = Object.keys(state).filter(k => (ids.includes(k) ? state[k] !== start[k] && fits(by(k), state[k]) : touched && (state[k] || start[k])));
+    const link = location.href.split('#')[0] + (changed.length ? '#' + new URLSearchParams(changed.map(k => [k, state[k]])) : '');
+    const note = (changed.length ? 'It opens this page the way you have it now.' : 'You haven\'t changed anything yet, so it opens the usual page.') + (extra.leaves ? ' ' + extra.leaves : '');
+    try { await navigator.clipboard.writeText(link); said.textContent = 'Link copied. ' + note; } catch {
+      const field = document.createElement('input'); field.readOnly = true; field.value = link; field.setAttribute('aria-label', 'Link to this setup');
+      said.replaceChildren('Copy this link. ' + note, field); field.focus(); field.select();
+    }
+  };
+}
+if (typeof module !== 'undefined') module.exports = { shareLink };
+
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const svgEl = (tag, attrs = {}) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const a in attrs) e.setAttribute(a, attrs[a]); return e; };
@@ -257,6 +308,13 @@ place(); draw(); addEventListener("resize", place);
   by('try-dare').onclick = () => { look('dare'); };
   by('start').onclick = () => { put('k', 3); document.querySelector('[data-way=best]').click(); look('headline'); };
 }
+
+// "Copy link": what a link to this page remembers.
+shareLink([], { read: () => ({ size: String(k), way: way || "", out: way ? "" : gone.join(".") }), write: (v) => {
+  const out = v.out ? v.out.split(".").map(Number) : [];
+  if (!/^\d+$/.test(v.size) || +v.size < +$("k").min || +v.size > +$("k").max || (v.way && !Object.hasOwn(WAYS, v.way)) || out.some((i) => !names[i]) || new Set(out).size < out.length) return false;
+  k = +v.size; way = v.way || null; gone = way ? [...pick(way, k)] : out; draw();
+} });
 </script>
 <aside class="rp-next" aria-label="Next project"><a href="./auto-retail-dashboard.html"><small>Next project</small><b>Used-car retail dashboard →</b>Which cars make money, and which sit on the lot too long? Filter two years of made-up sales.</a></aside></body>
 </html>

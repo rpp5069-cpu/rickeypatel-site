@@ -20,6 +20,7 @@ details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--soft)
 [role=tablist]{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 16px}[role=tab]{border:0;background:none;border-radius:0;padding:9px 14px;color:var(--soft);border-bottom:3px solid transparent}[role=tab][aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}[hidden]{display:none!important}
 .start{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:14px 16px;margin:16px 0}.start p{flex:1 1 300px;margin:0;color:var(--soft)}.start b{display:block;font-size:1.12rem;line-height:1.35;color:var(--ink)}.start button{background:#1b64be;border-color:#1b64be;color:#fff;font-weight:600}
 .shows{margin-top:24px}.shows p{max-width:75ch;margin-top:6px}
+.share{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:-4px 0 16px;color:var(--soft);font-size:.92rem}.share button{min-height:40px}.share span{flex:1 1 220px}.share span button{margin-left:4px}.share input{display:block;width:100%;margin-top:6px}
 
 .two{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 .plot{width:100%;height:auto;margin:8px 0 2px}.plot text{font-size:12.5px;fill:var(--ink)}.plot .soft{fill:var(--soft)}.plot .zero{stroke:var(--soft);stroke-dasharray:4 4}.plot .net{stroke:var(--c1);stroke-width:3;fill:none}.plot .even{fill:var(--surface);stroke:var(--ink);stroke-width:3}.plot .you{fill:var(--c1);stroke:var(--surface);stroke-width:2}form{display:grid;gap:12px}form input{width:100%}h2.top{font-size:1.25rem;margin:28px 0 4px}.odds{display:grid;gap:12px;margin-top:12px}
@@ -55,4 +56,54 @@ const anchor=x=>x>W-90?'end':x<90?'start':'middle',t=(x,y,s,c)=>`<text x="${x}" 
 S.innerHTML=`<line class="zero" x1="${L}" x2="${R}" y1="${Y(0)}" y2="${Y(0)}"/>`+t(R,Y(0)+(Y(0)>B-16?-7:16),'$0','soft')+`<path class="net" d="M${X(0)},${Y(net(0))}L${X(x1)},${Y(net(x1))}"/>`+(even<=x1?`<circle class="even" cx="${X(even)}" cy="${Y(0)}" r="6"/>`+t(X(even),Y(0)-13,'Break even, '+p(even)):'')+`<circle class="you" cx="${X(you)}" cy="${Y(net(you))}" r="8"/>`+(Math.abs(X(you)-X(even))>110||even>x1?t(X(you),Math.max(16,Y(net(you))-14),'Your plan, '+p(a.save_rate)):t(X(you),Math.min(B+4,Y(net(you))+24),'Your plan, '+p(a.save_rate)))+t(L,H-8,'0% stay','soft')+t(R,H-8,p(x1)+' stay','soft');
 by('evensay').textContent=even<=1?'At least '+p(even)+' of the leavers you contact have to stay. Your plan assumes '+p(a.save_rate)+'.':'Even if every leaver you contact stayed, this plan would lose money.'}
 f.addEventListener('input',run);addEventListener('resize',run);f.addEventListener('submit',e=>e.preventDefault());run();
-by('start').onclick=()=>{by('save_rate').value=4;run();const r=by('verdict').getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)by('verdict').scrollIntoView({block:'center'})};</script><aside class="rp-next" aria-label="Next project"><a href="./shopping-lists.html"><small>Next project</small><b>Shopping lists →</b>Keep a few shopping lists, check things off and move them in or out as a file.</a></aside></body></html>
+by('start').onclick=()=>{by('save_rate').value=4;run();const r=by('verdict').getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)by('verdict').scrollIntoView({block:'center'})};
+/** Adds a "Copy link" button. The link keeps what was changed on this page after the # in its address, so it opens the same way.
+ *  ids: the controls to remember.
+ *  extra: for anything that isn't a control. read() returns it as {name: text}, and write() puts it back, or returns false if it doesn't fit.
+ *         after() runs once everything is back, and leaves is a sentence on what the link leaves out. */
+function shareLink(ids, extra = {}) {
+  const by = id => document.getElementById(id), value = id => (by(id).type === 'checkbox' ? String(+by(id).checked) : by(id).value);
+  const now = () => ({ ...Object.fromEntries(ids.map(id => [id, value(id)])), ...(extra.read ? extra.read() : {}) }), start = now();
+  const button = document.createElement('button'), said = document.createElement('span'), box = document.createElement('div');
+  button.type = 'button'; button.id = 'copy-link'; button.textContent = 'Copy link to this setup'; said.setAttribute('role', 'status'); box.className = 'share'; box.append(button, said);
+  document.querySelector('.start').after(box);
+
+  /** A link can be edited by hand, so nothing goes in that the control itself wouldn't allow. */
+  function fits(e, v) {
+    if (e.type === 'checkbox') return v === '0' || v === '1';
+    if (e.tagName === 'SELECT') return [...e.options].some(o => o.value === v);
+    if (e.type === 'range' || e.type === 'number') return /^-?\d+(\.\d+)?$/.test(v) && (e.min === '' || +v >= +e.min) && (e.max === '' || +v <= +e.max);
+    return e.type === 'time' ? /^([01]\d|2[0-3]):[0-5]\d$/.test(v) : e.type === 'date' ? /^\d{4}-\d\d-\d\d$/.test(v) && !Number.isNaN(Date.parse(v)) && (!e.min || v >= e.min) && (!e.max || v <= e.max) : false;
+  }
+  function put(id, v) {
+    const e = by(id); if (!fits(e, v)) return false;
+    if (e.type === 'checkbox') e.checked = v === '1'; else e.value = v;
+    for (const t of ['input', 'change']) e.dispatchEvent(new Event(t, { bubbles: true }));
+    return true;
+  }
+  const hash = location.hash.slice(1);
+  if (hash.includes('=')) {
+    const asked = Object.fromEntries(new URLSearchParams(hash)), names = Object.keys(asked), mine = names.filter(n => Object.hasOwn(start, n) && !ids.includes(n));
+    let good = ids.filter(id => Object.hasOwn(asked, id) && put(id, asked[id])).length;
+    if (mine.length && extra.write({ ...extra.read(), ...Object.fromEntries(mine.map(n => [n, asked[n]])) }) !== false) good += mine.length;
+    if (good && extra.after) extra.after();
+    const fresh = document.createElement('button'); fresh.type = 'button'; fresh.id = 'start-fresh'; fresh.textContent = 'Start fresh';
+    fresh.onclick = () => { history.replaceState(null, '', location.pathname + location.search); location.reload(); };
+    said.replaceChildren(good === names.length ? 'You opened a shared setup. ' : good ? 'You opened a shared setup, but part of the link didn\'t fit this page. ' : 'That link\'s settings didn\'t fit this page, so this is the usual start. ', ...(good ? [fresh] : []));
+  }
+  addEventListener('hashchange', () => { if (location.hash.includes('=')) location.reload(); });
+
+  button.onclick = async () => {
+    // Controls go in when they've changed. The rest goes in together, since one part can depend on another.
+    const state = now(), touched = Object.keys(state).some(k => state[k] !== start[k]);
+    const changed = Object.keys(state).filter(k => (ids.includes(k) ? state[k] !== start[k] && fits(by(k), state[k]) : touched && (state[k] || start[k])));
+    const link = location.href.split('#')[0] + (changed.length ? '#' + new URLSearchParams(changed.map(k => [k, state[k]])) : '');
+    const note = (changed.length ? 'It opens this page the way you have it now.' : 'You haven\'t changed anything yet, so it opens the usual page.') + (extra.leaves ? ' ' + extra.leaves : '');
+    try { await navigator.clipboard.writeText(link); said.textContent = 'Link copied. ' + note; } catch {
+      const field = document.createElement('input'); field.readOnly = true; field.value = link; field.setAttribute('aria-label', 'Link to this setup');
+      said.replaceChildren('Copy this link. ' + note, field); field.focus(); field.select();
+    }
+  };
+}
+if (typeof module !== 'undefined') module.exports = { shareLink };
+shareLink([...f.elements].filter(e=>e.name).map(e=>e.id));</script><aside class="rp-next" aria-label="Next project"><a href="./shopping-lists.html"><small>Next project</small><b>Shopping lists →</b>Keep a few shopping lists, check things off and move them in or out as a file.</a></aside></body></html>
