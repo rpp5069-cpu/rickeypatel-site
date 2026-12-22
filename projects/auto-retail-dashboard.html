@@ -21,7 +21,9 @@ details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--soft)
 [role=tablist]{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 16px}[role=tab]{border:0;background:none;border-radius:0;padding:9px 14px;color:var(--soft);border-bottom:3px solid transparent}[role=tab][aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}[hidden]{display:none!important}
 .start{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:14px 16px;margin:16px 0}.start p{flex:1 1 300px;margin:0;color:var(--soft)}.start b{display:block;font-size:1.12rem;line-height:1.35;color:var(--ink)}.start button{background:#1b64be;border-color:#1b64be;color:#fff;font-weight:600}
 .shows{margin-top:24px}.shows p{max-width:75ch;margin-top:6px}
-</style></head>
+
+.both{display:grid;gap:6px;margin:12px 0 8px}.both .head,.both button{display:grid;grid-template-columns:minmax(0,1fr) 7.5em minmax(0,1fr);gap:12px;align-items:center;width:100%}.both .head{font-size:.86rem;color:var(--soft)}.both .head span:first-child,.both .l{text-align:right}.both button{padding:6px 10px;background:none}.both button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.both .n{text-align:center;font-weight:600}
+.both .bar{display:flex;align-items:center;gap:8px;font-size:.88rem;white-space:nowrap}.both .l{flex-direction:row-reverse}.both i{height:18px;background:var(--c1);border-radius:3px;min-width:2px;transition:width .3s}.both .r i{background:var(--c2)}.both button.dim{opacity:.55}@media(max-width:560px){.both .head,.both button{grid-template-columns:minmax(0,1fr) 5em minmax(0,1fr);gap:6px;padding-inline:4px}.both .bar{flex-direction:column;align-items:flex-start;gap:2px}.both .l{align-items:flex-end}}</style></head>
 <body><style>.rp-back,.rp-next{font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0A1628;color:#F0EDE8}.rp-back{display:flex;flex-wrap:wrap;gap:4px 24px;padding:6px 20px}.rp-back a,.rp-next a{color:#F0EDE8;text-decoration:none}.rp-back a{padding:5px 0}.rp-back a:last-child{margin-left:auto}.rp-back a:hover,.rp-next a:hover b{text-decoration:underline}.rp-back a:focus-visible,.rp-next a:focus-visible{outline:2px solid #C8A96E;outline-offset:2px}.rp-next{padding:22px 20px;margin-top:32px}.rp-next a{display:block;max-width:640px;margin:0 auto}.rp-next small{display:block;color:#C8A96E;font-size:13px}.rp-next b{display:block;font-size:18px;margin:2px 0}@media(max-width:480px){.rp-back{gap:2px 16px;padding:6px 16px}.rp-back .rp-story{order:3;flex-basis:100%}}</style><nav class="rp-back" aria-label="Projects"><a href="./">← All projects</a><a class="rp-story" href="../pipelines.html#carmax-tech">About this project</a><a href="./rsa-playground.html">Next project →</a></nav><div class="wrap">
 <h1>Used-car retail dashboard</h1>
 <p class="sub">Two years of made-up sales across 24 stores. Not any company's results.</p>
@@ -34,6 +36,7 @@ details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--soft)
 <div class="kpis" id="kpis" aria-live="polite"></div>
 <p class="empty card" id="empty" hidden>No sales match these filters. Try a wider date range.</p>
 <div class="grid" id="cards">
+  <section class="card wide"><h2>What a car earns, next to how long it waits</h2><p class="take" id="t-both"></p><div class="both" id="both"></div><p class="note">Always shows every vehicle type. Pick one to filter the page to it, and pick it again to clear.</p></section>
   <section class="card"><h2>How are unit sales trending?</h2><p class="take" id="t-units"></p><div id="c-units"></div></section>
   <section class="card"><h2>How is gross profit trending?</h2><p class="take" id="t-gp"></p><div id="c-gp"></div></section>
   <section class="card"><h2>Which vehicle types earn the most per car?</h2><p class="take" id="t-body"></p><div id="c-body"></div></section>
@@ -221,6 +224,14 @@ function draw() {
   const aged = sum(rows, 'aged'), oldGp = div(sum(rows, 'gp_aged'), aged), freshGp = div(sum(rows, 'gross_profit') - sum(rows, 'gp_aged'), units - aged);
   say('t-aged', ...(aged && freshGp != null ? ['An aged car earns ', [`${usd(Math.abs(freshGp - oldGp))} ${oldGp < freshGp ? 'less' : 'more'}`], ` than a fresher one (${usd(oldGp)} against ${usd(freshGp)}).`] : ['No cars sat more than 60 days in this selection.']));
 
+  const every = pick(SALES, 'body'), V = BODIES.map(b => { const q = every.filter(r => r.body === b), n = sum(q, 'units'); return { b, n, gp: div(sum(q, 'gross_profit'), n), days: div(sum(q, 'days_on_lot'), n) }; }).filter(v => v.n).sort((a, b) => b.gp - a.gp);
+  const topGp = Math.max(...V.map(v => v.gp)), topDays = Math.max(...V.map(v => v.days)), slow = best(V.map(v => v.b), V.map(v => v.days));
+  $('#both').replaceChildren(h('div', { class: 'head' }, h('span', {}, 'Profit per car'), h('span', {}), h('span', {}, 'Average days on the lot')), ...V.map(v => {
+    const bar = (side, share, text) => { const i = h('i'); i.style.width = `${62 * Math.max(0, share)}%`; return h('span', { class: `bar ${side}` }, i, h('span', {}, text)); };
+    return h('button', { type: 'button', id: 'both-' + v.b, class: F.body && F.body !== v.b ? 'dim' : null, 'aria-pressed': String(F.body === v.b), 'aria-label': `${v.b}: ${usd(v.gp)} profit per car, ${v.days.toFixed(1)} days on the lot`, onclick: () => { F.body = F.body === v.b ? '' : v.b; draw(); $('#both-' + v.b).focus(); } }, bar('l', v.gp / topGp, usd(v.gp)), h('span', { class: 'n' }, v.b), bar('r', v.days / topDays, `${v.days.toFixed(1)} days`));
+  }));
+  say('t-both', ...(V.length > 1 && slow.name === V[0].b ? [[`${V[0].b} is both`], `: the most profit per car, and the longest wait at ${slow.value.toFixed(1)} days.`] : V.length > 1 ? [[V[0].b], ' earns the most per car. ', [slow.name], ` waits the longest, ${slow.value.toFixed(1)} days.`] : ['Only one vehicle type in this selection.']));
+
   const mix = pick(SALES, 'channel'), quarter = m => `${m.slice(0, 4)} Q${Math.ceil(+m.slice(5) / 3)}`, qs = [...new Set(months.map(quarter))];
   const share = (c, q) => { const w = mix.filter(r => quarter(r.month) === q); return div(sum(w.filter(r => r.channel === c), 'units'), sum(w, 'units')); };
   lineChart($('#c-mix'), qs, CHANNELS.map(c => ({ name: c, color: COLOR[c], values: qs.map(q => share(c, q)) })), axisPct, { label: 'Share of sales by channel', xName: 'Quarter' });
@@ -252,6 +263,6 @@ draw(); onResize(draw);
   const by = id => document.getElementById(id);
   const put = (id, v) => { const e = by(id); if (e.type === 'checkbox') e.checked = v; else e.value = v; for (const t of ['input', 'change']) e.dispatchEvent(new Event(t, { bubbles: true })); };
   const look = id => { const r = by(id).getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) by(id).scrollIntoView({ block: r.height > innerHeight ? 'start' : 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
-  by('start').onclick = () => { put('body', 'EV'); look('kpis'); };
+  by('start').onclick = () => { put('body', 'EV'); look('both'); };
 }
 </script><aside class="rp-next" aria-label="Next project"><a href="./rsa-playground.html"><small>Next project</small><b>RSA playground →</b>Make your own keys, send a secret message, then see how a careless one gets cracked.</a></aside></body></html>

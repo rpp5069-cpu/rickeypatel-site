@@ -25,7 +25,7 @@ function bar(title, back) {
   return el('header', { class: 'bar' },
     back ? el('button', { class: 'back', onclick: back }, '← Back') : el('span'),
     el('h1', {}, title),
-    el('button', { class: 'cart-btn', onclick: showCart, 'aria-label': 'View cart' }, `Cart (${cart.count})`));
+    el('button', { class: 'cart-btn', onclick: showCart, 'aria-label': `View cart, ${cart.count} item${cart.count === 1 ? '' : 's'}` }, `Cart (${cart.count})`, cart.count ? el('span', { class: 'sub' }, money(cart.totals().subtotal)) : ''));
 }
 function render(...nodes) { app.replaceChildren(...nodes); resetIdle(); }
 
@@ -45,6 +45,7 @@ function surprise() {
 }
 function showCategory(c) {
   render(bar(c.name, showMenu),
+    el('nav', { class: 'cats', 'aria-label': 'Categories' }, CATEGORIES.map(x => el('button', { 'aria-current': x === c ? 'page' : null, onclick: () => showCategory(x) }, x.name))),
     el('main', { class: 'grid six' }, c.items.map(it =>
       el('button', { class: 'tile item', onclick: () => { cart.add(it.id); showCategory(c); } },
         el('span', { class: 'name' }, it.name), el('span', { class: 'price' }, money(it.price)), el('span', { class: 'add' }, '+ Add')))));

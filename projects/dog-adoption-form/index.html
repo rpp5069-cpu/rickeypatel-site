@@ -7,6 +7,7 @@
 <p class="sub">A practice form. No application is sent, and nothing you type leaves this browser.</p>
 <div class="start"><p><b>What kind of dog would you take home?</b>Fill in the form and it checks your answers, or start from an example.</p><button type="button" id="start">Fill in an example</button></div>
 <form id="adopt" novalidate>
+  <div class="progress"><div class="t"><b id="done"></b><span id="nextup"></span></div><div class="track" aria-hidden="true"><i id="fill"></i></div></div>
   <label>First name <input name="firstName" autocomplete="given-name"></label><p class="err" data-for="firstName"></p>
   <label>Last name <input name="lastName" autocomplete="family-name"></label><p class="err" data-for="lastName"></p>
   <label>Parent name (optional) <input name="parentName"></label><p class="err" data-for="parentName"></p>
