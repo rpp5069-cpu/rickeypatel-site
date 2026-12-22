@@ -4302,3 +4302,26 @@ figure figcaption a {
 .try-none[hidden] { display: none; }
 @media (min-width: 560px) { dl.snapshot { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 559px) { dl.snapshot { grid-template-columns: minmax(0, 1fr); } }
+.pub-body .talk-tags { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem .5rem; margin: .3rem 0 .55rem; padding: 0; }
+.pub-body .talk-tags li { margin: 0; padding: .2rem .6rem; font-size: .875rem; font-weight: 600; color: var(--fg); background: var(--surface); border: 1px solid var(--border); border-radius: 3px; }
+.pub-body .talk-tags li::before { content: none; }
+.talk-tags span { font-weight: 400; color: var(--fg-muted); margin-right: .2rem; }
+.page-hero .rss-line { font-size: .95rem; margin-top: 1rem; color: var(--fg-muted); }
+.rss-line span { display: inline-block; line-height: 1.5; }
+.rss-line a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; margin-right: .5rem; font-weight: 600; }
+.scf { width: 100%; border-collapse: collapse; margin: 1rem 0 2rem; background: var(--surface); border: 1px solid var(--border); font-size: .95rem; line-height: 1.5; }
+.scf caption { text-align: left; font-weight: 600; padding: 0 0 .5rem; color: var(--fg); }
+.scf th, .scf td { text-align: left; vertical-align: top; padding: .7rem .9rem; border-bottom: 1px solid var(--border); color: var(--fg); }
+.scf thead th { font-size: .875rem; color: var(--gold-text); font-weight: 600; }
+.scf tbody th { font-weight: 600; width: 21%; }
+article h3[id] { scroll-margin-top: 90px; }
+@media (max-width: 640px) {
+  .scf, .scf caption, .scf tbody, .scf tr, .scf th, .scf td { display: block; width: auto; }
+  .scf thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .scf caption { padding: .7rem .9rem; border-bottom: 1px solid var(--border); }
+  .scf tr { padding: .8rem .9rem; border-bottom: 1px solid var(--border); }
+  .scf tr:last-child { border: 0; }
+  .scf tbody th, .scf tbody td { width: auto; border: 0; padding: 0 0 .4rem; }
+  .scf td { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); }
+  .scf td::before { content: attr(data-l); font-size: .875rem; font-weight: 600; color: var(--gold-text); }
+}

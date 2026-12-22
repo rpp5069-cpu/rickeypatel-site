@@ -6,7 +6,7 @@
 <title>Migrating a Colab Prototype to a Production GCP Pipeline — Rickey Patel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../site.css?v=9771197d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="description" content="Notes on the gap between a working Colab notebook and a deployed GCP pipeline — what actually breaks and how to close it.">
 <link rel="canonical" href="https://rickeypatel.com/notes/migrating-colab-to-gcp.html">
@@ -80,13 +80,23 @@
 
   <h2>Three problems worth writing down</h2>
 
-  <h3>1. Dependency conflicts</h3>
+  <table class="scf">
+    <caption>The three problems at a glance</caption>
+    <thead><tr><th scope="col">Problem</th><th scope="col">Symptom</th><th scope="col">Cause</th><th scope="col">Fix</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><a href="#dependencies">Dependency conflicts</a></th><td data-l="Symptom"><div>Package versions that got along in Colab conflicted across the containers.</div></td><td data-l="Cause"><div>Colab installs everything into one global environment, which hides the conflicts.</div></td><td data-l="Fix"><div>A separate requirements file for each component, and a base image that locks the shared libraries.</div></td></tr>
+      <tr><th scope="row"><a href="#zero-rows">Zero rows written</a></th><td data-l="Symptom"><div>The Dataflow job finished with no errors and no output.</div></td><td data-l="Cause"><div><code>ReadFromText</code> expects one record per line, but the files held JSON arrays.</div></td><td data-l="Fix"><div>A custom source that reads the whole file and expands the array.</div></td></tr>
+      <tr><th scope="row"><a href="#duplicates">Duplicates</a></th><td data-l="Symptom"><div>The same posting showed up more than once.</div></td><td data-l="Cause"><div>The collector ran more than once.</div></td><td data-l="Fix"><div>A BigQuery staging table and a <code>MERGE</code> on a hash of title, company and location.</div></td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="dependencies">1. Dependency conflicts</h3>
   <p>Colab masks version conflicts because it installs everything into one global environment. In a container image, pinned versions across the collector, pipeline, and Beam workers have to be consistent. I ended up with separate <code>requirements-*.txt</code> files per component and a base image that locked the shared libraries. The lesson: prototype in notebook, but plan the dependency split before writing any real pipeline code.</p>
 
-  <h3>2. Pipeline ran successfully but wrote zero rows</h3>
+  <h3 id="zero-rows">2. Pipeline ran successfully but wrote zero rows</h3>
   <p>The Dataflow job completed with no errors and zero output. The root cause: I used <code>ReadFromText</code> on a GCS bucket that stored JSON arrays, not newline-delimited JSON. The transform received one giant string per file and silently skipped everything that failed the schema check. Fixing it meant switching to a custom source that read the whole file and expanded the array. Validate outputs, not just job status.</p>
 
-  <h3>3. Duplicates</h3>
+  <h3 id="duplicates">3. Duplicates</h3>
   <p>Running the collector more than once produced duplicate postings. I solved it with a staging table in BigQuery and a <code>MERGE</code> on the first 12 hex characters of a SHA-1 hash of <code>lower(title + company + location)</code> (<code>make_hash()</code>). The hash is now the dedup key across every table in the pipeline. Deduplicating where the data is easiest to compare — before it fans out into downstream tables — was much simpler than trying to deduplicate after the fact.</p>
 
   <h2>What I would tell someone starting the same move</h2>
@@ -121,6 +131,6 @@
   <div class="footer-copy">© 2026 Rickey Patel · Penn State University</div>
 </footer>
 
-<script src="../site.js"></script>
+<script src="../site.js?v=cad4c8e0"></script>
 </body>
 </html>
