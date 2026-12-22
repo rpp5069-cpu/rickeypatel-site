@@ -4325,3 +4325,4 @@ article h3[id] { scroll-margin-top: 90px; }
   .scf td { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); }
   .scf td::before { content: attr(data-l); font-size: .875rem; font-weight: 600; color: var(--gold-text); }
 }
+.made-for { font-size: 1rem; text-transform: none; letter-spacing: 0; color: var(--fg); margin: 1.5rem 0 .2rem; }
