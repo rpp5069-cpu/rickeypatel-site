@@ -228,8 +228,36 @@
     document.head.appendChild(s);
   }
 
+  // English is the original, so it's put back, not translated to. Asking Google for English makes it translate
+  // the English as well, and "Fare" comes out as "Do". Its own Show original button restores the page as written.
+  function showOriginal() {
+    var frames = document.querySelectorAll('iframe.skiptranslate');
+    for (var i = 0; i < frames.length; i++) {
+      var button = null;
+      try { button = frames[i].contentDocument.querySelector('[id$=".restore"]'); } catch(e) {}
+      if (button) { button.click(); return true; }
+    }
+    return false;
+  }
+  function backToEnglish(turn) {
+    var html = document.documentElement, waited = 0, told = false, asked = false;
+    (function check() {
+      if (turn !== _turn) return;
+      var translated = html.lang !== 'en' || (!asked && /\btranslated-/.test(html.className));
+      if (translated && !showOriginal() && waited >= 3000 && !asked) { // no such button: ask for English the old way
+        var sel = document.querySelector('.goog-te-combo');
+        if (sel) { sel.value = 'en'; sel.dispatchEvent(new Event('change')); }
+        asked = true;
+      }
+      if (!told && (!translated || waited >= 6000)) { told = true; notice(null); chartsTo('en'); }
+      if (waited >= 8000) return; // until then, a translation that was already on its way could still land
+      waited += 250;
+      setTimeout(check, 250);
+    })();
+  }
+
   // Google Translate sets the page's lang once it has worked. Its menu sometimes ignores the first
-  // change, such as the first one after going back to English, so ask again until it takes.
+  // change, so ask again until it takes.
   var _turn = 0;
   function apply(lang) {
     var turn = ++_turn, waited = 0, asked = -9999;
@@ -237,6 +265,7 @@
     updateGlobeState();
     document.documentElement.setAttribute('dir', RTL[lang] ? 'rtl' : 'ltr');
     if (lang === 'en' && !window._gtLoaded) { notice(null); return; }
+    if (lang === 'en') { backToEnglish(turn); return; }
     watchOptions(); watchCharts();
     loadGT();
     (function check() {
@@ -249,7 +278,7 @@
         notice('fail', lang);
         return;
       }
-      if (waited >= 1200 && lang !== 'en') notice('wait', lang);
+      if (waited >= 1200) notice('wait', lang);
       var sel = document.querySelector('.goog-te-combo');
       if (sel && sel.options.length && waited - asked >= 3000 && (waited >= 1500 || asked > 0 || apply.used)) {
         sel.value = googCode(lang); sel.dispatchEvent(new Event('change')); asked = waited; apply.used = true;
