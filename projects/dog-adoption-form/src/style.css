@@ -1,0 +1,7 @@
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:#f6f7fb;margin:0}main{max-width:560px;margin:32px auto;padding:0 20px}
+form{background:#fff;padding:24px;border-radius:14px;box-shadow:0 2px 8px #0001}label{display:block;margin-top:12px}
+input,select{display:block;width:100%;padding:10px;margin-top:4px;font-size:1rem}fieldset{margin-top:12px;border:1px solid #ccd;border-radius:8px}
+fieldset label{display:inline-block;margin-right:16px}fieldset input{display:inline;width:auto}.err{color:#b00020;margin:4px 0 0;min-height:1em;font-size:.9rem}
+.buttons{display:flex;gap:12px;margin-top:20px}button{padding:10px 18px;font-size:1rem;border-radius:8px;border:1px solid #446;cursor:pointer}
+button[type=submit]{background:#2d4ea2;color:#fff;border:0}#status{font-weight:600}#list li{margin:8px 0}.note{color:#555;font-size:.9rem}

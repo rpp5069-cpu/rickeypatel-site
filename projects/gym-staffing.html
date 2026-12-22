@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gym staffing simulator — Rickey Patel</title><link rel="canonical" href="https://rickeypatel.com/projects/gym-staffing.html"><meta name="description" content="Set who is working and how busy the gym is, and see how long people wait."><meta property="og:title" content="Gym staffing simulator · Rickey Patel"><meta property="og:description" content="Set who is working and how busy the gym is, and see how long people wait."><meta property="og:url" content="https://rickeypatel.com/projects/gym-staffing.html"><meta property="og:type" content="website"><meta property="og:image" content="https://rickeypatel.com/img/og-preview.png?v=3"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><script>try{var t=localStorage.getItem('rp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script><style>:root{color-scheme:light;--page:#f3f5f7;--surface:#fff;--ink:#191919;--soft:#5b6168;--line:#dfe3e8;--accent:#1b64be;--c1:#257de0;--c2:#f47230;--c3:#00b894;--rest:#9aa3ad;--good:#006c10;--bad:#b3261e;--goodbg:#e6f5e8;--badbg:#fdeceb;--warnbg:#fff3d6;--warn:#7a5200}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#101214;--surface:#191919;--ink:#efefef;--soft:#a5abb2;--line:#33383d;--accent:#84b9f3;--c1:#338ced;--c2:#e76624;--c3:#00a888;--rest:#6d757d;--good:#5fd06f;--bad:#ff8a80;--goodbg:#12301a;--badbg:#3a1715;--warnbg:#382a08;--warn:#ffd27a}}:root[data-theme="dark"]{color-scheme:dark;--page:#101214;--surface:#191919;--ink:#efefef;--soft:#a5abb2;--line:#33383d;--accent:#84b9f3;--c1:#338ced;--c2:#e76624;--c3:#00a888;--rest:#6d757d;--good:#5fd06f;--bad:#ff8a80;--goodbg:#12301a;--badbg:#3a1715;--warnbg:#382a08;--warn:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 48px}h1{font-size:1.65rem;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}h2{font-size:1.02rem;line-height:1.35;margin:0 0 2px}p{margin:0}
+.sub,.note{color:var(--soft)}.note{font-size:.86rem}.take{margin:0 0 12px;color:var(--soft);font-size:.92rem}.take b{color:var(--ink)}
+.bar-row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:20px 0 16px}label{display:grid;gap:3px;font-size:.82rem;color:var(--soft)}
+select,input,textarea,button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:7px 10px;max-width:100%}input[type=range]{padding:0;width:100%;accent-color:var(--accent)}
+button{cursor:pointer}button:hover{border-color:var(--accent)}button.go{background:#1b64be;border-color:#1b64be;color:#fff;font-weight:600}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kpis{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.kpi{flex:1 1 150px;background:var(--surface);padding:12px 14px;font-size:.84rem;color:var(--soft)}.kpi b{display:block;font-size:1.5rem;line-height:1.25;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}.wide{grid-column:1/-1}
+svg{display:block;width:100%;overflow:visible}line.grid{stroke:var(--line)}.cross{stroke:var(--soft);stroke-dasharray:3 3}.limit{stroke:var(--ink);stroke-dasharray:4 3}
+.ax{font-size:11px;fill:var(--soft)}.cat{font-size:12.5px;fill:var(--ink)}.val{font-size:12px;fill:var(--ink)}.ring{stroke:var(--surface);stroke-width:2}.row.pick{cursor:pointer}.row:hover .bar{opacity:.82}.row.dim .bar{opacity:.35}.row:focus-visible{outline-offset:-2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;margin-bottom:6px}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}.legend i.ln{height:3px;width:16px;vertical-align:middle}
+details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--soft)}.scroll{overflow-x:auto;max-width:100%}table{border-collapse:collapse;width:100%;font-size:.87rem;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--soft);font-weight:600}
+#tip{display:none;position:fixed;z-index:9;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.84rem;box-shadow:0 4px 16px #0003;max-width:280px}#tip .tt{color:var(--soft)}#tip i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}
+.empty{padding:32px 16px;text-align:center;color:var(--soft)}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 16px}[role=tab]{border:0;background:none;border-radius:0;padding:9px 14px;color:var(--soft);border-bottom:3px solid transparent}[role=tab][aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}[hidden]{display:none!important}
+
+.two{display:grid;grid-template-columns:minmax(230px,290px) minmax(0,1fr);gap:16px;align-items:start;margin-top:18px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.controls{display:grid;gap:13px}.controls h2{margin-top:6px}.controls output{color:var(--ink);font-weight:600;float:right}
+.verdict{border-radius:10px;padding:16px 18px;margin-bottom:16px;border:1px solid}.verdict b{font-size:1.25rem;display:block;line-height:1.3}.verdict.yes{background:var(--goodbg);border-color:var(--good)}.verdict.yes b{color:var(--good)}.verdict.no{background:var(--badbg);border-color:var(--bad)}.verdict.no b{color:var(--bad)}</style></head>
+<body><style>.rp-back{font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0A1628;padding:9px 20px;text-align:left}.rp-back a{color:#F0EDE8;text-decoration:none}.rp-back a:hover,.rp-back a:focus-visible{text-decoration:underline}</style><div class="rp-back"><a href="../pipelines.html#gym-bpm">← Rickey Patel, about this project</a></div><div class="wrap"><h1>Gym staffing simulator</h1>
+<p class="sub">Set who's working and how busy the gym is, and see how long people wait. Times and chances are sample values, not measured ones.</p>
+<div class="two"><div class="card controls"><h2>Staff on shift</h2>
+ <label>Front desk <output for="front_desk"></output><input id="front_desk" type="range" min="1" max="5" value="1"></label>
+ <label>Managers <output for="manager"></output><input id="manager" type="range" min="1" max="4" value="1"></label>
+ <label>Trainers <output for="trainer"></output><input id="trainer" type="range" min="1" max="5" value="2"></label>
+ <h2>A typical day</h2><label>Hours open <output for="hours"></output><input id="hours" type="range" min="4" max="16" value="10"></label><div id="volume" class="controls"></div>
+ <h2>Your goal</h2><label>Longest average wait you'd accept <output for="goal"></output><input id="goal" type="range" min="1" max="20" value="5"></label>
+ <button type="button" id="reset">Back to the starting numbers</button></div>
+<div><div class="verdict" id="verdict" aria-live="polite"></div><div class="kpis" id="kpis"></div>
+ <div class="grid"><section class="card"><h2>Front desk wait by number of staff</h2><p class="take" id="t-sweep"></p><div id="c-sweep"></div></section>
+ <section class="card"><h2>People waiting through the day</h2><p class="take" id="t-line"></p><div id="c-line"></div></section>
+ <section class="card"><h2>How busy staff are</h2><p class="take">Share of open hours spent helping someone.</p><div id="c-busy"></div></section>
+ <section class="card"><h2>Time from start to finish</h2><p class="take">Includes waiting and the work itself.</p><div id="c-trip"></div></section>
+ <section class="card wide"><h2>Where people wait longest</h2><p class="take" id="t-steps"></p><div id="c-steps"></div></section></div>
+ <p class="note" style="margin-top:12px">Averages over 60 simulated days. Every day starts empty, people are served in the order they arrive, and anyone inside at closing gets finished.</p></div></div></div>
+<script>const PROCESSES=[{"id": "inquiry", "name": "Customer inquiry", "every": 8.0, "nodes": [{"id": "s", "kind": "start", "name": "Inquiry arrives (web, phone, front desk)", "minutes": [0, 0, 0], "resource": ""}, {"id": "log", "kind": "task", "name": "Log inquiry in CRM", "minutes": [1, 2, 4], "resource": "front_desk"}, {"id": "g1", "kind": "xor", "name": "Simple question?", "minutes": [0, 0, 0], "resource": ""}, {"id": "answer", "kind": "task", "name": "Answer from FAQ", "minutes": [1, 3, 6], "resource": "front_desk"}, {"id": "route", "kind": "task", "name": "Route to manager", "minutes": [1, 1, 2], "resource": "front_desk"}, {"id": "mgr", "kind": "task", "name": "Manager follows up", "minutes": [5, 12, 30], "resource": "manager"}, {"id": "g2", "kind": "xor", "name": "Interested in joining?", "minutes": [0, 0, 0], "resource": ""}, {"id": "tour", "kind": "task", "name": "Book a tour", "minutes": [2, 4, 8], "resource": "front_desk"}, {"id": "e1", "kind": "end", "name": "Inquiry closed", "minutes": [0, 0, 0], "resource": ""}, {"id": "e2", "kind": "end", "name": "Tour booked", "minutes": [0, 0, 0], "resource": ""}], "flows": [{"src": "s", "dst": "log", "prob": 1.0}, {"src": "log", "dst": "g1", "prob": 1.0}, {"src": "g1", "dst": "answer", "prob": 0.65}, {"src": "g1", "dst": "route", "prob": 0.35}, {"src": "answer", "dst": "e1", "prob": 1.0}, {"src": "route", "dst": "mgr", "prob": 1.0}, {"src": "mgr", "dst": "g2", "prob": 1.0}, {"src": "g2", "dst": "tour", "prob": 0.4}, {"src": "g2", "dst": "e1", "prob": 0.6}, {"src": "tour", "dst": "e2", "prob": 1.0}]}, {"id": "booking", "name": "Class booking", "every": 2.0, "nodes": [{"id": "s", "kind": "start", "name": "Member opens the app", "minutes": [0, 0, 0], "resource": ""}, {"id": "pick", "kind": "task", "name": "Pick class and time", "minutes": [1, 2, 5], "resource": "member"}, {"id": "check", "kind": "task", "name": "System checks spots and membership", "minutes": [0.1, 0.2, 0.5], "resource": "system"}, {"id": "g1", "kind": "xor", "name": "Spot open?", "minutes": [0, 0, 0], "resource": ""}, {"id": "confirm", "kind": "task", "name": "Confirm and send reminder", "minutes": [0.1, 0.1, 0.3], "resource": "system"}, {"id": "wait", "kind": "task", "name": "Add to waitlist", "minutes": [0.1, 0.1, 0.2], "resource": "system"}, {"id": "g2", "kind": "xor", "name": "Spot frees up?", "minutes": [0, 0, 0], "resource": ""}, {"id": "checkin", "kind": "task", "name": "Check in at front desk", "minutes": [0.5, 1, 3], "resource": "front_desk"}, {"id": "e1", "kind": "end", "name": "Class attended", "minutes": [0, 0, 0], "resource": ""}, {"id": "e2", "kind": "end", "name": "Not booked", "minutes": [0, 0, 0], "resource": ""}], "flows": [{"src": "s", "dst": "pick", "prob": 1.0}, {"src": "pick", "dst": "check", "prob": 1.0}, {"src": "check", "dst": "g1", "prob": 1.0}, {"src": "g1", "dst": "confirm", "prob": 0.8}, {"src": "g1", "dst": "wait", "prob": 0.2}, {"src": "wait", "dst": "g2", "prob": 1.0}, {"src": "g2", "dst": "confirm", "prob": 0.5}, {"src": "g2", "dst": "e2", "prob": 0.5}, {"src": "confirm", "dst": "checkin", "prob": 1.0}, {"src": "checkin", "dst": "e1", "prob": 1.0}]}, {"id": "enrollment", "name": "Membership enrollment", "every": 30.0, "nodes": [{"id": "s", "kind": "start", "name": "Prospect decides to join", "minutes": [0, 0, 0], "resource": ""}, {"id": "form", "kind": "task", "name": "Fill out sign-up form", "minutes": [4, 8, 15], "resource": "member"}, {"id": "waiver", "kind": "task", "name": "Review and sign waiver", "minutes": [2, 4, 8], "resource": "member"}, {"id": "verify", "kind": "task", "name": "Verify ID and payment details", "minutes": [2, 4, 10], "resource": "front_desk"}, {"id": "g1", "kind": "xor", "name": "Payment OK?", "minutes": [0, 0, 0], "resource": ""}, {"id": "fix", "kind": "task", "name": "Ask for another payment method", "minutes": [2, 5, 12], "resource": "front_desk"}, {"id": "crm", "kind": "task", "name": "Create member record in CRM", "minutes": [2, 3, 6], "resource": "front_desk"}, {"id": "card", "kind": "task", "name": "Issue key card and welcome email", "minutes": [1, 2, 4], "resource": "front_desk"}, {"id": "orient", "kind": "task", "name": "Orientation with a trainer", "minutes": [15, 20, 35], "resource": "trainer"}, {"id": "e", "kind": "end", "name": "Member active", "minutes": [0, 0, 0], "resource": ""}], "flows": [{"src": "s", "dst": "form", "prob": 1.0}, {"src": "form", "dst": "waiver", "prob": 1.0}, {"src": "waiver", "dst": "verify", "prob": 1.0}, {"src": "verify", "dst": "g1", "prob": 1.0}, {"src": "g1", "dst": "crm", "prob": 0.9}, {"src": "g1", "dst": "fix", "prob": 0.1}, {"src": "fix", "dst": "verify", "prob": 1.0}, {"src": "crm", "dst": "card", "prob": 1.0}, {"src": "card", "dst": "orient", "prob": 1.0}, {"src": "orient", "dst": "e", "prob": 1.0}]}, {"id": "ai_data", "name": "AI class suggestions from member data", "every": 60.0, "nodes": [{"id": "s", "kind": "start", "name": "Nightly data job starts", "minutes": [0, 0, 0], "resource": ""}, {"id": "pull", "kind": "task", "name": "Pull check-ins and bookings from CRM", "minutes": [2, 4, 8], "resource": "system"}, {"id": "clean", "kind": "task", "name": "Remove opted-out members and clean data", "minutes": [3, 5, 10], "resource": "system"}, {"id": "score", "kind": "task", "name": "Score each member's class interests", "minutes": [5, 8, 15], "resource": "system"}, {"id": "g1", "kind": "xor", "name": "Low attendance last 30 days?", "minutes": [0, 0, 0], "resource": ""}, {"id": "nudge", "kind": "task", "name": "Staff review the re-engagement list", "minutes": [10, 15, 30], "resource": "manager"}, {"id": "suggest", "kind": "task", "name": "Show suggested classes in the app", "minutes": [1, 2, 3], "resource": "system"}, {"id": "e", "kind": "end", "name": "Suggestions live", "minutes": [0, 0, 0], "resource": ""}], "flows": [{"src": "s", "dst": "pull", "prob": 1.0}, {"src": "pull", "dst": "clean", "prob": 1.0}, {"src": "clean", "dst": "score", "prob": 1.0}, {"src": "score", "dst": "g1", "prob": 1.0}, {"src": "g1", "dst": "nudge", "prob": 0.2}, {"src": "g1", "dst": "suggest", "prob": 0.8}, {"src": "nudge", "dst": "suggest", "prob": 1.0}, {"src": "suggest", "dst": "e", "prob": 1.0}]}];
+// The same day simulation as day.py, for the browser. tests/test_day.py holds the two to the same answers.
+const UNLIMITED = new Set(['member', 'system']), ROLES = ['front_desk', 'manager', 'trainer'];
+function randomFrom(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function triangular(rnd, [lo, mode, hi]) { if (hi === lo) return lo; const u = rnd(), c = (mode - lo) / (hi - lo); return u < c ? lo + Math.sqrt(u * (hi - lo) * (mode - lo)) : hi - Math.sqrt((1 - u) * (hi - lo) * (hi - mode)); }
+const before = (a, b) => a.t < b.t || (a.t === b.t && a.n < b.n);
+function push(q, e) { let i = q.length; q.push(e); while (i) { const p = (i - 1) >> 1; if (!before(e, q[p])) break; q[i] = q[p]; i = p; } q[i] = e; }
+function pop(q) { const top = q[0], e = q.pop(); if (q.length) { let i = 0; for (;;) { let c = 2 * i + 1; if (c >= q.length) break; if (c + 1 < q.length && before(q[c + 1], q[c])) c++; if (!before(q[c], e)) break; q[i] = q[c]; i = c; } q[i] = e; } return top; }
+const cache = new WeakMap();
+function compiled(p) { if (!cache.has(p)) { const nodes = Object.fromEntries(p.nodes.map(n => [n.id, { ...n, out: p.flows.filter(f => f.src === n.id) }])); cache.set(p, { nodes, start: p.nodes.find(n => n.kind === 'start').id }); } return cache.get(p); }
+
+function runDay(procs, { hours = 10, staff = {}, volume = {}, arrivals = null, rnd = randomFrom(1) } = {}) {
+  staff = { front_desk: 1, manager: 1, trainer: 2, ...staff }; const close = hours * 60;
+  if (!arrivals) { arrivals = []; procs.forEach((p, i) => { const rate = (volume[p.id] ?? 1) / p.every; if (!rate) return; for (let t = -Math.log(1 - rnd()) / rate; t < close; t -= Math.log(1 - rnd()) / rate) arrivals.push([t, i]); }); }
+  const q = []; [...arrivals].sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(([t, i], n) => push(q, { t, n, i, at: compiled(procs[i]).start, born: t }));
+  const free = Object.fromEntries(ROLES.map(r => [r, new Array(staff[r]).fill(0)])), busy = { front_desk: 0, manager: 0, trainer: 0 }, trips = [], waits = []; let last = 0;
+  while (q.length) {
+    const e = pop(q), node = compiled(procs[e.i]).nodes[e.at];
+    if (node.kind === 'end') { trips.push([e.i, e.t - e.born]); continue; }
+    let finish = e.t;
+    if (node.kind === 'task') {
+      const dur = triangular(rnd, node.minutes); let begin = e.t;
+      if (!UNLIMITED.has(node.resource)) {
+        const pool = free[node.resource]; let j = 0; for (let k = 1; k < pool.length; k++) if (pool[k] < pool[j]) j = k;
+        begin = Math.max(e.t, pool[j]); pool[j] = begin + dur; waits.push([node.resource, e.i, node.id, e.t, begin]);
+        busy[node.resource] += Math.max(0, Math.min(begin + dur, close) - Math.min(begin, close)); last = Math.max(last, begin + dur);
+      }
+      finish = begin + dur;
+    }
+    let to = node.out[0]; if (node.out.length > 1) { let u = rnd(); for (const f of node.out) { to = f; u -= f.prob; if (u < 0) break; } }
+    push(q, { t: finish, n: e.n, i: e.i, at: to.dst, born: e.born });
+  }
+  for (const r of ROLES) busy[r] /= close * staff[r];
+  return { trips, waits, busy, overtime: Math.max(0, last - close) };
+}
+const average = a => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0);
+/** Averages over many days. Also keeps the line at each role every half hour, and every step's average wait. */
+function runDays(procs, o = {}) {
+  const { days = 60, seed = 1, hours = 10 } = o, rnd = randomFrom(seed), marks = Array.from({ length: hours * 2 + 1 }, (_, i) => i * 30);
+  const wait = {}, line = {}, steps = {}, trips = procs.map(() => []), busy = { front_desk: 0, manager: 0, trainer: 0 }; let overtime = 0;
+  for (const r of ROLES) { wait[r] = []; line[r] = marks.map(() => 0); }
+  for (let d = 0; d < days; d++) {
+    const x = runDay(procs, { ...o, rnd });
+    x.trips.forEach(([i, t]) => trips[i].push(t)); overtime += x.overtime / days; for (const r of ROLES) busy[r] += x.busy[r] / days;
+    for (const [r, i, id, a, b] of x.waits) { wait[r].push(b - a); (steps[`${i}|${id}`] ||= []).push(b - a); for (let m = Math.ceil(a / 30); m < marks.length && marks[m] < b; m++) line[r][m] += 1 / days; }
+  }
+  const p90 = a => { if (!a.length) return 0; const s = [...a].sort((x, y) => x - y); return s[Math.max(0, Math.ceil(0.9 * s.length) - 1)]; };
+  return { wait: Object.fromEntries(ROLES.map(r => [r, average(wait[r])])), wait90: Object.fromEntries(ROLES.map(r => [r, p90(wait[r])])), busy, overtime, line, marks,
+    trip: Object.fromEntries(procs.map((p, i) => [p.id, { mean: average(trips[i]), p90: p90(trips[i]), n: trips[i].length / days }])),
+    steps: Object.entries(steps).map(([k, v]) => { const [i, id] = k.split('|'); return { process: procs[+i].name, step: compiled(procs[+i]).nodes[id].name, role: compiled(procs[+i]).nodes[id].resource, wait: average(v), perDay: v.length / days }; }) };
+}
+/** People needed in each role just to keep up, from the model alone. */
+function workload(procs, volume = {}) {
+  const need = { front_desk: 0, manager: 0, trainer: 0 };
+  for (const p of procs) {
+    let v = Object.fromEntries(p.nodes.map(n => [n.id, 0]));
+    for (let k = 0; k < 500; k++) v = Object.fromEntries(p.nodes.map(n => [n.id, n.kind === 'start' ? 1 : p.flows.filter(f => f.dst === n.id).reduce((t, f) => t + v[f.src] * f.prob, 0)]));
+    for (const n of p.nodes) if (n.kind === 'task' && n.resource in need) need[n.resource] += v[n.id] * (n.minutes[0] + n.minutes[1] + n.minutes[2]) / 3 * (volume[p.id] ?? 1) / p.every;
+  }
+  return need;
+}
+if (typeof module !== 'undefined') module.exports = { runDay, runDays, workload };
+
+// Small SVG charts with hover, keyboard focus and a table view. No libraries, so the page works offline.
+const NS = 'http://www.w3.org/2000/svg';
+const $ = s => document.querySelector(s);
+function h(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k.startsWith('on')) e[k] = v;
+    else if (v === true) e.setAttribute(k, '');
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  e.append(...kids.filter(k => k != null));
+  return e;
+}
+function s(tag, attrs = {}, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+}
+const tip = h('div', { id: 'tip', role: 'status' });
+document.body.append(tip);
+function showTip(x, y, title, rows) {
+  tip.replaceChildren(h('div', { class: 'tt' }, title), ...rows.map(r => {
+    const key = h('i'); if (r.color) key.style.background = r.color; else key.style.visibility = 'hidden';
+    return h('div', {}, key, h('b', {}, r.value), ' ' + r.name);
+  }));
+  tip.style.display = 'block';
+  const w = tip.offsetWidth, ht = tip.offsetHeight;
+  tip.style.left = Math.max(6, Math.min(x + 14, innerWidth - w - 6)) + 'px';
+  tip.style.top = Math.max(6, y - ht - 12 < 6 ? y + 16 : y - ht - 12) + 'px';
+}
+const hideTip = () => { tip.style.display = 'none'; };
+addEventListener('scroll', hideTip, { passive: true });
+
+function table(cols, rows) {
+  return h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, ...cols.map(c => h('th', { scope: 'col' }, c)))),
+    h('tbody', {}, ...rows.map(r => h('tr', {}, ...r.map(v => h('td', { class: typeof v === 'number' ? 'n' : null }, v == null ? '' : typeof v === 'number' ? v.toLocaleString() : String(v))))))));
+}
+const openTables = new Set();
+function finish(el, svg, legend, cols, rows) {
+  const d = h('details', { ontoggle: () => (d.open ? openTables.add(el.id) : openTables.delete(el.id)) }, h('summary', {}, 'Show as table'), table(cols, rows));
+  d.open = openTables.has(el.id);
+  el.replaceChildren(...(legend ? [legend] : []), svg, d);
+}
+function legendOf(series, line) {
+  if (series.length < 2) return null;
+  return h('div', { class: 'legend' }, ...series.map(x => { const i = h('i', { class: line ? 'ln' : null }); i.style.background = x.color; return h('span', {}, i, x.name); }));
+}
+function ticks(min, max, n = 4) {
+  const span = max - min || 1, raw = span / n, p = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * p).find(v => v >= raw);
+  const out = [];
+  for (let v = Math.ceil(min / step - 1e-9) * step; v <= max + step * 1e-6; v += step) out.push(+v.toPrecision(10));
+  return out;
+}
+const widthOf = el => Math.max(260, Math.floor(el.clientWidth || 480));
+
+/** labels: x labels. series: [{name, color, values}]. Lines start at zero unless opts.min is given. */
+function lineChart(el, labels, series, fmt, opts = {}) {
+  const W = widthOf(el), H = opts.height || 210, L = 50, R = 14, T = 12, B = 26;
+  const all = series.flatMap(x => x.values).filter(v => v != null);
+  const lo = opts.min || 0, ys = ticks(lo, Math.max(...all, lo + 1e-6) * 1.04), hi = Math.max(ys[ys.length - 1], ...all);
+  const x = i => L + (W - L - R) * (labels.length < 2 ? 0.5 : i / (labels.length - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': opts.label || '', tabindex: 0 });
+  ys.forEach(v => { svg.append(s('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: 'grid' }), s('text', { x: L - 6, y: y(v) + 4, class: 'ax', 'text-anchor': 'end' }, fmt(v))); });
+  const every = Math.ceil(labels.length / Math.max(2, Math.floor((W - L) / 74)));
+  labels.forEach((t, i) => { if (i % every === 0) svg.append(s('text', { x: x(i), y: H - 8, class: 'ax', 'text-anchor': 'middle' }, t)); });
+  series.forEach(q => {
+    svg.append(s('polyline', { points: q.values.map((v, i) => (v == null ? null : `${x(i)},${y(v)}`)).filter(Boolean).join(' '), fill: 'none', stroke: q.color, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+    if (labels.length < 2 && q.values[0] != null) svg.append(s('circle', { cx: x(0), cy: y(q.values[0]), r: 4, fill: q.color }));
+  });
+  const cross = s('line', { y1: T, y2: H - B, class: 'cross', visibility: 'hidden' });
+  const dots = series.map(q => s('circle', { r: 4.5, fill: q.color, class: 'ring', visibility: 'hidden' }));
+  svg.append(cross, ...dots);
+  let at = labels.length - 1;
+  const move = (i, cx, cy) => {
+    at = i; cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+    series.forEach((q, k) => { const v = q.values[i]; dots[k].setAttribute('visibility', v == null ? 'hidden' : 'visible'); if (v != null) { dots[k].setAttribute('cx', x(i)); dots[k].setAttribute('cy', y(v)); } });
+    showTip(cx, cy, labels[i], series.map(q => ({ color: q.color, name: q.name, value: q.values[i] == null ? 'no data' : fmt(q.values[i]) })));
+  };
+  const off = () => { hideTip(); cross.setAttribute('visibility', 'hidden'); dots.forEach(d => d.setAttribute('visibility', 'hidden')); };
+  svg.onpointermove = e => { const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) * W / b.width; move(Math.max(0, Math.min(labels.length - 1, Math.round((px - L) / (W - L - R) * (labels.length - 1)))), e.clientX, e.clientY); };
+  svg.onpointerleave = off; svg.onblur = off;
+  svg.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d) return; e.preventDefault(); const b = svg.getBoundingClientRect(); const i = Math.max(0, Math.min(labels.length - 1, at + d)); move(i, b.left + x(i) * b.width / W, b.top + 40); };
+  finish(el, svg, legendOf(series, true), [opts.xName || '', ...series.map(q => q.name)], labels.map((t, i) => [t, ...series.map(q => (q.values[i] == null ? '' : fmt(q.values[i])))]));
+}
+
+/** Horizontal bars. groups: labels. series as above. opts.onPick(i) makes rows clickable; opts.picked dims the rest. opts.line draws a limit. */
+function barChart(el, groups, series, fmt, opts = {}) {
+  const W = widthOf(el), L = Math.min(opts.labelWidth || 110, W * 0.4), R = 64, bh = series.length > 1 ? 14 : 20, gap = 14, T = opts.line != null ? 20 : 4;
+  const row = series.length * (bh + 2) + gap, H = T + groups.length * row + 2;
+  const max = Math.max(...series.flatMap(q => q.values.map(v => v || 0)), opts.line || 0, 1e-9), x = v => L + (W - L - R) * Math.max(0, v) / max;
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'group', 'aria-label': opts.label || '' });
+  groups.forEach((g, i) => {
+    const y0 = T + i * row + gap / 2;
+    const G = s('g', { tabindex: 0, class: 'row' + (opts.onPick ? ' pick' : '') + (opts.picked != null && opts.picked !== i ? ' dim' : ''), role: opts.onPick ? 'button' : 'img',
+      'aria-label': `${g}: ${series.map(q => `${q.name} ${q.values[i] == null ? 'no data' : fmt(q.values[i])}`).join(', ')}` });
+    G.append(s('rect', { x: 0, y: y0 - gap / 2, width: W, height: row, fill: 'transparent' }));
+    G.append(s('text', { x: L - 8, y: y0 + (row - gap) / 2 + 4, class: 'cat', 'text-anchor': 'end' }, g));
+    series.forEach((q, k) => {
+      const v = q.values[i], y = y0 + k * (bh + 2);
+      if (v != null) {
+        const w = Math.max(1, x(v) - L), r = Math.min(4, w);
+        G.append(s('path', { d: `M${L},${y}h${w - r}q${r},0 ${r},${r}v${bh - 2 * r}q0,${r} ${-r},${r}h${-(w - r)}z`, fill: q.colors ? q.colors[i] : q.color, class: 'bar' }));
+      }
+      G.append(s('text', { x: (v == null ? L : x(v)) + 6, y: y + bh / 2 + 4, class: 'val' }, v == null ? 'no data' : fmt(v)));
+    });
+    const t = e => showTip(e.clientX, e.clientY, g, [...series.map(q => ({ color: q.colors ? q.colors[i] : q.color, name: q.name, value: q.values[i] == null ? 'no data' : fmt(q.values[i]) })), ...(opts.extra ? opts.extra(i) : [])]);
+    G.onpointermove = t; G.onpointerleave = hideTip; G.onblur = hideTip;
+    G.onfocus = () => { const b = G.getBoundingClientRect(); if (G.matches(':focus-visible')) t({ clientX: b.left + b.width / 2, clientY: b.top }); };
+    if (opts.onPick) { G.onclick = () => opts.onPick(i); G.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); opts.onPick(i); } }; }
+    svg.append(G);
+  });
+  if (opts.line != null) svg.append(s('line', { x1: x(opts.line), x2: x(opts.line), y1: 16, y2: H, class: 'limit' }), s('text', { x: x(opts.line), y: 11, class: 'ax', 'text-anchor': 'middle' }, opts.lineName));
+  finish(el, svg, legendOf(series), [opts.xName || '', ...series.map(q => q.name)], groups.map((g, i) => [g, ...series.map(q => (q.values[i] == null ? '' : fmt(q.values[i])))]));
+}
+const css = v => `var(--${v})`;
+let resizeT; const onResize = fn => addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(fn, 120); });
+
+const say = (id, ...parts) => $('#' + id).replaceChildren(...parts.map(p => (Array.isArray(p) ? h('b', {}, p[0]) : p)));
+const LABEL = { front_desk: 'Front desk', manager: 'Managers', trainer: 'Trainers' }, FOR = { front_desk: 'the front desk', manager: 'a manager', trainer: 'a trainer' }, UNIT = { inquiry: 'Inquiries', booking: 'Class bookings', enrollment: 'New sign-ups', ai_data: 'Suggestion jobs' };
+const min = v => (v >= 100 ? Math.round(v).toLocaleString() : v.toFixed(1)) + ' min', val = id => +$('#' + id).value, people = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+$('#volume').append(...PROCESSES.map(p => h('label', {}, `${UNIT[p.id] || p.name} an hour `, h('output', { for: 'v-' + p.id }), h('input', { id: 'v-' + p.id, type: 'range', min: 0, max: Math.max(4, Math.round(60 / p.every * 2.5)), step: 0.5, value: 60 / p.every }))));
+const DAYS = 60;
+function draw() {
+  document.querySelectorAll('output').forEach(o => { const id = o.getAttribute('for'), v = val(id); o.textContent = id === 'goal' ? `${v} min` : String(v); });
+  const staff = { front_desk: val('front_desk'), manager: val('manager'), trainer: val('trainer') }, hours = val('hours'), goal = val('goal');
+  const volume = Object.fromEntries(PROCESSES.map(p => [p.id, val('v-' + p.id) * p.every / 60])), base = { hours, volume, days: DAYS };
+  const need = workload(PROCESSES, volume), sweep = [1, 2, 3, 4, 5].map(n => runDays(PROCESSES, { ...base, staff: { ...staff, front_desk: n } })), r = sweep[staff.front_desk - 1];
+  const late = ROLES.filter(k => r.wait[k] > goal), worst = [...ROLES].sort((a, b) => r.wait[b] - r.wait[a])[0], v = $('#verdict');
+  v.className = 'verdict ' + (late.length ? 'no' : 'yes');
+  v.replaceChildren(h('b', {}, late.length ? `Not enough cover: people wait ${min(r.wait[worst])} on average for ${FOR[worst]}` : `This works: every average wait is under ${goal} minutes`),
+    h('p', { style: 'margin-top:6px' }, ...ROLES.filter(k => need[k] > staff[k]).map(k => `${LABEL[k]}: the work needs ${need[k].toFixed(1)} people just to keep up and you have ${staff[k]}, so the line keeps growing. `), late.length ? '' : `Longest average wait is ${min(r.wait[worst])}, for ${FOR[worst]}.`));
+  const kpi = (a, b) => h('div', { class: 'kpi' }, a, h('b', {}, b));
+  $('#kpis').replaceChildren(...ROLES.map(k => kpi(`Wait for ${FOR[k]}`, min(r.wait[k]))), kpi('Work after closing', min(r.overtime)), kpi('Staff hours a day', String(hours * (staff.front_desk + staff.manager + staff.trainer))));
+
+  barChart($('#c-sweep'), sweep.map((_, i) => people(i + 1, 'person').replace('persons', 'people')), [{ name: 'average wait', color: css('c1'), values: sweep.map(x => x.wait.front_desk) }], min, { label: 'Front desk wait by staff', xName: 'Front desk staff', labelWidth: 74, line: goal, lineName: 'your goal', picked: staff.front_desk - 1,
+    onPick: i => { $('#front_desk').value = i + 1; draw(); }, extra: i => [{ name: '9 in 10 wait less than', value: min(sweep[i].wait90.front_desk) }, { name: 'of the time busy', value: Math.round(100 * sweep[i].busy.front_desk) + '%' }] });
+  const enough = sweep.findIndex(x => x.wait.front_desk <= goal);
+  say('t-sweep', ...(enough < 0 ? ['Even five people miss your goal at this volume.'] : [[`${enough + 1} ${enough ? 'people meet' : 'person meets'} your goal`], ` of ${goal} minutes. Click a row to try it.`]));
+  const clock = r.marks.map(m => (m % 60 ? `${Math.floor(m / 60)}½ h` : `${m / 60} h`)), peak = Math.max(...r.line.front_desk);
+  lineChart($('#c-line'), clock, ROLES.map((k, i) => ({ name: LABEL[k], color: css('c' + (i + 1)), values: r.line[k] })), x => (x >= 10 ? Math.round(x) : +x.toFixed(2)) + '', { label: 'People waiting by hours since opening', xName: 'Hours open' });
+  say('t-line', 'The front desk line peaks at ', [`${peak >= 10 ? Math.round(peak) : peak.toFixed(1)} people`], ' on an average day.');
+  barChart($('#c-busy'), ROLES.map(k => LABEL[k]), [{ name: 'busy', color: css('c1'), values: ROLES.map(k => r.busy[k]) }], x => Math.round(100 * x) + '%', { label: 'Share of time busy', xName: 'Role', labelWidth: 84, extra: i => [{ name: 'people needed to keep up', value: need[ROLES[i]].toFixed(1) }, { name: 'on shift', value: staff[ROLES[i]] }] });
+  const P = PROCESSES.filter(p => r.trip[p.id].n);
+  barChart($('#c-trip'), P.map(p => (p.id === 'ai_data' ? 'AI suggestions' : p.name)), [{ name: 'average', color: css('c1'), values: P.map(p => r.trip[p.id].mean) }, { name: '9 in 10 finish within', color: css('c2'), values: P.map(p => r.trip[p.id].p90) }], min, { label: 'Time from start to finish', xName: 'Process', labelWidth: 150 });
+  const st = r.steps.sort((a, b) => b.wait - a.wait).slice(0, 6);
+  if (st.length) barChart($('#c-steps'), st.map(x => x.step), [{ name: 'average wait', color: css('c1'), values: st.map(x => x.wait) }], min, { label: 'Longest waits by step', xName: 'Step', labelWidth: 230, extra: i => [{ name: 'process', value: st[i].process }, { name: 'times a day', value: Math.round(st[i].perDay) }] }); else $('#c-steps').replaceChildren(h('p', { class: 'empty' }, 'No one needs staff at this volume.'));
+  say('t-steps', ...(st.length ? [[st[0].step], `, in ${st[0].process.toLowerCase()}, has the longest average wait.`] : []));
+}
+let timer; document.querySelectorAll('.controls input').forEach(e => { e.oninput = () => { document.querySelector(`output[for="${e.id}"]`).textContent = e.id === 'goal' ? `${e.value} min` : e.value; clearTimeout(timer); timer = setTimeout(draw, 90); }; });
+$('#reset').onclick = () => { document.querySelectorAll('.controls input').forEach(e => { e.value = e.defaultValue; }); draw(); };
+draw(); onResize(draw);
+</script></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dog adoption form — Rickey Patel</title><link rel="canonical" href="https://rickeypatel.com/projects/dog-adoption-form/"><meta name="description" content="A working adoption form with checks, saved applications and CSV export."><meta property="og:title" content="Dog adoption form · Rickey Patel"><meta property="og:description" content="A working adoption form with checks, saved applications and CSV export."><meta property="og:url" content="https://rickeypatel.com/projects/dog-adoption-form/"><meta property="og:type" content="website"><meta property="og:image" content="https://rickeypatel.com/img/og-preview.png?v=3"><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><script>try{var t=localStorage.getItem('rp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script><link rel="stylesheet" href="src/style.css"></head>
+<body><style>.rp-back{font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0A1628;padding:9px 20px;text-align:left}.rp-back a{color:#F0EDE8;text-decoration:none}.rp-back a:hover,.rp-back a:focus-visible{text-decoration:underline}</style><div class="rp-back"><a href="../../pipelines.html#dog-adoption">← Rickey Patel, about this project</a></div>
+<main>
+<h1>Dog Adoption Form</h1>
+<form id="adopt" novalidate>
+  <label>First name <input name="firstName" autocomplete="given-name"></label><p class="err" data-for="firstName"></p>
+  <label>Last name <input name="lastName" autocomplete="family-name"></label><p class="err" data-for="lastName"></p>
+  <label>Parent name (optional) <input name="parentName"></label><p class="err" data-for="parentName"></p>
+  <label>Breed type <select name="breed" id="breed"><option value="">Choose one</option></select></label><p class="err" data-for="breed"></p>
+  <fieldset id="weights"><legend>Weight class</legend></fieldset><p class="err" data-for="weight"></p>
+  <fieldset id="sexes"><legend>Sex</legend></fieldset><p class="err" data-for="sex"></p>
+  <label>Name suggestion (optional) <select name="dogName" id="dogName"><option value="">No preference</option></select></label><p class="err" data-for="dogName"></p>
+  <div class="buttons"><button type="submit">Submit</button><button type="reset">Clear</button></div>
+  <p id="status" role="status"></p>
+</form>
+<section><h2>Saved applications (<span id="count">0</span>)</h2>
+  <p class="note">Saved only in this browser. Nothing is sent anywhere.</p>
+  <ul id="list"></ul><button id="export" type="button">Export as CSV</button></section>
+</main>
+<script type="module" src="src/app.js"></script>
+</body></html>

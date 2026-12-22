@@ -1,0 +1,10 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f4f1ea;color:#1d1d1d}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:#b3261e;color:#fff}
+.bar h1{margin:0;font-size:1.6rem}.bar button{font-size:1.1rem;padding:12px 18px;border:0;border-radius:10px;background:#fff;color:#b3261e;cursor:pointer}
+.grid{display:grid;gap:18px;padding:24px}.five{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.six{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.tile{min-height:150px;font-size:1.4rem;border:0;border-radius:16px;background:#fff;box-shadow:0 2px 6px #0002;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}
+.tile:active{transform:scale(.98)}.price{color:#555}.add{color:#b3261e;font-weight:600}
+.cart,.ticket{max-width:640px;margin:24px auto;padding:0 24px}.cart li{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #ddd;list-style:none}
+.cart ul{padding:0}.qty button{width:44px;height:44px;font-size:1.3rem;margin-left:6px}.sum{font-size:1.2rem;font-weight:600}
+#name{width:100%;font-size:1.1rem;padding:12px;margin:8px 0 16px}.pay{width:100%;font-size:1.4rem;padding:18px;border:0;border-radius:12px;background:#1b6e3a;color:#fff;cursor:pointer}
+.pay[disabled]{background:#999;cursor:default}.num{font-size:3rem;font-weight:700;margin:0}

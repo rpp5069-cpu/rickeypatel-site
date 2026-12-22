@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BFA track builder — Rickey Patel</title><link rel="canonical" href="https://rickeypatel.com/projects/bfa-track-builder.html"><meta name="description" content="Build four concentration tracks and see how well they match what students took."><meta property="og:title" content="BFA track builder · Rickey Patel"><meta property="og:description" content="Build four concentration tracks and see how well they match what students took."><meta property="og:url" content="https://rickeypatel.com/projects/bfa-track-builder.html"><meta property="og:type" content="website"><meta property="og:image" content="https://rickeypatel.com/img/og-preview.png?v=3"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><script>try{var t=localStorage.getItem('rp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script><style>:root{color-scheme:light;--page:#f3f5f7;--surface:#fff;--ink:#191919;--soft:#5b6168;--line:#dfe3e8;--accent:#1b64be;--c1:#257de0;--c2:#f47230;--c3:#00b894;--rest:#9aa3ad;--good:#006c10;--bad:#b3261e;--goodbg:#e6f5e8;--badbg:#fdeceb;--warnbg:#fff3d6;--warn:#7a5200}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#101214;--surface:#191919;--ink:#efefef;--soft:#a5abb2;--line:#33383d;--accent:#84b9f3;--c1:#338ced;--c2:#e76624;--c3:#00a888;--rest:#6d757d;--good:#5fd06f;--bad:#ff8a80;--goodbg:#12301a;--badbg:#3a1715;--warnbg:#382a08;--warn:#ffd27a}}:root[data-theme="dark"]{color-scheme:dark;--page:#101214;--surface:#191919;--ink:#efefef;--soft:#a5abb2;--line:#33383d;--accent:#84b9f3;--c1:#338ced;--c2:#e76624;--c3:#00a888;--rest:#6d757d;--good:#5fd06f;--bad:#ff8a80;--goodbg:#12301a;--badbg:#3a1715;--warnbg:#382a08;--warn:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 48px}h1{font-size:1.65rem;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}h2{font-size:1.02rem;line-height:1.35;margin:0 0 2px}p{margin:0}
+.sub,.note{color:var(--soft)}.note{font-size:.86rem}.take{margin:0 0 12px;color:var(--soft);font-size:.92rem}.take b{color:var(--ink)}
+.bar-row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:20px 0 16px}label{display:grid;gap:3px;font-size:.82rem;color:var(--soft)}
+select,input,textarea,button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:7px 10px;max-width:100%}input[type=range]{padding:0;width:100%;accent-color:var(--accent)}
+button{cursor:pointer}button:hover{border-color:var(--accent)}button.go{background:#1b64be;border-color:#1b64be;color:#fff;font-weight:600}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kpis{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.kpi{flex:1 1 150px;background:var(--surface);padding:12px 14px;font-size:.84rem;color:var(--soft)}.kpi b{display:block;font-size:1.5rem;line-height:1.25;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}.wide{grid-column:1/-1}
+svg{display:block;width:100%;overflow:visible}line.grid{stroke:var(--line)}.cross{stroke:var(--soft);stroke-dasharray:3 3}.limit{stroke:var(--ink);stroke-dasharray:4 3}
+.ax{font-size:11px;fill:var(--soft)}.cat{font-size:12.5px;fill:var(--ink)}.val{font-size:12px;fill:var(--ink)}.ring{stroke:var(--surface);stroke-width:2}.row.pick{cursor:pointer}.row:hover .bar{opacity:.82}.row.dim .bar{opacity:.35}.row:focus-visible{outline-offset:-2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;margin-bottom:6px}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}.legend i.ln{height:3px;width:16px;vertical-align:middle}
+details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--soft)}.scroll{overflow-x:auto;max-width:100%}table{border-collapse:collapse;width:100%;font-size:.87rem;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--soft);font-weight:600}
+#tip{display:none;position:fixed;z-index:9;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.84rem;box-shadow:0 4px 16px #0003;max-width:280px}#tip .tt{color:var(--soft)}#tip i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}
+.empty{padding:32px 16px;text-align:center;color:var(--soft)}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 16px}[role=tab]{border:0;background:none;border-radius:0;padding:9px 14px;color:var(--soft);border-bottom:3px solid transparent}[role=tab][aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}[hidden]{display:none!important}
+
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:12px;margin-bottom:16px}.track{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}.track.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.track input{width:100%;font-weight:600;border-color:transparent;padding:4px 6px;margin-left:-6px}.track input:hover,.track input:focus{border-color:var(--line)}.slots{list-style:none;margin:8px 0;padding:0}.slots li{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:36px;border-top:1px solid var(--line);font-size:.9rem;line-height:1.3}.slots li.none{color:var(--soft)}
+.slots button{border:0;background:none;padding:4px 9px;color:var(--soft)}.slots button:hover{color:var(--bad)}.stats{font-size:.85rem;color:var(--soft)}.stats b{color:var(--ink)}.warn{color:var(--warn);font-size:.85rem;margin-top:4px}.track>button{width:100%;margin-top:10px}
+.meter{position:relative;height:22px;background:var(--page);border:1px solid var(--line);border-radius:6px;margin:34px 0 26px}.meter i{position:absolute;inset:0 auto 0 0;background:var(--c1);border-radius:5px 0 0 5px;min-width:2px}.meter span{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed var(--ink)}.meter em{position:absolute;font-style:normal;font-size:.8rem;white-space:nowrap;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+#pool{max-height:560px;overflow:auto;margin-top:10px}#pool table button{padding:3px 10px;font-size:.84rem}#pool td{white-space:normal}#pool tr.cut td{color:var(--soft)}#pool thead th{position:sticky;top:0;background:var(--surface)}
+.heat td,.heat th{white-space:normal;padding:6px 8px}.heat td.v{text-align:center;font-variant-numeric:tabular-nums}.sug{display:flex;flex-direction:column;gap:6px;margin:8px 0 0}.sug button{text-align:left}</style></head>
+<body><style>.rp-back{font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0A1628;padding:9px 20px;text-align:left}.rp-back a{color:#F0EDE8;text-decoration:none}.rp-back a:hover,.rp-back a:focus-visible{text-decoration:underline}</style><div class="rp-back"><a href="../pipelines.html#curriculum-mining">← Rickey Patel, about this project</a></div><div class="wrap">
+<h1>BFA track builder</h1>
+<p class="sub">Build four concentrations from five years of made-up enrollment records and see how well they match what students took.</p>
+<div class="bar-row"><label>Start from<select id="preset"><option value="data">Bundles the data suggests</option><option value="popular">Most-taken courses in each cluster</option><option value="empty">Empty tracks</option></select></label>
+ <label style="min-width:210px">Low-demand cut: <span id="cut-t"></span><input id="cut" type="range" min="0" max="40" step="1" value="15"></label><button id="csv" type="button">Download as CSV</button></div>
+<div class="kpis" id="kpis" aria-live="polite"></div>
+<section class="card" style="margin-bottom:16px"><h2>Share of past registrations your tracks hold</h2><p class="take" id="t-cover"></p><div class="meter" id="meter" role="img"></div><p class="note" id="t-most"></p></section>
+<div class="tracks" id="tracks"></div>
+<div class="two"><section class="card"><h2>Electives</h2><p class="take" id="t-pool"></p><div class="bar-row" style="margin:0"><label>Search<input id="find" type="search" placeholder="Title or code"></label><label>Theme<select id="theme"></select></label></div><div id="pool"></div></section>
+<section class="card"><h2 id="h-pairs"></h2><p class="take">Lift above 1 means students take the two together more often than chance.</p><div id="pairs"></div><h2 style="margin-top:18px">Good additions</h2><p class="note" id="t-sug"></p><div class="sug" id="sug"></div></section></div>
+</div><script>const DATA={"courses":[{"code":"ARTS 400","title":"Digital Imaging","theme":"Science & Technology","students":17,"regs":17},{"code":"ARTS 404","title":"Creative Coding","theme":"Science & Technology","students":143,"regs":143},{"code":"ARTS 408","title":"Light and Optics for Artists","theme":"Science & Technology","students":139,"regs":139},{"code":"ARTS 412","title":"Interactive Media","theme":"Science & Technology","students":92,"regs":92},{"code":"ARTS 416","title":"3D Modeling","theme":"Science & Technology","students":154,"regs":154},{"code":"ARTS 420","title":"Sound Design","theme":"Science & Technology","students":17,"regs":17},{"code":"ARTS 424","title":"Data Art","theme":"Science & Technology","students":6,"regs":6},{"code":"ARTS 428","title":"Photography Science","theme":"Science & Technology","students":21,"regs":21},{"code":"ARTS 432","title":"Game Art","theme":"Science & Technology","students":88,"regs":88},{"code":"ARTS 436","title":"Robotics in Art","theme":"Science & Technology","students":57,"regs":57},{"code":"ARTS 440","title":"Animation Systems","theme":"Science & Technology","students":17,"regs":17},{"code":"ARTS 444","title":"Virtual Reality Studio","theme":"Science & Technology","students":110,"regs":110},{"code":"ARTS 448","title":"Botanical Illustration","theme":"Environment & Life","students":5,"regs":5},{"code":"ARTS 452","title":"Land Art","theme":"Environment & Life","students":11,"regs":11},{"code":"ARTS 456","title":"Ecology and Design","theme":"Environment & Life","students":55,"regs":55},{"code":"ARTS 460","title":"Natural Materials","theme":"Environment & Life","students":96,"regs":96},{"code":"ARTS 464","title":"Wildlife Drawing","theme":"Environment & Life","students":7,"regs":7},{"code":"ARTS 468","title":"Sustainable Studio Practice","theme":"Environment & Life","students":17,"regs":17},{"code":"ARTS 472","title":"Landscape Painting","theme":"Environment & Life","students":69,"regs":69},{"code":"ARTS 476","title":"Water and Form","theme":"Environment & Life","students":14,"regs":14},{"code":"ARTS 480","title":"Earthworks","theme":"Environment & Life","students":75,"regs":75},{"code":"ARTS 484","title":"Field Sketching","theme":"Environment & Life","students":3,"regs":3},{"code":"ARTS 488","title":"Bio Art","theme":"Environment & Life","students":57,"regs":57},{"code":"ARTS 492","title":"Garden Design","theme":"Environment & Life","students":74,"regs":74},{"code":"ARTS 496","title":"Public Art and Policy","theme":"Policy & Society","students":1,"regs":1},{"code":"ARTS 500","title":"Arts Administration","theme":"Policy & Society","students":73,"regs":73},{"code":"ARTS 504","title":"Community Murals","theme":"Policy & Society","students":97,"regs":97},{"code":"ARTS 508","title":"Art Law and Ethics","theme":"Policy & Society","students":9,"regs":9},{"code":"ARTS 512","title":"Museum Studies","theme":"Policy & Society","students":26,"regs":26},{"code":"ARTS 516","title":"Art and Social Change","theme":"Policy & Society","students":77,"regs":77},{"code":"ARTS 520","title":"Cultural Policy","theme":"Policy & Society","students":88,"regs":88},{"code":"ARTS 524","title":"Arts Funding","theme":"Policy & Society","students":64,"regs":64},{"code":"ARTS 528","title":"Protest Graphics","theme":"Policy & Society","students":15,"regs":15},{"code":"ARTS 532","title":"Urban Art Planning","theme":"Policy & Society","students":4,"regs":4},{"code":"ARTS 536","title":"Art Education Policy","theme":"Policy & Society","students":90,"regs":90},{"code":"ARTS 540","title":"World Textiles","theme":"Arts & Culture","students":64,"regs":64},{"code":"ARTS 544","title":"Ceramics Traditions","theme":"Arts & Culture","students":29,"regs":29},{"code":"ARTS 548","title":"Printmaking History","theme":"Arts & Culture","students":48,"regs":48},{"code":"ARTS 552","title":"Calligraphy","theme":"Arts & Culture","students":80,"regs":80},{"code":"ARTS 556","title":"Folk Art","theme":"Arts & Culture","students":58,"regs":58},{"code":"ARTS 560","title":"Japanese Woodblock","theme":"Arts & Culture","students":3,"regs":3},{"code":"ARTS 564","title":"African Sculpture","theme":"Arts & Culture","students":25,"regs":25},{"code":"ARTS 568","title":"Renaissance Methods","theme":"Arts & Culture","students":30,"regs":30},{"code":"ARTS 572","title":"Indigenous Arts","theme":"Arts & Culture","students":78,"regs":78},{"code":"ARTS 576","title":"Costume and Culture","theme":"Arts & Culture","students":90,"regs":90},{"code":"ARTS 580","title":"Mask Making","theme":"Arts & Culture","students":11,"regs":11},{"code":"ARTS 584","title":"Book Arts","theme":"Arts & Culture","students":34,"regs":34}],"baskets":[[1,4,26,28,30,32],[2,4,30,35,36,38,44],[29,35,36,37,40,43,44],[15,35,41,44],[35,37,38,42,44,46],[2,4,18,41,44],[1,2,3,4,11,30,34],[2,4,11,14,34],[25,26,30,31,34],[4,18,25,26,29,31,34],[0,1,4,11],[1,4,8,11,31,37],[15,18,20,23],[6,18,20,22,29,32,42],[1,2,4],[9,17,26,29,30],[3,8,10,11,15,25,43],[7,8,25,29,31],[2,4,9],[4,5,8,18],[1,2,3,4,11],[2,36,38,44],[0,1,2,4,8,11,46],[2,3,4,8,9,11,15,29],[3,14,15,18,20,22,23],[4,7,16,34],[22,35,43,44],[2,3,8,9,29],[18,22,23,44],[1,3,4,5,7,25],[2,13,15,18,20,23,25,38],[2,4,9,11,44],[26,28,31,32,34],[1,2,3,11],[25,37,39,43],[18,20,23],[8,14,18,39,43],[14,29,30,31,32,34],[0,2,8,9,11,30],[25,26,29,31,32],[1,2,25,31,35,38],[9,22,26,27,28,29],[11,25,26,30,31],[15,38,39,43,45],[1,2,4,5,11,26],[37,38,44,46],[20,28,29,30,31,34],[8,26,35,37,38,43,44],[14,15,18,20,23,26,44],[17,25,26,30,34],[1,22,29,38,39,41,42,44],[8,14,18,19,20,23,25,37],[1,3,4,11,38],[1,2,4,6,8,26,45],[4,14,15,18,20,22,38],[1,2,22,34,37],[2,8,9,11,15,20],[35,36,38,39,43],[25,26,30],[25,26,29,31,34,43],[19,34,38,39],[2,13,14,15,18,20,22,23],[26,37,38,39,44],[1,2,9,11,23],[2,4,27,30,39,42,43,44],[1,2,4,7,11,29],[14,15,18,22,23,25,43],[18,25,28,31,34],[2,3,4,9,11,20,34],[2,3,4,11,15],[1,4,9,10,11,14,34],[0,1,4,9,11,39,44],[2,25,26,30,34],[26,29,30,32,34],[0,1,2,9,11],[2,4,5,9,10,15,26,29],[18,29,30,34,38],[1,2,3],[12,29,32,34,44],[4,30,38,42,43],[4,9,11,30,36,44],[15,18,23,25,28,29,32,34],[35,36,39,44,45,46],[1,3,9,34,43,44],[4,18,23,25,43],[4,26,29,30],[3,25,26,28,30,34],[25,26,30,31,34,42,43],[1,8,11,23,25],[3,4,8,23,42],[14,20,37,38,43,45],[2,14,15,18,20,22],[1,8,9],[2,3,8,23],[0,1,3,4,9,43],[1,2,4,34,39],[13,15,18,20,22,23],[0,2,4,15,25,37,38,44],[35,36,38,44,46],[12,15,22,35,38],[0,14,15,17,18,37],[2,4,17,23,30],[1,8,25,26,35],[4,14,25,28,30,34,35],[23,30,34,37],[2,25,26,29,30,31],[26,28,31,34],[14,20,22,23,28,43],[25,26,30,34,44],[2,3,4,9,11,40],[1,2,3,7,11,35],[39,41,44],[8,36,38,39],[15,19,20,22,35,37],[1,2,4,8],[3,4,9,10,23,30,31],[1,2,3,4,9,32],[0,1,2,3,28],[2,4,7,8,22,28],[2,3,4,11,15],[15,16,23,35],[11,20,23,37,39,45,46],[1,3,5,11,22],[1,4,9,11],[2,4,8],[1,3,4,11,38],[17,20,29,30,34],[1,3,4,5,9,11,44],[1,4,7,8,15,26,29],[26,34,35,37,43,44],[25,26,27,31,34],[1,2,4,11,38],[1,2,9,11,39],[14,18,20,22,23],[13,30,31,34,39],[10,15,20,22,23],[1,4,18,43],[1,15,21,28,37],[1,25,26,30],[14,18,29],[26,29,39,44],[15,25,30,31],[3,21,25,35,36,38,39,44],[14,15,18,20,23],[1,2,11,37],[3,7,15,35,43,46],[26,29,30,34],[1,15,25,35,43,44,45,46],[14,29,30,31,34],[1,4,11],[2,9,11,15,29],[1,2,3,8,14,37],[26,28,29,34,44],[1,3,11,26,37,43,46],[2,3,11,22,35],[4,26,27,30,34,43],[1,2,3,8,11,18,43],[36,38,39,44],[2,4,11,15,18],[15,19,20,23,42,44],[1,26,28,29,35],[26,30,35,36,38,39,43],[12,14,15,18],[29,30,31,34],[22,25,29,30,31,34],[3,4,8,9,16,35],[1,2,4,5,8,18],[2,15,30,39,44],[25,28,30,31],[2,11,14,26],[2,15,18,34,38,44],[2,3,4,11,34],[18,29,31,34],[1,9,15,34,39,41,42,43],[14,15,20,22,23,42],[26,30,34,42],[2,4,7,8],[14,15,18,20,29],[2,11,45],[1,4,11,23,26],[15,38,39,42,44,46],[19,25,30,35,38,39,42,43,44],[2,4,9,15,22],[14,15,17,18],[2,14,15,18,20,22,23,44],[2,4,8,11,26,38],[1,8,15,31],[1,4,5,7,11,26],[5,20,23,30,34,44],[3,4,8,10,34],[2,18,20,21,23,44],[0,1,2,4,7,11],[2,11,35,36,37,42,44],[1,19,25,26,29,34],[13,18,19,20,31,37],[1,25,42,43,44,46],[1,2,4,9,30],[35,37,38,39,44],[2,4,17,18,20,22,23,41],[1,8,10,23,29],[11,23,26,35,37,41,42,44],[1,2,4,11,15,20],[1,4,8,11,31],[1,4,8,9,44],[4,10,26,36,39,41],[4,43,45],[25,26,30,31,32],[1,2,4,11,28,35],[26,34,37,42],[1,3,7,30],[2,4,10,11,15,43],[2,4,7,8],[1,3,14,15],[1,2,8,34,35],[4,36,37,38,43],[1,2,4,8,10],[14,17,20,23],[1,2,10,15,38],[1,4,11,30],[35,38,39,43],[9,23,24,25,26,30,34,39],[1,2,4,25],[20,35,37,43,44],[2,18,19,23,34],[3,8,15,30],[1,2,11,39],[15,18,26,35,38,39,41,44],[14,15,20,23],[25,26,29,30,31,32],[20,22],[4,11,31,39],[4,18,26,28,30,31],[9,14,26,27,28,30,34],[1,3,4,29],[2,8,11,15,43,44],[0,2,4,9,11,23,26,44],[2,4,14,27,30,31,38,41,42],[8,25,30,31],[3,26,28,29,30,34],[18,38,43,44,46],[15,20,22,23,36],[15,22,26],[1,4,7,11,38,43],[0,1,2,3,4,8,31],[22,36,41,43,46],[2,3,6,8,18,20,22],[1,2,3,4,11,15,29],[1,2,4,11,26],[37,38,44],[1,3,11,20],[1,3,4,9,15,23,30],[2,4,11,44],[2,4,9,11,36],[10,13,15,23,31,38],[1,2,8,11,18,31],[2,4,23,26,28,30,41],[14,15,20,22,23,26,43,44],[1,3,4,8,11,44],[22,23,26,33,34,45],[2,14,20],[25,26,29,31],[2,4,30],[20,25,26,29],[14,35,37,38,43,44],[1,2,11,34,37,44],[37,42,44,46],[15,20,22,35],[29,35,36,37,43,44],[2,15,18,23,26,35],[18,20,25,29,30,44],[1,8,26,30,31,33],[4,22,37,38,42,44],[1,2,4,8],[1,4,8],[8,22,30,34],[22,23,27,30,34,43],[3,18,20,23,26,43],[13,15,19,22,25],[2,3,4,5,11,39,44],[11,18,20,25,26,29,31,34],[11,14,15,20,22,23,26],[1,2,8,11,29],[15,18,20,22,23,30,31],[1,4,7,23],[2,3,4,8],[0,11,15,18,19,20,23,44],[2,4,8,17,22],[15,22,23,31,35],[3,4,8,30,46],[1,8,15,38,39],[1,2,4,31],[14,15,20,23],[1,25,26,29,30,31],[25,29,30,31,34],[4,14,15,18,19,23,35],[14,22,37,38,39,43],[1,2,3,4,39,44],[1,4,8,11],[1,18,26,29],[2,36,37,38,39,41,42,43],[11,36,38,41,43,44],[8,22,25,26,29,31,34],[2,15,20,23,26],[9,15,17,38,42,43],[8,14,15,16,18,20,32],[15,18,20,23,44],[0,12,15,20,22,23],[26,28,29,30,31,38],[1,4,7,9,29,35],[0,1,2,4,9],[1,2,10,11],[14,35,38,39,41,43,44],[15,29,35,38,39,43],[1,2,8,11,15,42,44],[1,2,3,11,38],[1,2,3,4,8,11,18],[8,15,17,18,20,23,34],[1,3,30,31,43,44],[1,3,4,38,46],[4,26,34,37,38,41,44],[1,2,3,7,9,11,18],[20,22,35,38,43,44],[11,35,38,43,46],[2,4,8,25],[11,19,20,22,46],[23,30,38,39,41,46],[14,23,25,26,29,30,35],[7,11,14,26,38],[15,20,26,32,34],[4,26,30,34],[1,3,10,20,26,46],[4,23,37,38,39,44],[35,36,38,39],[23,25,27,29,31,37,43],[1,2,4,8,25],[8,38,43],[31,35,39,43,44],[1,4,10,20,34,35,43],[13,14,15,20,23],[1,4,5,18,25,38,44],[25,26,29,31,34],[30,35,38,39,44,46],[25,28,34,39,43,44,46],[14,19,22,23,38],[2,3,4,30,38],[1,3,4,8,31],[37,38,41,44,46],[2,3,4,11,36],[1,2,3,8,11],[1,26,29,30,34],[26,29,34],[4,35,36,46],[2,14,15,22],[3,11,29,44],[35,36,38,39,43,46],[37,38,39,40,41,43],[3,15,18,20,26,34,46],[3,20,25,26,29,30,31,43],[8,25,26,29,34],[14,15,20,22,25,43],[1,2,3,7,9,11,29,44],[25,26,29,30,31],[4,5,11,17,29,34,38],[2,9,11,29],[15,35,37,43,44],[35,38],[3,8,9,11,15,38],[1,15,18,22,23,30],[1,4,9,11],[1,4,5,9,11],[15,20,22,25,28,38],[2,3,4,7,9,13],[1,4,14,20],[25,26,34,38],[1,3,4,8,9],[1,4,6,8,11],[1,2,3,44],[29,30,31,34],[14,15,18,30],[1,3,8,11,46],[23,26,30,31,42],[1,2,4,9,11,37],[2,15,18,22,23,39,43],[8,25,26,31,46],[1,14,25,26,29,31,37],[1,2,3,8,10,11],[20,25,26,29,30],[4,13,15,17,20,41],[2,3,4,9,11,46],[20,25,26,28,29,30,31,34],[8,9,18,25,35,38,39,43],[1,5,11,18,30],[1,2,4,7,11,34,44],[35,38,42,43,44],[0,1,3,4,11],[1,3,4,5,14,43],[4,35,36,39,43,44],[1,2,4,8,34],[0,2,8,16,37,39],[1,30,34,35,36,39,43,46],[2,8,9,11,13,33],[2,3,4,8,9,11,23],[11,29,30,34,44],[4,26,29,34],[35,37,43,44],[20,26,29,31,34],[1,2,3,4,8,9],[1,3,4,9,20,39],[2,3,4,15,25,42],[35,41,42,43,44,45,46],[1,2,26,35],[1,3,8,11,22,29,34],[15,17,20,22,23],[2,4,8,9,11,25],[1,15,16,23,28],[1,4,31,32,34],[3,4,17,31,41,46],[1,2,3,4,8,29],[1,36,38,39,43],[1,4,8,23],[3,4,8,30,31,35],[3,14,15,18,22,23],[1,2,11,41,43,44],[1,4,8,18,39],[2,14,15,19,43],[4,6,10,11,17],[1,2,3,4,43,44],[8,17,20,22,23,34,43],[26,29,31,34],[14,20,38,42],[1,2,3,4,8,9,20],[18,26,27,29,34],[2,4,34],[1,3,4,5,14,22],[4,25,26,29,30,34],[2,34,38,41],[1,2,5,8,11,42],[15,35,39,41,42,43,46],[1,2,3,11,18],[3,30,33,34,36,38,39,44],[3,8,9,15,30,35],[12,37,38,39,44,45,46],[3,4,25,26,30,32,37,43],[16,31,34,39],[8,35,36,37,38,44],[14,15,20,25],[1,3,6,9,11],[1,3,18,43]],"total":2438,"suggested":[{"name":"Arts & Culture","courses":[44,37,42,41],"cluster":[35,36,37,38,39,41,42,43,44,45,46]},{"name":"Science & Technology","courses":[4,5,7,1],"cluster":[0,1,2,3,4,5,7,8,9,10,11]},{"name":"Policy & Society","courses":[26,27,28,34],"cluster":[25,26,27,28,29,30,31,32,34]},{"name":"Environment & Life","courses":[15,13,19,20],"cluster":[13,14,15,17,18,19,20,22,23]}]};
+// The math behind the page, as plain functions. tests/test_builder.py checks it against the Python package.
+// D = {courses: [{code, title, theme, students, regs}], baskets: [[course index, ...] per student], total}
+function prepare(D) {
+  const n = D.baskets.length, k = D.courses.length, joint = Array.from({ length: k }, () => new Array(k).fill(0));
+  for (const b of D.baskets) for (const i of b) for (const j of b) joint[i][j] += 1;
+  return { n, joint,
+    lift: (a, b) => (joint[a][a] && joint[b][b] ? joint[a][b] * n / (joint[a][a] * joint[b][b]) : 0),
+    cosine: (a, b) => (joint[a][a] && joint[b][b] ? joint[a][b] / Math.sqrt(joint[a][a] * joint[b][b]) : 0) };
+}
+const pairsOf = t => t.flatMap((a, i) => t.slice(i + 1).map(b => [a, b]));
+const avg = a => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+function score(D, M, track) {
+  const p = pairsOf(track);
+  return { lift: avg(p.map(([a, b]) => M.lift(a, b))), cosine: avg(p.map(([a, b]) => M.cosine(a, b))), share: track.reduce((t, i) => t + D.courses[i].regs, 0) / D.total };
+}
+/** Share of students who took at least `need` courses from any single track. */
+const fits = (D, tracks, need) => D.baskets.filter(b => tracks.some(t => t.filter(i => b.includes(i)).length >= need)).length / D.baskets.length;
+/** The most that any `count` courses could hold, and how many it takes to reach a target share. */
+function ceiling(D, count, target) {
+  const r = D.courses.map(c => c.regs).sort((a, b) => b - a); let run = 0, need = null, top = 0;
+  r.forEach((v, i) => { run += v; if (i < count) top += v; if (need == null && run / D.total >= target) need = i + 1; });
+  return { most: top / D.total, need };
+}
+/** Same percentile rule as numpy: linear between ranks. */
+function cutoff(D, pct) {
+  const s = D.courses.map(c => c.students).sort((a, b) => a - b), at = (s.length - 1) * pct / 100, lo = Math.floor(at);
+  return s[lo] + (at - lo) * ((s[lo + 1] ?? s[lo]) - s[lo]);
+}
+/** Courses that go best with a track: highest average lift, among courses at least `min` students took. */
+function suggest(D, M, track, taken, min, count = 3) {
+  return D.courses.map((c, i) => i).filter(i => !taken.has(i) && D.courses[i].students >= min)
+    .map(i => ({ i, lift: track.length ? avg(track.map(j => M.lift(i, j))) : null }))
+    .sort((a, b) => (track.length ? b.lift - a.lift : D.courses[b.i].students - D.courses[a.i].students)).slice(0, count);
+}
+if (typeof module !== 'undefined') module.exports = { prepare, score, fits, ceiling, cutoff, suggest };
+
+// Small SVG charts with hover, keyboard focus and a table view. No libraries, so the page works offline.
+const NS = 'http://www.w3.org/2000/svg';
+const $ = s => document.querySelector(s);
+function h(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k.startsWith('on')) e[k] = v;
+    else if (v === true) e.setAttribute(k, '');
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  e.append(...kids.filter(k => k != null));
+  return e;
+}
+function s(tag, attrs = {}, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+}
+const tip = h('div', { id: 'tip', role: 'status' });
+document.body.append(tip);
+function showTip(x, y, title, rows) {
+  tip.replaceChildren(h('div', { class: 'tt' }, title), ...rows.map(r => {
+    const key = h('i'); if (r.color) key.style.background = r.color; else key.style.visibility = 'hidden';
+    return h('div', {}, key, h('b', {}, r.value), ' ' + r.name);
+  }));
+  tip.style.display = 'block';
+  const w = tip.offsetWidth, ht = tip.offsetHeight;
+  tip.style.left = Math.max(6, Math.min(x + 14, innerWidth - w - 6)) + 'px';
+  tip.style.top = Math.max(6, y - ht - 12 < 6 ? y + 16 : y - ht - 12) + 'px';
+}
+const hideTip = () => { tip.style.display = 'none'; };
+addEventListener('scroll', hideTip, { passive: true });
+
+function table(cols, rows) {
+  return h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, ...cols.map(c => h('th', { scope: 'col' }, c)))),
+    h('tbody', {}, ...rows.map(r => h('tr', {}, ...r.map(v => h('td', { class: typeof v === 'number' ? 'n' : null }, v == null ? '' : typeof v === 'number' ? v.toLocaleString() : String(v))))))));
+}
+const openTables = new Set();
+function finish(el, svg, legend, cols, rows) {
+  const d = h('details', { ontoggle: () => (d.open ? openTables.add(el.id) : openTables.delete(el.id)) }, h('summary', {}, 'Show as table'), table(cols, rows));
+  d.open = openTables.has(el.id);
+  el.replaceChildren(...(legend ? [legend] : []), svg, d);
+}
+function legendOf(series, line) {
+  if (series.length < 2) return null;
+  return h('div', { class: 'legend' }, ...series.map(x => { const i = h('i', { class: line ? 'ln' : null }); i.style.background = x.color; return h('span', {}, i, x.name); }));
+}
+function ticks(min, max, n = 4) {
+  const span = max - min || 1, raw = span / n, p = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * p).find(v => v >= raw);
+  const out = [];
+  for (let v = Math.ceil(min / step - 1e-9) * step; v <= max + step * 1e-6; v += step) out.push(+v.toPrecision(10));
+  return out;
+}
+const widthOf = el => Math.max(260, Math.floor(el.clientWidth || 480));
+
+/** labels: x labels. series: [{name, color, values}]. Lines start at zero unless opts.min is given. */
+function lineChart(el, labels, series, fmt, opts = {}) {
+  const W = widthOf(el), H = opts.height || 210, L = 50, R = 14, T = 12, B = 26;
+  const all = series.flatMap(x => x.values).filter(v => v != null);
+  const lo = opts.min || 0, ys = ticks(lo, Math.max(...all, lo + 1e-6) * 1.04), hi = Math.max(ys[ys.length - 1], ...all);
+  const x = i => L + (W - L - R) * (labels.length < 2 ? 0.5 : i / (labels.length - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': opts.label || '', tabindex: 0 });
+  ys.forEach(v => { svg.append(s('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: 'grid' }), s('text', { x: L - 6, y: y(v) + 4, class: 'ax', 'text-anchor': 'end' }, fmt(v))); });
+  const every = Math.ceil(labels.length / Math.max(2, Math.floor((W - L) / 74)));
+  labels.forEach((t, i) => { if (i % every === 0) svg.append(s('text', { x: x(i), y: H - 8, class: 'ax', 'text-anchor': 'middle' }, t)); });
+  series.forEach(q => {
+    svg.append(s('polyline', { points: q.values.map((v, i) => (v == null ? null : `${x(i)},${y(v)}`)).filter(Boolean).join(' '), fill: 'none', stroke: q.color, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+    if (labels.length < 2 && q.values[0] != null) svg.append(s('circle', { cx: x(0), cy: y(q.values[0]), r: 4, fill: q.color }));
+  });
+  const cross = s('line', { y1: T, y2: H - B, class: 'cross', visibility: 'hidden' });
+  const dots = series.map(q => s('circle', { r: 4.5, fill: q.color, class: 'ring', visibility: 'hidden' }));
+  svg.append(cross, ...dots);
+  let at = labels.length - 1;
+  const move = (i, cx, cy) => {
+    at = i; cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+    series.forEach((q, k) => { const v = q.values[i]; dots[k].setAttribute('visibility', v == null ? 'hidden' : 'visible'); if (v != null) { dots[k].setAttribute('cx', x(i)); dots[k].setAttribute('cy', y(v)); } });
+    showTip(cx, cy, labels[i], series.map(q => ({ color: q.color, name: q.name, value: q.values[i] == null ? 'no data' : fmt(q.values[i]) })));
+  };
+  const off = () => { hideTip(); cross.setAttribute('visibility', 'hidden'); dots.forEach(d => d.setAttribute('visibility', 'hidden')); };
+  svg.onpointermove = e => { const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) * W / b.width; move(Math.max(0, Math.min(labels.length - 1, Math.round((px - L) / (W - L - R) * (labels.length - 1)))), e.clientX, e.clientY); };
+  svg.onpointerleave = off; svg.onblur = off;
+  svg.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d) return; e.preventDefault(); const b = svg.getBoundingClientRect(); const i = Math.max(0, Math.min(labels.length - 1, at + d)); move(i, b.left + x(i) * b.width / W, b.top + 40); };
+  finish(el, svg, legendOf(series, true), [opts.xName || '', ...series.map(q => q.name)], labels.map((t, i) => [t, ...series.map(q => (q.values[i] == null ? '' : fmt(q.values[i])))]));
+}
+
+/** Horizontal bars. groups: labels. series as above. opts.onPick(i) makes rows clickable; opts.picked dims the rest. opts.line draws a limit. */
+function barChart(el, groups, series, fmt, opts = {}) {
+  const W = widthOf(el), L = Math.min(opts.labelWidth || 110, W * 0.4), R = 64, bh = series.length > 1 ? 14 : 20, gap = 14, T = opts.line != null ? 20 : 4;
+  const row = series.length * (bh + 2) + gap, H = T + groups.length * row + 2;
+  const max = Math.max(...series.flatMap(q => q.values.map(v => v || 0)), opts.line || 0, 1e-9), x = v => L + (W - L - R) * Math.max(0, v) / max;
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'group', 'aria-label': opts.label || '' });
+  groups.forEach((g, i) => {
+    const y0 = T + i * row + gap / 2;
+    const G = s('g', { tabindex: 0, class: 'row' + (opts.onPick ? ' pick' : '') + (opts.picked != null && opts.picked !== i ? ' dim' : ''), role: opts.onPick ? 'button' : 'img',
+      'aria-label': `${g}: ${series.map(q => `${q.name} ${q.values[i] == null ? 'no data' : fmt(q.values[i])}`).join(', ')}` });
+    G.append(s('rect', { x: 0, y: y0 - gap / 2, width: W, height: row, fill: 'transparent' }));
+    G.append(s('text', { x: L - 8, y: y0 + (row - gap) / 2 + 4, class: 'cat', 'text-anchor': 'end' }, g));
+    series.forEach((q, k) => {
+      const v = q.values[i], y = y0 + k * (bh + 2);
+      if (v != null) {
+        const w = Math.max(1, x(v) - L), r = Math.min(4, w);
+        G.append(s('path', { d: `M${L},${y}h${w - r}q${r},0 ${r},${r}v${bh - 2 * r}q0,${r} ${-r},${r}h${-(w - r)}z`, fill: q.colors ? q.colors[i] : q.color, class: 'bar' }));
+      }
+      G.append(s('text', { x: (v == null ? L : x(v)) + 6, y: y + bh / 2 + 4, class: 'val' }, v == null ? 'no data' : fmt(v)));
+    });
+    const t = e => showTip(e.clientX, e.clientY, g, [...series.map(q => ({ color: q.colors ? q.colors[i] : q.color, name: q.name, value: q.values[i] == null ? 'no data' : fmt(q.values[i]) })), ...(opts.extra ? opts.extra(i) : [])]);
+    G.onpointermove = t; G.onpointerleave = hideTip; G.onblur = hideTip;
+    G.onfocus = () => { const b = G.getBoundingClientRect(); if (G.matches(':focus-visible')) t({ clientX: b.left + b.width / 2, clientY: b.top }); };
+    if (opts.onPick) { G.onclick = () => opts.onPick(i); G.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); opts.onPick(i); } }; }
+    svg.append(G);
+  });
+  if (opts.line != null) svg.append(s('line', { x1: x(opts.line), x2: x(opts.line), y1: 16, y2: H, class: 'limit' }), s('text', { x: x(opts.line), y: 11, class: 'ax', 'text-anchor': 'middle' }, opts.lineName));
+  finish(el, svg, legendOf(series), [opts.xName || '', ...series.map(q => q.name)], groups.map((g, i) => [g, ...series.map(q => (q.values[i] == null ? '' : fmt(q.values[i])))]));
+}
+const css = v => `var(--${v})`;
+let resizeT; const onResize = fn => addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(fn, 120); });
+
+const M = prepare(DATA), SIZE = 4, TARGET = 0.7, pct = v => (100 * v).toFixed(1) + '%', C = DATA.courses;
+const say = (id, ...parts) => $('#' + id).replaceChildren(...parts.map(p => (Array.isArray(p) ? h('b', {}, p[0]) : p)));
+let tracks, on = 0, min = cutoff(DATA, 15), from = 'data';
+
+function load(kind) {
+  from = kind; on = 0;
+  tracks = DATA.suggested.map((t, k) => ({ name: kind === 'empty' ? `Track ${k + 1}` : t.name,
+    courses: kind === 'data' ? [...t.courses] : kind === 'popular' ? [...t.cluster].sort((a, b) => C[b].regs - C[a].regs).slice(0, SIZE) : [] }));
+  draw();
+}
+const used = () => new Set(tracks.flatMap(t => t.courses));
+function add(i) { const t = tracks[on]; if (t.courses.length < SIZE && !used().has(i)) { t.courses.push(i); if (t.courses.length === SIZE) { const next = tracks.findIndex(x => x.courses.length < SIZE); if (next >= 0) on = next; } draw(); } }
+function drop(k, i) { tracks[k].courses = tracks[k].courses.filter(x => x !== i); on = k; draw(); }
+
+function draw() {
+  const all = tracks.map(t => t.courses), n = used().size, sc = all.map(t => score(DATA, M, t)), share = sc.reduce((t, x) => t + x.share, 0), top = ceiling(DATA, SIZE * tracks.length, TARGET);
+  const kpi = (a, b) => h('div', { class: 'kpi' }, a, h('b', {}, b));
+  $('#kpis').replaceChildren(kpi('Courses placed', `${n} of ${SIZE * tracks.length}`), kpi('Share of past registrations', pct(share)), kpi('Took 2+ courses in one track', pct(fits(DATA, all, 2))), kpi('Took 3+ courses in one track', pct(fits(DATA, all, 3))), kpi('Below the demand cut', String([...used()].filter(i => C[i].students < min).length)));
+
+  say('t-cover', 'Your tracks hold ', [pct(share)], share >= TARGET ? ', which meets the 70% target.' : `, ${(100 * (TARGET - share)).toFixed(1)} points short of the 70% target.`);
+  const m = $('#meter'); m.setAttribute('aria-label', `${pct(share)} held, target 70%, most possible ${pct(top.most)}`);
+  const line = (v, t, where) => [h('span', { style: `left:${100 * v}%` }), h('em', { style: `right:${100 - 100 * v}%;${where}:-28px` }, t)];
+  m.replaceChildren(h('i', { style: `width:${100 * share}%` }), ...line(TARGET, 'target 70%', 'top'), ...line(top.most, `most possible ${pct(top.most)}`, 'bottom'));
+  $('#t-most').textContent = top.most < TARGET ? `Even the ${SIZE * tracks.length} most-taken electives hold only ${pct(top.most)}, so four 4-course tracks can't reach 70% on this data. It would take at least ${top.need} courses.` : `The ${SIZE * tracks.length} most-taken electives hold ${pct(top.most)}, so 70% is within reach.`;
+
+  $('#tracks').replaceChildren(...tracks.map((t, k) => {
+    const x = sc[k], warn = [];
+    if (t.courses.length && t.courses.length < 3) warn.push('Needs at least 3 courses.');
+    if (x.lift != null && x.lift <= 1) warn.push('Students take these together no more than by chance.');
+    const low = t.courses.filter(i => C[i].students < min); if (low.length) warn.push(`Below the demand cut: ${low.map(i => C[i].title).join(', ')}.`);
+    return h('section', { class: 'track' + (k === on ? ' on' : ''), 'aria-label': t.name }, h('input', { value: t.name, maxlength: 40, 'aria-label': `Name of track ${k + 1}`, onchange: e => { t.name = e.target.value.trim() || `Track ${k + 1}`; draw(); } }),
+      h('ul', { class: 'slots' }, ...Array.from({ length: SIZE }, (_, s) => { const i = t.courses[s]; return i == null ? h('li', { class: 'none' }, 'Open spot') : h('li', {}, C[i].title, h('button', { type: 'button', 'aria-label': `Remove ${C[i].title}`, onclick: () => drop(k, i) }, '✕')); })),
+      h('div', { class: 'stats' }, 'Lift ', h('b', {}, x.lift == null ? 'none yet' : x.lift.toFixed(2)), ' · Holds ', h('b', {}, pct(x.share))), ...warn.map(w => h('p', { class: 'warn' }, '⚠ ' + w)),
+      h('button', { type: 'button', 'aria-pressed': String(k === on), onclick: () => { on = k; draw(); } }, k === on ? 'Adding to this track' : 'Add courses here'));
+  }));
+  pool(); pairs();
+  $('#preset').value = from; $('#cut-t').textContent = `percentile ${$('#cut').value}, ${min.toFixed(1)} students`;
+}
+function pool() {
+  const q = $('#find').value.trim().toLowerCase(), th = $('#theme').value, u = used(), full = tracks[on].courses.length >= SIZE;
+  const rows = C.map((c, i) => ({ ...c, i })).filter(c => (!th || c.theme === th) && (!q || `${c.code} ${c.title}`.toLowerCase().includes(q))).sort((a, b) => b.students - a.students);
+  say('t-pool', full ? `${tracks[on].name} is full. Remove a course to add another.` : `Adding to ${tracks[on].name}.`, ` ${C.filter(c => c.students < min).length} of ${C.length} electives fall below the cut and show in gray.`);
+  const at = $('#pool').scrollTop;
+  $('#pool').replaceChildren(rows.length ? h('table', {}, h('thead', {}, h('tr', {}, ...['Course', 'Students', ''].map(t => h('th', { scope: 'col' }, t)))), h('tbody', {}, ...rows.map(c => { const k = tracks.findIndex(t => t.courses.includes(c.i));
+    return h('tr', { class: c.students < min ? 'cut' : null }, h('td', {}, c.title, h('div', { class: 'note' }, `${c.code} · ${c.theme}`)), h('td', {}, String(c.students)), h('td', {}, k >= 0 ? h('span', { class: 'note' }, `In ${tracks[k].name}`) : h('button', { type: 'button', disabled: full, 'aria-label': `Add ${c.title}`, onclick: () => add(c.i) }, 'Add'))); }))) : h('p', { class: 'empty' }, 'No electives match.'));
+  $('#pool').scrollTop = at;
+}
+function pairs() {
+  const t = tracks[on]; $('#h-pairs').textContent = `How well ${t.name} fits together`;
+  const cell = v => h('td', { class: 'v', style: v > 1 ? `background:color-mix(in srgb, var(--c1) ${Math.min(45, Math.round((v - 1) * 14))}%, transparent)` : `background:color-mix(in srgb, var(--c2) ${Math.round((1 - v) * 40)}%, transparent)` }, v.toFixed(2));
+  $('#pairs').replaceChildren(t.courses.length > 1 ? h('div', { class: 'scroll' }, h('table', { class: 'heat' }, h('thead', {}, h('tr', {}, h('th'), ...t.courses.slice(1).map(j => h('th', { scope: 'col' }, C[j].title)))),
+    h('tbody', {}, ...t.courses.slice(0, -1).map((a, r) => h('tr', {}, h('th', { scope: 'row' }, C[a].title), ...t.courses.slice(1).map((b, c) => (c >= r ? cell(M.lift(a, b)) : h('td')))))))) : h('p', { class: 'sub' }, 'Add two or more courses to compare them.'));
+  const s = suggest(DATA, M, t.courses, used(), min), full = t.courses.length >= SIZE;
+  $('#t-sug').textContent = full ? 'This track is full. These would fit best if you made room.' : t.courses.length ? 'Highest average lift with the courses already here.' : 'The most-taken courses still free.';
+  $('#sug').replaceChildren(...s.map(x => h('button', { type: 'button', disabled: full, onclick: () => add(x.i) }, `${C[x.i].title}, ${x.lift == null ? `${C[x.i].students} students` : `lift ${x.lift.toFixed(2)}`}`)));
+}
+$('#theme').replaceChildren(new Option('All themes', ''), ...[...new Set(C.map(c => c.theme))].map(t => new Option(t, t)));
+$('#preset').onchange = e => load(e.target.value); $('#find').oninput = pool; $('#theme').onchange = pool;
+$('#cut').oninput = e => { min = cutoff(DATA, +e.target.value); draw(); };
+$('#csv').onclick = () => {
+  const q = v => { const s = String(v); return `"${(/^[=+\-@]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`; };   // a leading = would run as a formula in Excel
+  const rows = [['track', 'course_code', 'title', 'students'], ...tracks.flatMap(t => t.courses.map(i => [t.name, C[i].code, C[i].title, C[i].students]))];
+  const a = h('a', { href: URL.createObjectURL(new Blob([rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' })), download: 'bfa-tracks.csv' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+load('data');
+</script></body></html>

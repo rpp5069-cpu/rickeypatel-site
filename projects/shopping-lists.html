@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopping lists — Rickey Patel</title><link rel="canonical" href="https://rickeypatel.com/projects/shopping-lists.html"><meta name="description" content="A web version of my Java shopping list app, with CSV import and export."><meta property="og:title" content="Shopping lists · Rickey Patel"><meta property="og:description" content="A web version of my Java shopping list app, with CSV import and export."><meta property="og:url" content="https://rickeypatel.com/projects/shopping-lists.html"><meta property="og:type" content="website"><meta property="og:image" content="https://rickeypatel.com/img/og-preview.png?v=3"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><script>try{var t=localStorage.getItem('rp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script><style>:root{color-scheme:light;--page:#f3f5f7;--surface:#fff;--ink:#191919;--soft:#5b6168;--line:#dfe3e8;--accent:#1b64be;--c1:#257de0;--c2:#f47230;--c3:#00b894;--rest:#9aa3ad;--good:#006c10;--bad:#b3261e;--goodbg:#e6f5e8;--badbg:#fdeceb;--warnbg:#fff3d6;--warn:#7a5200}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#101214;--surface:#191919;--ink:#efefef;--soft:#a5abb2;--line:#33383d;--accent:#84b9f3;--c1:#338ced;--c2:#e76624;--c3:#00a888;--rest:#6d757d;--good:#5fd06f;--bad:#ff8a80;--goodbg:#12301a;--badbg:#3a1715;--warnbg:#382a08;--warn:#ffd27a}}:root[data-theme="dark"]{color-scheme:dark;--page:#101214;--surface:#191919;--ink:#efefef;--soft:#a5abb2;--line:#33383d;--accent:#84b9f3;--c1:#338ced;--c2:#e76624;--c3:#00a888;--rest:#6d757d;--good:#5fd06f;--bad:#ff8a80;--goodbg:#12301a;--badbg:#3a1715;--warnbg:#382a08;--warn:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 48px}h1{font-size:1.65rem;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}h2{font-size:1.02rem;line-height:1.35;margin:0 0 2px}p{margin:0}
+.sub,.note{color:var(--soft)}.note{font-size:.86rem}.take{margin:0 0 12px;color:var(--soft);font-size:.92rem}.take b{color:var(--ink)}
+.bar-row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:20px 0 16px}label{display:grid;gap:3px;font-size:.82rem;color:var(--soft)}
+select,input,textarea,button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:7px 10px;max-width:100%}input[type=range]{padding:0;width:100%;accent-color:var(--accent)}
+button{cursor:pointer}button:hover{border-color:var(--accent)}button.go{background:#1b64be;border-color:#1b64be;color:#fff;font-weight:600}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kpis{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.kpi{flex:1 1 150px;background:var(--surface);padding:12px 14px;font-size:.84rem;color:var(--soft)}.kpi b{display:block;font-size:1.5rem;line-height:1.25;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}.wide{grid-column:1/-1}
+svg{display:block;width:100%;overflow:visible}line.grid{stroke:var(--line)}.cross{stroke:var(--soft);stroke-dasharray:3 3}.limit{stroke:var(--ink);stroke-dasharray:4 3}
+.ax{font-size:11px;fill:var(--soft)}.cat{font-size:12.5px;fill:var(--ink)}.val{font-size:12px;fill:var(--ink)}.ring{stroke:var(--surface);stroke-width:2}.row.pick{cursor:pointer}.row:hover .bar{opacity:.82}.row.dim .bar{opacity:.35}.row:focus-visible{outline-offset:-2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;margin-bottom:6px}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}.legend i.ln{height:3px;width:16px;vertical-align:middle}
+details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--soft)}.scroll{overflow-x:auto;max-width:100%}table{border-collapse:collapse;width:100%;font-size:.87rem;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--soft);font-weight:600}
+#tip{display:none;position:fixed;z-index:9;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.84rem;box-shadow:0 4px 16px #0003;max-width:280px}#tip .tt{color:var(--soft)}#tip i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}
+.empty{padding:32px 16px;text-align:center;color:var(--soft)}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 16px}[role=tab]{border:0;background:none;border-radius:0;padding:9px 14px;color:var(--soft);border-bottom:3px solid transparent}[role=tab][aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}[hidden]{display:none!important}
+</style><style>
+.wrap{max-width:920px}.two{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start;margin-top:18px}@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+#lists{list-style:none;margin:0 0 12px;padding:0}#lists button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;background:none;padding:9px 10px;overflow-wrap:anywhere}#lists button[aria-current=true]{background:var(--page);font-weight:600}#lists span+span{color:var(--soft);font-weight:400;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row input[type=text]{flex:1 1 150px;min-width:0}.row input[type=number]{width:76px}h2{font-size:1.25rem;overflow-wrap:anywhere}
+#items{list-style:none;margin:14px 0 0;padding:0}#items li{border-top:1px solid var(--line);padding:6px 0;display:flex;align-items:center;gap:10px;min-height:48px}#items .tick{display:flex;align-items:center;gap:12px;flex:1;min-width:0;color:var(--ink);font-size:1rem;cursor:pointer;padding:5px 0}#items .tick input{width:20px;height:20px;flex:none}#items .name{overflow-wrap:anywhere}#items .got .name{text-decoration:line-through;color:var(--soft)}
+#items .q{color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}.quiet{border:0;background:none;color:var(--soft);padding:7px 9px}.quiet:hover{color:var(--accent)}form.edit{flex:1}#msg{min-height:1.5em;margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}#msg.bad{color:var(--bad)}#msg ul{margin:0;padding-left:20px;flex-basis:100%;font-size:.9rem}.foot{margin-top:18px}</style></head>
+<body><style>.rp-back{font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0A1628;padding:9px 20px;text-align:left}.rp-back a{color:#F0EDE8;text-decoration:none}.rp-back a:hover,.rp-back a:focus-visible{text-decoration:underline}</style><div class="rp-back"><a href="../pipelines.html#shopping-list">← Rickey Patel, about this project</a></div><div class="wrap"><h1>Shopping lists</h1><p class="sub">Saved in this browser only. Nothing is sent anywhere.</p>
+<p id="msg" role="status"></p>
+<div class="two"><nav class="card" aria-label="Lists"><ul id="lists"></ul><form class="row" id="new"><input type="text" id="newname" placeholder="New list" aria-label="Name of the new list" autocomplete="off"><button>Create</button></form></nav>
+<main class="card" id="main"></main></div>
+<div class="row foot"><button type="button" id="export">Export to CSV</button><button type="button" id="pick">Import from CSV</button><input type="file" id="file" accept=".csv,text/csv" hidden><span class="note">The files work in the Java app too.</span></div></div>
+<script>const $ = s => document.querySelector(s);
+function h(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v === true) e.setAttribute(k, ''); else if (v !== false && v != null) e.setAttribute(k, v); }
+  e.append(...kids.filter(k => k != null)); return e;
+}
+</script><script>// The same rules as the Java classes, for the browser. Each function changes the store it's given or throws an Error that says why not.
+// A store is an array of {name, products: [{name, quantity, inCart}]}.
+const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+function productName(s) { const n = s.trim(); if (!n) throw new Error("Product name can't be blank"); if (n.length > 60) throw new Error('Product name must be 60 characters or fewer'); return n; }
+function quantity(q) { if (!Number.isInteger(q) || q < 1 || q > 999) throw new Error('Quantity must be between 1 and 999'); return q; }
+function listName(s) { const n = s.trim(); if (!n) throw new Error("List name can't be blank"); return n; }
+const findList = (store, name) => store.find(l => same(l.name, name)), findProduct = (list, name) => list.products.find(p => same(p.name, name));
+
+function createList(store, name) { if (findList(store, name)) throw new Error(`A list called "${name.trim()}" already exists`); const l = { name: listName(name), products: [] }; store.push(l); return l; }
+function renameList(store, list, name) { const other = findList(store, name); if (other && other !== list) throw new Error(`A list called "${name.trim()}" already exists`); list.name = listName(name); }
+/** Adds a product, or adds to the quantity if it's already on the list. */
+function addProduct(list, name, q) { quantity(q); const old = findProduct(list, name); if (old) { old.quantity = Math.min(999, old.quantity + q); return old; } const p = { name: productName(name), quantity: q, inCart: false }; list.products.push(p); return p; }
+function editProduct(list, p, name, q) { const other = findProduct(list, name); if (other && other !== p) throw new Error(`"${name.trim()}" is already on this list`); const n = productName(name); quantity(q); p.name = n; p.quantity = q; }
+const order = (a, b) => { const x = a.name.toUpperCase().toLowerCase(), y = b.name.toUpperCase().toLowerCase(); return x < y ? -1 : x > y ? 1 : 0; };
+function sortProducts(list, down) { list.products.sort((a, b) => (down ? order(b, a) : order(a, b))); }
+
+const HEADER = 'list,product,quantity,in_cart', quote = s => (/[",]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
+const toCsv = store => [HEADER, ...store.flatMap(l => l.products.map(p => [quote(l.name), quote(p.name), p.quantity, p.inCart].join(',')))].join('\n') + '\n';
+function split(line) { const out = []; let cur = '', quoted = false; for (let i = 0; i < line.length; i++) { const c = line[i]; if (quoted) { if (c === '"' && line[i + 1] === '"') { cur += '"'; i++; } else if (c === '"') quoted = false; else cur += c; } else if (c === '"') quoted = true; else if (c === ',') { out.push(cur); cur = ''; } else cur += c; } return [...out, cur]; }
+/** Reads a CSV. Bad rows are skipped and explained in problems. */
+function fromCsv(text) {
+  const lists = [], problems = [];
+  text.replace(/^\uFEFF/, '').split(/\r\n|\n|\r/).forEach((line, i) => {
+    if (!line.trim() || (i === 0 && line.trim().toLowerCase() === HEADER)) return;
+    try {
+      const f = split(line); if (f.length !== 4) throw new Error(`expected 4 columns, found ${f.length}`);
+      const l = findList(lists, f[0]) || { name: listName(f[0]), products: [] }, q = f[2].trim(); if (!/^[+-]?\d+$/.test(q)) throw new Error(`"${q}" isn't a whole number`);
+      addProduct(l, f[1], +q).inCart = f[3].trim().toLowerCase() === 'true'; if (!lists.includes(l)) lists.push(l);
+    } catch (e) { problems.push(`Line ${i + 1}: ${e.message}`); }
+  });
+  return { lists, problems };
+}
+/** Adds imported lists, replacing any with the same name. */
+function merge(store, lists) { for (const l of lists) { const i = store.findIndex(x => same(x.name, l.name)); if (i >= 0) store.splice(i, 1); store.push(l); } }
+if (typeof module !== 'undefined') module.exports = { findList, findProduct, createList, renameList, addProduct, editProduct, sortProducts, toCsv, fromCsv, merge };
+</script><script>const KEY = 'shopping-lists';
+let store = [], on = 0, editing = null, past = null;
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(s)) store = s; } catch { /* nothing saved, or this browser blocks storage */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); return true; } catch { return false; } };
+function say(text, { bad, undo, list } = {}) { const m = $('#msg'); m.className = bad ? 'bad' : ''; m.replaceChildren(...[text, undo ? h('button', { type: 'button', onclick: () => { store = past.store; on = past.on; past = null; save(); draw(); say('Put back.'); } }, 'Undo') : null, list && list.length ? h('ul', {}, ...list.slice(0, 8).map(t => h('li', {}, t)), list.length > 8 ? h('li', {}, `and ${list.length - 8} more`) : null) : null].filter(x => x != null)); }
+/** Runs a change, saves it and redraws. Anything the rules refuse is shown instead. */
+function change(fn, done, canUndo) {
+  const before = { store: structuredClone(store), on };
+  try { fn(); } catch (e) { say(e.message, { bad: true }); return false; }
+  past = canUndo ? before : null; const ok = save(); draw();
+  if (!ok) say("That worked, but this browser won't save it. Export to CSV to keep your lists.", { bad: true }); else say(done || '', { undo: canUndo }); return true;
+}
+function focusOn(sel) { const e = $(sel); if (e) e.focus(); }
+
+function draw() {
+  on = Math.max(0, Math.min(on, store.length - 1)); const l = store[on];
+  $('#lists').replaceChildren(...store.map((x, i) => h('li', {}, h('button', { type: 'button', 'aria-current': String(i === on), onclick: () => { on = i; editing = null; draw(); say(''); } }, h('span', {}, x.name), h('span', {}, `${x.products.filter(p => p.inCart).length} of ${x.products.length}`)))));
+  if (!l) { $('#main').replaceChildren(h('p', { class: 'empty' }, 'No lists yet. Create one, or import a CSV.')); return; }
+  const left = l.products.filter(p => !p.inCart).length;
+  const head = editing === 'list' ? h('form', { class: 'row', onsubmit: e => { e.preventDefault(); const v = $('#listname').value; if (change(() => renameList(store, l, v), 'Renamed.')) { editing = null; draw(); } } }, h('input', { type: 'text', id: 'listname', value: l.name, 'aria-label': 'List name' }), h('button', { class: 'go' }, 'Save'), h('button', { type: 'button', onclick: () => { editing = null; draw(); } }, 'Cancel'))
+    : h('div', { class: 'row' }, h('h2', { style: 'flex:1' }, l.name), h('button', { type: 'button', class: 'quiet', onclick: () => { editing = 'list'; draw(); focusOn('#listname'); } }, 'Rename'), h('button', { type: 'button', class: 'quiet', onclick: () => change(() => { store.splice(on, 1); }, `Deleted ${l.name}.`, true) }, 'Delete list'));
+  const add = h('form', { class: 'row', style: 'margin-top:12px', onsubmit: e => { e.preventDefault(); const n = $('#pname').value, q = Number($('#pqty').value), had = findProduct(l, n); if (change(() => addProduct(l, n, q), had ? `${had.name} was already here, so it's now ${Math.min(999, had.quantity + q)}.` : '')) focusOn('#pname'); } },
+    h('input', { type: 'text', id: 'pname', placeholder: 'Add a product', 'aria-label': 'Product', autocomplete: 'off' }), h('input', { type: 'number', id: 'pqty', value: 1, min: 1, max: 999, 'aria-label': 'Quantity' }), h('button', { class: 'go' }, 'Add'));
+  const items = l.products.map((p, i) => (editing === i ? h('li', {}, h('form', { class: 'row edit', onsubmit: e => { e.preventDefault(); const n = $('#ename').value, q = Number($('#eqty').value); if (change(() => editProduct(l, p, n, q), 'Saved.')) { editing = null; draw(); } } }, h('input', { type: 'text', id: 'ename', value: p.name, 'aria-label': 'Product name' }), h('input', { type: 'number', id: 'eqty', value: p.quantity, min: 1, max: 999, 'aria-label': 'Quantity' }), h('button', { class: 'go' }, 'Save'), h('button', { type: 'button', onclick: () => { editing = null; draw(); } }, 'Cancel')))
+    : h('li', { class: p.inCart ? 'got' : null }, h('label', { class: 'tick' }, h('input', { type: 'checkbox', id: 'tick-' + i, checked: p.inCart, onchange: () => { change(() => { p.inCart = !p.inCart; }); focusOn('#tick-' + i); } }), h('span', { class: 'name' }, p.name)), h('span', { class: 'q' }, `× ${p.quantity}`), h('button', { type: 'button', class: 'quiet', 'aria-label': `Edit ${p.name}`, onclick: () => { editing = i; draw(); focusOn('#ename'); } }, 'Edit'), h('button', { type: 'button', class: 'quiet', 'aria-label': `Delete ${p.name}`, onclick: () => change(() => { l.products.splice(i, 1); }, `Deleted ${p.name}.`, true) }, 'Delete'))));
+  $('#main').replaceChildren(head, h('p', { class: 'sub' }, !l.products.length ? 'Nothing on this list yet.' : left ? `${left} still to get.` : 'Everything is in the cart.'), add, h('ul', { id: 'items' }, ...items),
+    ...(l.products.length > 1 ? [h('div', { class: 'row', style: 'margin-top:12px' }, h('button', { type: 'button', onclick: () => change(() => { editing = null; sortProducts(l); }) }, 'Sort A to Z'), h('button', { type: 'button', onclick: () => change(() => { editing = null; sortProducts(l, true); }) }, 'Sort Z to A'))] : []));
+}
+$('#new').onsubmit = e => { e.preventDefault(); const n = $('#newname').value; if (change(() => { createList(store, n); on = store.length - 1; editing = null; })) { $('#newname').value = ''; focusOn('#pname'); } };
+$('#export').onclick = () => { const empty = store.filter(l => !l.products.length).length; if (store.length === empty) { say('There are no products to export yet.', { bad: true }); return; } const a = h('a', { href: URL.createObjectURL(new Blob([toCsv(store)], { type: 'text/csv' })), download: 'shopping-lists.csv' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); say(empty ? `Exported. ${empty} empty list${empty === 1 ? ' was' : 's were'} left out, since the file has one row per product.` : 'Exported.'); };
+$('#pick').onclick = () => $('#file').click();
+$('#file').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return; const { lists, problems } = fromCsv(await f.text()); e.target.value = '';
+  if (!lists.length) { say('Nothing was imported.', { bad: true, list: problems.length ? problems : ['The file has no products in it.'] }); return; }
+  const replaced = lists.filter(l => findList(store, l.name)).length; change(() => { merge(store, lists); on = store.length - lists.length; editing = null; }, '', true);
+  say(`Imported ${lists.length} list${lists.length === 1 ? '' : 's'}${replaced ? `, replacing ${replaced} with the same name` : ''}.${problems.length ? ` Skipped ${problems.length} row${problems.length === 1 ? '' : 's'}:` : ''}`, { undo: true, list: problems });
+};
+draw();
+</script></body></html>

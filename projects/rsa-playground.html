@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RSA playground — Rickey Patel</title><link rel="canonical" href="https://rickeypatel.com/projects/rsa-playground.html"><meta name="description" content="Make keys, encrypt, sign, and break RSA when it is used the wrong way."><meta property="og:title" content="RSA playground · Rickey Patel"><meta property="og:description" content="Make keys, encrypt, sign, and break RSA when it is used the wrong way."><meta property="og:url" content="https://rickeypatel.com/projects/rsa-playground.html"><meta property="og:type" content="website"><meta property="og:image" content="https://rickeypatel.com/img/og-preview.png?v=3"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><script>try{var t=localStorage.getItem('rp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script><style>:root{color-scheme:light;--page:#f3f5f7;--surface:#fff;--ink:#191919;--soft:#5b6168;--line:#dfe3e8;--accent:#1b64be;--c1:#257de0;--c2:#f47230;--c3:#00b894;--rest:#9aa3ad;--good:#006c10;--bad:#b3261e;--goodbg:#e6f5e8;--badbg:#fdeceb;--warnbg:#fff3d6;--warn:#7a5200}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#101214;--surface:#191919;--ink:#efefef;--soft:#a5abb2;--line:#33383d;--accent:#84b9f3;--c1:#338ced;--c2:#e76624;--c3:#00a888;--rest:#6d757d;--good:#5fd06f;--bad:#ff8a80;--goodbg:#12301a;--badbg:#3a1715;--warnbg:#382a08;--warn:#ffd27a}}:root[data-theme="dark"]{color-scheme:dark;--page:#101214;--surface:#191919;--ink:#efefef;--soft:#a5abb2;--line:#33383d;--accent:#84b9f3;--c1:#338ced;--c2:#e76624;--c3:#00a888;--rest:#6d757d;--good:#5fd06f;--bad:#ff8a80;--goodbg:#12301a;--badbg:#3a1715;--warnbg:#382a08;--warn:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 48px}h1{font-size:1.65rem;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}h2{font-size:1.02rem;line-height:1.35;margin:0 0 2px}p{margin:0}
+.sub,.note{color:var(--soft)}.note{font-size:.86rem}.take{margin:0 0 12px;color:var(--soft);font-size:.92rem}.take b{color:var(--ink)}
+.bar-row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:20px 0 16px}label{display:grid;gap:3px;font-size:.82rem;color:var(--soft)}
+select,input,textarea,button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:7px 10px;max-width:100%}input[type=range]{padding:0;width:100%;accent-color:var(--accent)}
+button{cursor:pointer}button:hover{border-color:var(--accent)}button.go{background:#1b64be;border-color:#1b64be;color:#fff;font-weight:600}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kpis{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.kpi{flex:1 1 150px;background:var(--surface);padding:12px 14px;font-size:.84rem;color:var(--soft)}.kpi b{display:block;font-size:1.5rem;line-height:1.25;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}.wide{grid-column:1/-1}
+svg{display:block;width:100%;overflow:visible}line.grid{stroke:var(--line)}.cross{stroke:var(--soft);stroke-dasharray:3 3}.limit{stroke:var(--ink);stroke-dasharray:4 3}
+.ax{font-size:11px;fill:var(--soft)}.cat{font-size:12.5px;fill:var(--ink)}.val{font-size:12px;fill:var(--ink)}.ring{stroke:var(--surface);stroke-width:2}.row.pick{cursor:pointer}.row:hover .bar{opacity:.82}.row.dim .bar{opacity:.35}.row:focus-visible{outline-offset:-2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;margin-bottom:6px}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}.legend i.ln{height:3px;width:16px;vertical-align:middle}
+details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--soft)}.scroll{overflow-x:auto;max-width:100%}table{border-collapse:collapse;width:100%;font-size:.87rem;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--soft);font-weight:600}
+#tip{display:none;position:fixed;z-index:9;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.84rem;box-shadow:0 4px 16px #0003;max-width:280px}#tip .tt{color:var(--soft)}#tip i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}
+.empty{padding:32px 16px;text-align:center;color:var(--soft)}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 16px}[role=tab]{border:0;background:none;border-radius:0;padding:9px 14px;color:var(--soft);border-bottom:3px solid transparent}[role=tab][aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}[hidden]{display:none!important}
+</style><style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px;align-items:start}.stack{display:grid;gap:12px}.stack input,.stack textarea{width:100%}textarea{min-height:76px;resize:vertical}
+.num{font:12.5px/1.55 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;background:var(--page);border-radius:7px;padding:9px 11px;max-height:150px;overflow:auto;white-space:pre-wrap}dl{margin:0;display:grid;gap:10px}dt{color:var(--soft);font-size:.86rem}dd{margin:2px 0 0}
+.verdict{border-radius:9px;padding:11px 14px;border:1px solid;font-weight:600}.verdict.yes{background:var(--goodbg);border-color:var(--good);color:var(--good)}.verdict.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.key{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:18px 0 4px}.trio{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:480px){.trio{grid-template-columns:1fr 1fr}}ol.do{margin:0;padding-left:20px;display:grid;gap:10px}</style></head>
+<body><style>.rp-back{font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0A1628;padding:9px 20px;text-align:left}.rp-back a{color:#F0EDE8;text-decoration:none}.rp-back a:hover,.rp-back a:focus-visible{text-decoration:underline}</style><div class="rp-back"><a href="../pipelines.html#rsa-cryptography">← Rickey Patel, about this project</a></div><div class="wrap"><h1>RSA playground</h1><p class="sub">Make keys, encrypt, sign, and break RSA when it's used the wrong way. For learning only. Don't use it to protect anything real.</p>
+<div class="key"><label>Key size<select id="bits"><option>512</option><option selected>1024</option><option>2048</option></select></label><button type="button" id="newkey">Make a new key</button><span class="note" id="keynote" role="status"></span></div>
+<div role="tablist" aria-label="Topics"><button role="tab" id="tab-1" aria-controls="p1">Small numbers</button><button role="tab" id="tab-2" aria-controls="p2">Encrypt</button><button role="tab" id="tab-3" aria-controls="p3">Sign</button><button role="tab" id="tab-4" aria-controls="p4">RSA with Blowfish</button><button role="tab" id="tab-5" aria-controls="p5">Attack</button></div>
+<section id="p1" role="tabpanel" aria-labelledby="tab-1"><div class="two"><div class="card stack"><h2>Pick the numbers</h2><div class="trio"><label>Prime p<input id="s-p" inputmode="numeric" value="61"></label><label>Prime q<input id="s-q" inputmode="numeric" value="53"></label><label>Exponent e<input id="s-e" inputmode="numeric" value="17"></label><label>Message m<input id="s-m" inputmode="numeric" value="65"></label></div><p class="note">Any primes up to 1,000,000 work. These ones are small enough to check by hand, and to break in no time.</p><div id="s-err"></div></div><div class="card"><h2>Every step</h2><dl id="s-out" style="margin-top:10px"></dl></div></div></section>
+<section id="p2" role="tabpanel" aria-labelledby="tab-2" hidden><div class="two"><div class="card stack"><label>Message<textarea id="e-msg">Hello from IST 454</textarea></label><label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:.95rem"><input type="checkbox" id="e-pad" checked style="width:auto">Add random padding</label><div class="acts"><button class="go" type="button" id="e-again">Encrypt it again</button></div><p class="note" id="e-note"></p></div><div class="card"><dl id="e-out"></dl></div></div></section>
+<section id="p3" role="tabpanel" aria-labelledby="tab-3" hidden><div class="two"><div class="card stack"><label>Message to sign<textarea id="g-msg">Pay Ana $50</textarea></label><button class="go" type="button" id="g-sign">Sign it with the private key</button><dl id="g-out"></dl></div><div class="card stack"><h2>What the other person receives</h2><label>Message they got<textarea id="g-got"></textarea></label><label>Signature they got<textarea id="g-sig" spellcheck="false" style="font:12.5px/1.5 ui-monospace,Consolas,monospace"></textarea></label><p class="note">Change either one and see whether the check still passes.</p><div id="g-check" aria-live="polite"></div></div></div></section>
+<section id="p4" role="tabpanel" aria-labelledby="tab-4" hidden><div class="two"><div class="card stack"><label>Message<textarea id="h-msg">RSA is slow for long messages, so it only protects a short key. A faster cipher does the rest.</textarea></label><button class="go" type="button" id="h-go">Seal it with a new session key</button><p class="note">Blowfish is what my 2019 paper covered. Today you'd use AES, which also comes in forms that detect tampering.</p></div><div class="card"><dl id="h-out"></dl></div></div></section>
+<section id="p5" role="tabpanel" aria-labelledby="tab-5" hidden><div class="two"><div class="card stack"><label>Secret to steal<input id="a-secret" value="PIN 4321" maxlength="40"></label><label>How it was encrypted<select id="a-mode"><option value="raw">Raw RSA, no padding</option><option value="pad">With padding</option></select></label><button class="go" type="button" id="a-go">Run the attack</button><p class="note">RSA multiplies through: encrypting two numbers and multiplying the results gives the encryption of their product. The attacker uses that to disguise the stolen message.</p></div><div class="card"><h2>What the attacker does</h2><div id="a-out" aria-live="polite" style="margin-top:10px"><p class="sub">Press Run the attack.</p></div></div></div></section>
+</div><script>const $ = s => document.querySelector(s);
+function h(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v === true) e.setAttribute(k, ''); else if (v !== false && v != null) e.setAttribute(k, v); }
+  e.append(...kids.filter(k => k != null)); return e;
+}
+</script><script>// The Java in src/, redone for the browser with BigInt. web/rsa.test.js checks it. For learning only, like the Java.
+const utf8 = s => [...new TextEncoder().encode(s)], fromUtf8 = b => new TextDecoder().decode(new Uint8Array(b)), hex = b => b.map(x => x.toString(16).padStart(2, '0')).join('');
+const random = n => { const out = []; while (out.length < n) out.push(...globalThis.crypto.getRandomValues(new Uint8Array(Math.min(4096, n - out.length)))); return out; };
+const toInt = b => BigInt('0x' + (hex(b) || '0')), toBytes = (x, len) => (x.toString(16).padStart(2 * len, '0').match(/../g) || []).map(p => parseInt(p, 16)), bitLength = x => x.toString(2).length;
+function modPow(b, e, m) { let r = 1n % m; b %= m; while (e > 0n) { if (e & 1n) r = r * b % m; b = b * b % m; e >>= 1n; } return r; }
+function gcd(a, b) { while (b) [a, b] = [b, a % b]; return a; }
+function modInverse(a, m) { let [r0, r1, s0, s1] = [m, ((a % m) + m) % m, 0n, 1n]; while (r1) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [s0, s1] = [s1, s0 - q * s1]; } if (r0 !== 1n) throw new Error('No inverse: the two numbers share a factor'); return ((s0 % m) + m) % m; }
+
+const SMALL = (() => { const p = []; for (let n = 2; p.length < 300; n++) if (p.every(q => n % q)) p.push(n); return p.map(BigInt); })();
+/** Miller-Rabin with random bases. A composite slips through less than once in 4^rounds tries. */
+function isPrime(n, rounds = 24) {
+  if (n < 2n) return false; for (const p of SMALL) { if (n === p) return true; if (n % p === 0n) return false; }
+  let d = n - 1n, s = 0; while (!(d & 1n)) { d >>= 1n; s++; }
+  const len = Math.ceil(bitLength(n) / 8);
+  next: for (let i = 0; i < rounds; i++) { let x = modPow(2n + toInt(random(len)) % (n - 3n), d, n); if (x === 1n || x === n - 1n) continue; for (let r = 1; r < s; r++) { x = x * x % n; if (x === n - 1n) continue next; } return false; }
+  return true;
+}
+function randomPrime(bits) { for (;;) { let x = toInt(random(Math.ceil(bits / 8))) & ((1n << BigInt(bits)) - 1n); x |= (3n << BigInt(bits - 2)) | 1n; if (isPrime(x)) return x; } }
+function fromPrimes(p, q, e) { const phi = (p - 1n) * (q - 1n); if (gcd(phi, e) !== 1n) throw new Error('e must share no factor with phi(N)'); return { p, q, n: p * q, e, phi, d: modInverse(e, phi) }; }
+function generate(bits) { if (bits < 512) throw new Error('Use a modulus of at least 512 bits'); for (;;) { const p = randomPrime(bits / 2), q = randomPrime(bits / 2); if (p !== q && gcd((p - 1n) * (q - 1n), 65537n) === 1n) return fromPrimes(p, q, 65537n); } }
+const size = k => Math.ceil(bitLength(k.n) / 8), check = (k, x) => { if (x < 0n || x >= k.n) throw new Error('Value must be between 0 and N - 1'); return x; };
+const encryptRaw = (k, m) => modPow(check(k, m), k.e, k.n), decryptRaw = (k, c) => modPow(check(k, c), k.d, k.n);
+
+function pad(k, data) { const n = size(k); if (data.length > n - 11) throw new Error('Block too long'); const fill = []; while (fill.length < n - data.length - 3) fill.push(...random(n).filter(b => b)); return [0, 2, ...fill.slice(0, n - data.length - 3), 0, ...data]; }
+function unpad(em, type) { if (em[0] !== 0 || em[1] !== type) throw new Error('Bad padding'); const i = em.indexOf(0, 2); if (i < 10) throw new Error('Bad padding'); return em.slice(i + 1); }
+function encrypt(k, message) { const b = utf8(message), step = size(k) - 11, out = []; for (let i = 0; i < b.length || i === 0; i += step) out.push(encryptRaw(k, toInt(pad(k, b.slice(i, i + step))))); return out; }
+const decrypt = (k, blocks) => fromUtf8(blocks.flatMap(c => unpad(toBytes(decryptRaw(k, c), size(k)), 2)));
+
+const K256 = SMALL.slice(0, 64).map(p => Math.floor((Math.cbrt(Number(p)) % 1) * 4294967296));
+function sha256(bytes) {
+  const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19], m = [...bytes, 0x80]; while (m.length % 64 !== 56) m.push(0);
+  const bits = bytes.length * 8; for (let i = 7; i >= 0; i--) m.push(Math.floor(bits / 2 ** (8 * i)) & 255);
+  const rot = (x, n) => (x >>> n) | (x << (32 - n)), w = new Array(64);
+  for (let o = 0; o < m.length; o += 64) {
+    for (let i = 0; i < 64; i++) w[i] = i < 16 ? (m[o + 4 * i] << 24) | (m[o + 4 * i + 1] << 16) | (m[o + 4 * i + 2] << 8) | m[o + 4 * i + 3] : (w[i - 16] + w[i - 7] + (rot(w[i - 15], 7) ^ rot(w[i - 15], 18) ^ (w[i - 15] >>> 3)) + (rot(w[i - 2], 17) ^ rot(w[i - 2], 19) ^ (w[i - 2] >>> 10))) | 0;
+    let [a, b, c, d, e, f, g, z] = H;
+    for (let i = 0; i < 64; i++) { const t = (z + (rot(e, 6) ^ rot(e, 11) ^ rot(e, 25)) + ((e & f) ^ (~e & g)) + K256[i] + w[i]) | 0, u = ((rot(a, 2) ^ rot(a, 13) ^ rot(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0; z = g; g = f; f = e; e = (d + t) | 0; d = c; c = b; b = a; a = (t + u) | 0; }
+    [a, b, c, d, e, f, g, z].forEach((v, i) => { H[i] = (H[i] + v) | 0; });
+  }
+  return H.flatMap(v => [v >>> 24 & 255, v >>> 16 & 255, v >>> 8 & 255, v & 255]);
+}
+function sign(k, message) { const hash = sha256(utf8(message)); return decryptRaw(k, toInt([0, 1, ...new Array(size(k) - hash.length - 3).fill(255), 0, ...hash])); }
+function verify(k, message, sig) { if (sig < 0n || sig >= k.n) return false; try { return hex(unpad(toBytes(encryptRaw(k, sig), size(k)), 1)) === hex(sha256(utf8(message))); } catch { return false; } }
+
+/** The attack in Attacks.java. oracle(c) is the one decryption the attacker gets someone to do. */
+function blindingAttack(k, stolen, r, oracle) { const blinded = stolen * modPow(r, k.e, k.n) % k.n; return { blinded, recovered: oracle(blinded) * modInverse(r, k.n) % k.n }; }
+
+// Blowfish. Its starting tables are the first 33,344 bits of pi after the point, so work them out instead of listing them.
+let tables;
+function piWords() {
+  if (tables) return tables; const bits = 33344n + 64n, one = 1n << bits, arctan = x => { let t = one / x, s = t; const q = x * x; for (let n = 3n, sign = -1n; t; n += 2n, sign = -sign) { t /= q; s += sign * (t / n); } return s; };
+  const frac = (16n * arctan(5n) - 4n * arctan(239n) - 3n * one) >> 64n, digits = frac.toString(16).padStart(8336, '0'); return (tables = digits.match(/.{8}/g).map(w => parseInt(w, 16)));
+}
+function blowfish(key) {
+  const t = piWords(), P = t.slice(0, 18), S = [0, 1, 2, 3].map(i => t.slice(18 + 256 * i, 274 + 256 * i)), F = x => ((((S[0][x >>> 24] + S[1][x >>> 16 & 255]) ^ S[2][x >>> 8 & 255]) >>> 0) + S[3][x & 255]) >>> 0;
+  const run = (L, R, order) => { for (let i = 0; i < 16; i++) { L = (L ^ P[order(i)]) >>> 0; R = (R ^ F(L)) >>> 0; [L, R] = [R, L]; } [L, R] = [R, L]; return [(L ^ P[order(17)]) >>> 0, (R ^ P[order(16)]) >>> 0]; };
+  let j = 0; for (let i = 0; i < 18; i++) { let w = 0; for (let k = 0; k < 4; k++) w = (w << 8) | key[j++ % key.length]; P[i] = (P[i] ^ w) >>> 0; }
+  let L = 0, R = 0; for (const box of [P, ...S]) for (let i = 0; i < box.length; i += 2) { [L, R] = run(L, R, i2 => i2); box[i] = L; box[i + 1] = R; }
+  return { enc: (a, b) => run(a, b, i => i), dec: (a, b) => run(a, b, i => 17 - i) };
+}
+const word = (b, i) => ((b[i] << 24) | (b[i + 1] << 16) | (b[i + 2] << 8) | b[i + 3]) >>> 0, unword = w => [w >>> 24, w >>> 16 & 255, w >>> 8 & 255, w & 255];
+function bfEncrypt(key, iv, data) { const c = blowfish(key), n = 8 - data.length % 8, d = [...data, ...new Array(n).fill(n)], out = []; let [a, b] = [word(iv, 0), word(iv, 4)]; for (let i = 0; i < d.length; i += 8) { [a, b] = c.enc((a ^ word(d, i)) >>> 0, (b ^ word(d, i + 4)) >>> 0); out.push(...unword(a), ...unword(b)); } return out; }
+function bfDecrypt(key, iv, data) { const c = blowfish(key), out = []; let [a, b] = [word(iv, 0), word(iv, 4)]; for (let i = 0; i < data.length; i += 8) { const x = word(data, i), y = word(data, i + 4), [l, r] = c.dec(x, y); out.push(...unword((l ^ a) >>> 0), ...unword((r ^ b) >>> 0)); [a, b] = [x, y]; } return out.slice(0, out.length - out[out.length - 1]); }
+/** Same envelope as HybridBlowfish.java: the session key goes through RSA as hex text. */
+function sealHybrid(k, message) { const key = random(16), iv = random(8); return { sessionKey: key, wrappedKey: encrypt(k, toInt(key).toString(16)), iv, ciphertext: bfEncrypt(key, iv, utf8(message)) }; }
+const openHybrid = (k, e) => fromUtf8(bfDecrypt(toBytes(BigInt('0x' + decrypt(k, e.wrappedKey)), 16), e.iv, e.ciphertext));
+if (typeof module !== 'undefined') module.exports = { utf8, fromUtf8, hex, toInt, toBytes, bitLength, modPow, modInverse, isPrime, fromPrimes, generate, size, encryptRaw, decryptRaw, encrypt, decrypt, sha256, sign, verify, blindingAttack, bfEncrypt, bfDecrypt, sealHybrid, openHybrid };
+</script><script>let key, padded = [];
+const num = x => h('div', { class: 'num' }, String(x)), hx = x => num(x.toString(16)), rows = (id, list) => $('#' + id).replaceChildren(...list.map(([t, d]) => h('div', {}, h('dt', {}, t), h('dd', {}, d))));
+const verdict = (ok, t) => h('div', { class: 'verdict ' + (ok ? 'yes' : 'no') }, (ok ? '✓ ' : '✗ ') + t);
+
+function small() {
+  $('#s-err').replaceChildren();
+  try {
+    const [p, q, e, m] = ['p', 'q', 'e', 'm'].map(i => { const v = $('#s-' + i).value.trim(); if (!/^\d{1,7}$/.test(v)) throw new Error(`Enter a whole number for ${i}`); return BigInt(v); });
+    for (const [n, v] of [['p', p], ['q', q]]) { if (v > 1000000n) throw new Error(`Keep ${n} at 1,000,000 or less`); if (!isPrime(v)) throw new Error(`${v} isn't prime, so it can't be ${n}`); }
+    if (p === q) throw new Error('p and q have to be different primes'); if (e < 2n) throw new Error('e has to be at least 2');
+    const k = fromPrimes(p, q, e); if (m >= k.n) throw new Error(`m has to be smaller than N, which is ${k.n}`); const c = encryptRaw(k, m);
+    rows('s-out', [['N = p × q (public)', num(`${p} × ${q} = ${k.n}`)], ['φ(N) = (p − 1)(q − 1) (secret)', num(k.phi)], ['d, which undoes e (secret)', num(`${k.d}\nbecause ${e} × ${k.d} = ${e * k.d}, which leaves 1 when divided by ${k.phi}`)], ['Encrypt: m^e mod N', num(`${m}^${e} mod ${k.n} = ${c}`)], ['Decrypt: c^d mod N', num(`${c}^${k.d} mod ${k.n} = ${decryptRaw(k, c)}`)]]);
+  } catch (err) { $('#s-err').replaceChildren(verdict(false, err.message)); $('#s-out').replaceChildren(); }
+}
+['p', 'q', 'e', 'm'].forEach(i => { $('#s-' + i).oninput = small; });
+
+function encryptTab(again) {
+  const msg = $('#e-msg').value, pad = $('#e-pad').checked, bytes = utf8(msg); let blocks;
+  if (pad) blocks = encrypt(key, msg); else { if (bytes.length >= size(key)) { $('#e-note').textContent = `Without padding, this only takes messages under ${size(key)} bytes.`; $('#e-out').replaceChildren(); padded = []; return; } blocks = [encryptRaw(key, toInt(bytes))]; }
+  const now = blocks.map(String).join(), before = padded.join(); padded = blocks.map(String);
+  $('#e-note').textContent = again && before ? (now === before ? 'Exactly the same result as last time. Anyone watching can tell you sent the same message twice.' : 'Same message, completely different result. The random padding hides repeats.') : 'Encrypt the same message again and compare the results, with padding and without.';
+  const back = pad ? decrypt(key, blocks) : fromUtf8(toBytes(decryptRaw(key, blocks[0]), bytes.length));
+  rows('e-out', [[`Encrypted with the public key, ${blocks.length} block${blocks.length === 1 ? '' : 's'}`, hx(blocks[0])], ...(blocks.length > 1 ? [['Next block', hx(blocks[1])]] : []), ['Decrypted with the private key', num(back || '(empty)')]]);
+}
+$('#e-msg').oninput = () => { padded = []; encryptTab(); }; $('#e-pad').onchange = () => { padded = []; encryptTab(); }; $('#e-again').onclick = () => encryptTab(true);
+
+function signTab() { const m = $('#g-msg').value, s = sign(key, m); rows('g-out', [['SHA-256 of the message', num(hex(sha256(utf8(m))))]]); $('#g-got').value = m; $('#g-sig').value = s.toString(16); checkSig(); }
+function checkSig() { const t = $('#g-sig').value.replace(/\s/g, ''); let ok = false; if (/^[0-9a-f]+$/i.test(t)) ok = verify(key, $('#g-got').value, BigInt('0x' + t)); $('#g-check').replaceChildren(verdict(ok, ok ? 'The signature is good. The message is unchanged and came from the key holder.' : "The signature doesn't match. The message or the signature was changed.")); }
+$('#g-sign').onclick = signTab; $('#g-got').oninput = checkSig; $('#g-sig').oninput = checkSig;
+
+function hybridTab() { const m = $('#h-msg').value, e = sealHybrid(key, m); rows('h-out', [['1. A random Blowfish key, used once', num(hex(e.sessionKey))], ['2. That key, encrypted with RSA', hx(e.wrappedKey[0])], ['3. The message, encrypted with Blowfish', num(hex(e.ciphertext))], ['4. Opened: RSA recovers the key, Blowfish recovers the message', num(openHybrid(key, e) || '(empty)')]]); }
+$('#h-go').onclick = hybridTab;
+
+function attack() {
+  const s = $('#a-secret').value, raw = $('#a-mode').value === 'raw', out = $('#a-out'), bytes = utf8(s); if (!bytes.length || bytes.length > size(key) - 11) { out.replaceChildren(verdict(false, bytes.length ? 'That secret is too long for this key' : 'Type a secret first')); return; }
+  const stolen = raw ? encryptRaw(key, toInt(bytes)) : encrypt(key, s)[0], r = 2n + toInt(random(8)); let asked, got = null;
+  const oracle = c => { asked = c; const m = decryptRaw(key, c); if (!raw) unpad(toBytes(m, size(key)), 2); return m; };      // the key holder checks padding when it's in use
+  try { got = blindingAttack(key, stolen, r, oracle).recovered; } catch { /* the padding check refused it */ }
+  const steps = [['Steal the encrypted message', hx(stolen)], ['Disguise it: multiply by the encryption of a random number', h('div', {}, num(`r = ${r}`), hx(asked))]];
+  if (got != null) steps.push(['Get the key holder to decrypt the disguised one. It looks like junk, so nobody minds', hx(decryptRaw(key, asked))], ['Divide the junk by r', num(fromUtf8(toBytes(got, Math.ceil(got.toString(16).length / 2))))]); else steps.push(['Ask the key holder to decrypt the disguised one', num('Refused: bad padding')]);
+  out.replaceChildren(h('ol', { class: 'do' }, ...steps.map(([t, d]) => h('li', {}, t, d))), h('div', { style: 'margin-top:14px' }, verdict(got == null, got != null ? 'The attacker has the secret, without ever seeing the private key' : "Blocked. The disguise ruins the padding, so the key holder refuses to answer")));
+}
+$('#a-go').onclick = attack; $('#a-mode').onchange = () => $('#a-out').replaceChildren(h('p', { class: 'sub' }, 'Press Run the attack.'));
+
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function show(i, focus) { tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; $('#' + t.getAttribute('aria-controls')).hidden = k !== i; }); if (focus) tabs[i].focus(); }
+tabs.forEach((t, i) => { t.onclick = () => show(i); t.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) show((i + d + tabs.length) % tabs.length, true); }; });
+function makeKey() {
+  const bits = +$('#bits').value; $('#newkey').disabled = true; $('#keynote').textContent = 'Finding two large primes...';
+  setTimeout(() => { const t = performance.now(); key = generate(bits); padded = []; $('#newkey').disabled = false; $('#keynote').textContent = `${bits}-bit key made in ${((performance.now() - t) / 1000).toFixed(1)} s. N starts with ${key.n.toString(16).slice(0, 12)}.${bits < 2048 ? ' Real keys are at least 2048 bits.' : ''}`; encryptTab(); signTab(); hybridTab(); $('#a-out').replaceChildren(h('p', { class: 'sub' }, 'Press Run the attack.')); }, 30);
+}
+$('#newkey').onclick = makeKey; $('#bits').onchange = makeKey; show(0); small(); makeKey();
+</script></body></html>
