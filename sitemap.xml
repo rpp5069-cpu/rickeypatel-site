@@ -137,6 +137,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://rickeypatel.com/projects/community-rides/</loc>
+    <changefreq>yearly</changefreq>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://rickeypatel.com/projects/rsa-playground.html</loc>
     <changefreq>yearly</changefreq>
     <lastmod>2026-12-21</lastmod>

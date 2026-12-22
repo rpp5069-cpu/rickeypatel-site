@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-local><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Community Rides — Rickey Patel</title><link rel="canonical" href="https://rickeypatel.com/projects/community-rides/"><meta name="description" content="A car-sharing service you can try as a driver, a lender or the general manager. The cars, people and prices are made up."><meta property="og:title" content="Community Rides · Rickey Patel"><meta property="og:description" content="A car-sharing service you can try as a driver, a lender or the general manager. The cars, people and prices are made up."><meta property="og:url" content="https://rickeypatel.com/projects/community-rides/"><meta property="og:type" content="website"><meta property="og:image" content="https://rickeypatel.com/img/og-preview.png?v=3"><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><script>try{var t=localStorage.getItem('rp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script><link rel="stylesheet" href="src/style.css"></head>
+<body><style>.rp-back,.rp-next{font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0A1628;color:#F0EDE8}.rp-back{display:flex;flex-wrap:wrap;gap:4px 24px;padding:6px 20px}.rp-back a,.rp-next a{color:#F0EDE8;text-decoration:none}.rp-back a{padding:5px 0}.rp-back a:last-child{margin-left:auto}.rp-back a:hover,.rp-next a:hover b{text-decoration:underline}.rp-back a:focus-visible,.rp-next a:focus-visible{outline:2px solid #C8A96E;outline-offset:2px}.rp-next{padding:22px 20px;margin-top:32px}.rp-next a{display:block;max-width:640px;margin:0 auto}.rp-next small{display:block;color:#C8A96E;font-size:13px}.rp-next b{display:block;font-size:18px;margin:2px 0}@media(max-width:480px){.rp-back{gap:2px 16px;padding:6px 16px}.rp-back .rp-story{order:3;flex-basis:100%}}</style><nav class="rp-back" aria-label="Projects"><a href="../">← All projects</a><a class="rp-story" href="../../pipelines.html#community-rides">About this project</a><a href="../restaurant-database.html">Next project →</a></nav><div class="wrap">
+<h1>Community Rides</h1>
+<p class="sub">Borrow a car from someone nearby. The cars, people and prices are made up.</p>
+<div class="start"><p><b>Need a car for a couple of hours?</b>Book one, then switch sides and see what the lender and the manager see.</p><div class="pair"><button type="button" id="start">Book the closest car</button><button type="button" class="plain" id="try-twice">Book it twice</button></div></div>
+<p id="msg" role="status" class="msg" hidden></p>
+<div role="tablist" aria-label="Who you are"><button role="tab" id="tab-driver" data-role="driver" aria-controls="driver">Driver</button><button role="tab" id="tab-lender" data-role="lender" aria-controls="lender">Lender</button><button role="tab" id="tab-manager" data-role="manager" aria-controls="manager">General manager</button></div>
+<div class="main">
+ <section class="card mapcard"><h2 id="map-title"></h2><p class="take" id="map-help"></p><svg id="map" role="group" aria-labelledby="map-title"></svg><p class="note">Straight-line distances from Penn State Abington, not streets.</p></section>
+ <div class="side">
+  <div id="driver" role="tabpanel" aria-labelledby="tab-driver" hidden>
+   <section class="card"><h2>Cars nearby</h2><ul id="cars" class="cars"></ul></section>
+   <section class="card" id="trip"><h2 id="trip-title">Your trip</h2>
+    <div class="bar-row"><label>Start<select id="when"></select></label><label>Plan<select id="plan"></select></label></div>
+    <label for="hours"><span>Hours <output id="hours-now" for="hours">2</output></span><input id="hours" type="range" min="1" max="12" step="0.5" value="2"></label>
+    <div id="quote"></div>
+    <div class="acts"><button type="button" class="go" id="book">Book it</button><button type="button" id="addPay">Add a demo card</button></div></section>
+   <section class="card"><h2>Your bookings</h2><ul id="bookings" class="rows"></ul></section>
+   <section class="card"><h2>Need help?</h2><div class="acts"><button type="button" id="roadside">Ask for roadside help</button></div>
+    <form id="ticket"><label>Message for the call center<input name="subject" maxlength="120" required placeholder="A question about my bill"></label><button>Send</button></form></section>
+  </div>
+  <div id="lender" role="tabpanel" aria-labelledby="tab-lender" hidden>
+   <section class="card"><h2>List a car</h2><form id="carForm"><div class="bar-row"><label>Make<input name="make" maxlength="30" required value="Ford"></label><label>Model<input name="model" maxlength="30" required value="Focus"></label><label>Price an hour ($)<input name="hourlyRate" type="number" step="0.5" min="1" max="200" required value="6"></label></div>
+    <div class="ticks"><label><input type="checkbox" name="frontCamera" checked> Front camera</label><label><input type="checkbox" name="backCamera"> Back camera</label></div><button class="go">List it at the pin</button></form></section>
+   <section class="card"><h2>Your cars</h2><ul id="myCars" class="rows"></ul></section>
+   <section class="card"><h2>Car in trouble?</h2><p class="take">SOS goes straight to the general manager.</p><button type="button" id="sos" class="danger">Press SOS</button></section>
+  </div>
+  <div id="manager" role="tabpanel" aria-labelledby="tab-manager" hidden>
+   <div class="kpis" id="summary"></div>
+   <section class="card"><h2>Open alerts</h2><ul id="alerts" class="rows"></ul></section>
+   <section class="card"><h2>Call center messages</h2><ul id="tickets" class="rows"></ul></section>
+  </div>
+ </div>
+</div>
+<section class="card"><h2>What the page asked the API</h2><p class="take">Every tap is a request, and the API checks who's asking. <button type="button" id="peek">Ask for the manager's numbers as a driver</button></p><div class="scroll"><table><thead><tr><th scope="col">Who</th><th scope="col">Request</th><th scope="col">Answer</th></tr></thead><tbody id="calls"></tbody></table></div><details><summary>See the latest answer</summary><pre id="latest"></pre></details></section>
+<section class="card shows"><h2>What this shows</h2><p>Three kinds of people share one service, and each sees only their part. The API checks every request, so a driver can't open the manager's numbers and two people can't have the same car at the same time.</p><p class="note"><b>Behind it:</b> In 2021, backend issues kept my capstone team at Penn State Abington from connecting our app to its API. In 2026 I built a working API from the user stories I wrote back then. On this page the API runs inside your browser, using the same route code as the server.</p></section>
+</div><script type="module" src="src/client.js"></script><aside class="rp-next" aria-label="Next project"><a href="../restaurant-database.html"><small>Next project</small><b>Restaurant database app →</b>Run a small restaurant from its database: check sales, place an order, find a free table.</a></aside></body></html>
