@@ -4300,3 +4300,5 @@ figure figcaption a {
 .try-none h2 { font: 600 1.15rem var(--sans); margin: 0 0 .4rem; padding: 0; border: 0; }
 .try-none p { margin: 0 0 1rem; color: var(--fg-muted); }
 .try-none[hidden] { display: none; }
+@media (min-width: 560px) { dl.snapshot { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 559px) { dl.snapshot { grid-template-columns: minmax(0, 1fr); } }
