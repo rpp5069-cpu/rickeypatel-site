@@ -19,6 +19,7 @@ details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--soft)
 #tip{display:none;position:fixed;z-index:9;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.84rem;box-shadow:0 4px 16px #0003;max-width:280px}#tip .tt{color:var(--soft)}#tip i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}
 .empty{padding:32px 16px;text-align:center;color:var(--soft)}
 [role=tablist]{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 16px}[role=tab]{border:0;background:none;border-radius:0;padding:9px 14px;color:var(--soft);border-bottom:3px solid transparent}[role=tab][aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}[hidden]{display:none!important}
+.start{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:14px 16px;margin:16px 0}.start p{flex:1 1 300px;margin:0;color:var(--soft)}.start b{display:block;font-size:1.12rem;line-height:1.35;color:var(--ink)}.start button{background:#1b64be;border-color:#1b64be;color:#fff;font-weight:600}
 </style><style>
 .wrap{max-width:920px}.two{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start;margin-top:18px}@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
 #lists{list-style:none;margin:0 0 12px;padding:0}#lists button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;background:none;padding:9px 10px;overflow-wrap:anywhere}#lists button[aria-current=true]{background:var(--page);font-weight:600}#lists span+span{color:var(--soft);font-weight:400;white-space:nowrap}
@@ -26,6 +27,7 @@ details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--soft)
 #items{list-style:none;margin:14px 0 0;padding:0}#items li{border-top:1px solid var(--line);padding:6px 0;display:flex;align-items:center;gap:10px;min-height:48px}#items .tick{display:flex;align-items:center;gap:12px;flex:1;min-width:0;color:var(--ink);font-size:1rem;cursor:pointer;padding:5px 0}#items .tick input{width:20px;height:20px;flex:none}#items .name{overflow-wrap:anywhere}#items .got .name{text-decoration:line-through;color:var(--soft)}
 #items .q{color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}.quiet{border:0;background:none;color:var(--soft);padding:7px 9px}.quiet:hover{color:var(--accent)}form.edit{flex:1}#msg{min-height:1.5em;margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}#msg.bad{color:var(--bad)}#msg ul{margin:0;padding-left:20px;flex-basis:100%;font-size:.9rem}.foot{margin-top:18px}</style></head>
 <body><style>.rp-back,.rp-next{font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0A1628;color:#F0EDE8}.rp-back{display:flex;flex-wrap:wrap;gap:4px 24px;padding:6px 20px}.rp-back a,.rp-next a{color:#F0EDE8;text-decoration:none}.rp-back a{padding:5px 0}.rp-back a:last-child{margin-left:auto}.rp-back a:hover,.rp-next a:hover b{text-decoration:underline}.rp-back a:focus-visible,.rp-next a:focus-visible{outline:2px solid #C8A96E;outline-offset:2px}.rp-next{padding:22px 20px;margin-top:32px}.rp-next a{display:block;max-width:640px;margin:0 auto}.rp-next small{display:block;color:#C8A96E;font-size:13px}.rp-next b{display:block;font-size:18px;margin:2px 0}@media(max-width:480px){.rp-back{gap:2px 16px;padding:6px 16px}.rp-back .rp-story{order:3;flex-basis:100%}}</style><nav class="rp-back" aria-label="Projects"><a href="./">← All projects</a><a class="rp-story" href="../pipelines.html#shopping-list">About this project</a><a href="./dog-adoption-form/">Next project →</a></nav><div class="wrap"><h1>Shopping lists</h1><p class="sub">Saved in this browser only. Nothing is sent anywhere.</p>
+<div class="start"><p><b>What's still left to get?</b>Tick things off as you find them, sort the list, or start one of your own.</p><button type="button" id="start">Start my own list</button></div>
 <p id="msg" role="status"></p>
 <div class="two"><nav class="card" aria-label="Lists"><ul id="lists"></ul><form class="row" id="new"><input type="text" id="newname" placeholder="New list" aria-label="Name of the new list" autocomplete="off"><button>Create</button></form></nav>
 <main class="card" id="main"></main></div>
@@ -72,8 +74,10 @@ function fromCsv(text) {
 function merge(store, lists) { for (const l of lists) { const i = store.findIndex(x => same(x.name, l.name)); if (i >= 0) store.splice(i, 1); store.push(l); } }
 if (typeof module !== 'undefined') module.exports = { findList, findProduct, createList, renameList, addProduct, editProduct, sortProducts, toCsv, fromCsv, merge };
 </script><script>const KEY = 'shopping-lists';
-let store = [], on = 0, editing = null, past = null;
-try { const s = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(s)) store = s; } catch { /* nothing saved, or this browser blocks storage */ }
+let store = [], on = 0, editing = null, past = null, first = true;
+try { const saved = localStorage.getItem(KEY), s = JSON.parse(saved); first = saved === null; if (Array.isArray(s)) store = s; } catch { /* nothing saved, or this browser blocks storage */ }
+// A first visit opens with a sample. It isn't saved until something changes, and it never comes back once deleted.
+if (first) { createList(store, 'Weekend cookout'); for (const [name, n] of [['Burger buns', 2], ['Corn on the cob', 6], ['Lemonade', 1], ['Charcoal', 1]]) addProduct(store[0], name, n); store[0].products[0].inCart = true; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); return true; } catch { return false; } };
 function say(text, { bad, undo, list } = {}) { const m = $('#msg'); m.className = bad ? 'bad' : ''; m.replaceChildren(...[text, undo ? h('button', { type: 'button', onclick: () => { store = past.store; on = past.on; past = null; save(); draw(); say('Put back.'); } }, 'Undo') : null, list && list.length ? h('ul', {}, ...list.slice(0, 8).map(t => h('li', {}, t)), list.length > 8 ? h('li', {}, `and ${list.length - 8} more`) : null) : null].filter(x => x != null)); }
 /** Runs a change, saves it and redraws. Anything the rules refuse is shown instead. */
@@ -108,5 +112,13 @@ $('#file').onchange = async e => {
   const replaced = lists.filter(l => findList(store, l.name)).length; change(() => { merge(store, lists); on = store.length - lists.length; editing = null; }, '', true);
   say(`Imported ${lists.length} list${lists.length === 1 ? '' : 's'}${replaced ? `, replacing ${replaced} with the same name` : ''}.${problems.length ? ` Skipped ${problems.length} row${problems.length === 1 ? '' : 's'}:` : ''}`, { undo: true, list: problems });
 };
-draw();
+draw(); if (first) say('This is a sample list. Change it, or delete it and start your own.');
+
+// The first step offered at the top of the page.
+{
+  const by = id => document.getElementById(id);
+  const put = (id, v) => { const e = by(id); if (e.type === 'checkbox') e.checked = v; else e.value = v; for (const t of ['input', 'change']) e.dispatchEvent(new Event(t, { bubbles: true })); };
+  const look = id => { const r = by(id).getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) by(id).scrollIntoView({ block: r.height > innerHeight ? 'start' : 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  by('start').onclick = () => { by('newname').focus(); look('newname'); };
+}
 </script><aside class="rp-next" aria-label="Next project"><a href="./dog-adoption-form/"><small>Next project</small><b>Dog adoption form →</b>Fill in an adoption form that checks your answers and saves them in your browser.</a></aside></body></html>

@@ -53,4 +53,12 @@ $('#export').addEventListener('click', () => {
   Object.assign(document.createElement('a'), { href: url, download: 'adoption-applications.csv' }).click();
   URL.revokeObjectURL(url);
 });
+$('#start').addEventListener('click', () => {
+  form.reset();
+  const set = { firstName: 'Sam', lastName: 'Rivera', breed: 'Beagles', dogName: 'Milo' };
+  for (const [k, v] of Object.entries(set)) form.elements.namedItem(k).value = v;
+  for (const s of ['[name=weight][value=medium]', '[name=sex][value=Male]']) form.querySelector(s).checked = true;
+  $('#status').textContent = 'Example filled in. Change anything you like, then press Submit.';
+  form.querySelector('[type=submit]').focus();
+});
 fill(); renderList();

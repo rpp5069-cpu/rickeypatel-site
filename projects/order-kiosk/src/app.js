@@ -31,7 +31,17 @@ function render(...nodes) { app.replaceChildren(...nodes); resetIdle(); }
 
 export function showMenu() {
   render(bar('What would you like?'),
+    el('div', { class: 'start' }, el('p', {}, el('b', {}, 'Hungry?'), 'Pick a category, tap what you want, then open your cart. Or let the kiosk choose a lunch and a drink. No real order is placed.'),
+      el('button', { id: 'start', onclick: surprise }, 'Surprise me')),
     el('main', { class: 'grid five' }, CATEGORIES.map(c => el('button', { class: 'tile', onclick: () => showCategory(c) }, c.name))));
+}
+/** Adds one random lunch and one random drink, then opens the cart. */
+function surprise() {
+  for (const id of ['lunch', 'drinks']) {
+    const { items } = CATEGORIES.find(c => c.id === id);
+    cart.add(items[Math.floor(Math.random() * items.length)].id);
+  }
+  showCart();
 }
 function showCategory(c) {
   render(bar(c.name, showMenu),
