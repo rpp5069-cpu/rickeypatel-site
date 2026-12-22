@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Key player explorer — Rickey Patel</title><link rel="canonical" href="https://rickeypatel.com/projects/key-player-explorer.html"><meta name="description" content="Remove people from a made-up network and see how far it falls apart."><meta property="og:title" content="Key player explorer · Rickey Patel"><meta property="og:description" content="Remove people from a made-up network and see how far it falls apart."><meta property="og:url" content="https://rickeypatel.com/projects/key-player-explorer.html"><meta property="og:type" content="website"><meta property="og:image" content="https://rickeypatel.com/img/og-preview.png?v=3"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><script>try{var t=localStorage.getItem('rp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
+<style>:root{color-scheme:light;--page:#f3f5f7;--surface:#fff;--ink:#191919;--soft:#5b6168;--line:#dfe3e8;--accent:#1b64be;--c1:#257de0;--c2:#f47230;--c3:#00b894;--rest:#9aa3ad;--good:#006c10;--bad:#b3261e;--goodbg:#e6f5e8;--badbg:#fdeceb;--warnbg:#fff3d6;--warn:#7a5200}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#101214;--surface:#191919;--ink:#efefef;--soft:#a5abb2;--line:#33383d;--accent:#84b9f3;--c1:#338ced;--c2:#e76624;--c3:#00a888;--rest:#6d757d;--good:#5fd06f;--bad:#ff8a80;--goodbg:#12301a;--badbg:#3a1715;--warnbg:#382a08;--warn:#ffd27a}}:root[data-theme="dark"]{color-scheme:dark;--page:#101214;--surface:#191919;--ink:#efefef;--soft:#a5abb2;--line:#33383d;--accent:#84b9f3;--c1:#338ced;--c2:#e76624;--c3:#00a888;--rest:#6d757d;--good:#5fd06f;--bad:#ff8a80;--goodbg:#12301a;--badbg:#3a1715;--warnbg:#382a08;--warn:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 48px}h1{font-size:1.65rem;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}h2{font-size:1.02rem;line-height:1.35;margin:0 0 2px}p{margin:0}
+.sub,.note{color:var(--soft)}.note{font-size:.86rem}.take{margin:0 0 12px;color:var(--soft);font-size:.92rem}.take b{color:var(--ink)}
+.bar-row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:20px 0 16px}label{display:grid;gap:3px;font-size:.82rem;color:var(--soft)}
+select,input,textarea,button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:7px 10px;max-width:100%}input[type=range]{padding:0;width:100%;accent-color:var(--accent)}
+button{cursor:pointer}button:hover{border-color:var(--accent)}button.go{background:#1b64be;border-color:#1b64be;color:#fff;font-weight:600}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kpis{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.kpi{flex:1 1 150px;background:var(--surface);padding:12px 14px;font-size:.84rem;color:var(--soft)}.kpi b{display:block;font-size:1.5rem;line-height:1.25;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}.wide{grid-column:1/-1}
+svg{display:block;width:100%;overflow:visible}line.grid{stroke:var(--line)}.cross{stroke:var(--soft);stroke-dasharray:3 3}.limit{stroke:var(--ink);stroke-dasharray:4 3}
+.ax{font-size:11px;fill:var(--soft)}.cat{font-size:12.5px;fill:var(--ink)}.val{font-size:12px;fill:var(--ink)}.ring{stroke:var(--surface);stroke-width:2}.row.pick{cursor:pointer}.row:hover .bar{opacity:.82}.row.dim .bar{opacity:.35}.row:focus-visible{outline-offset:-2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;margin-bottom:6px}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}.legend i.ln{height:3px;width:16px;vertical-align:middle}
+details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--soft)}.scroll{overflow-x:auto;max-width:100%}table{border-collapse:collapse;width:100%;font-size:.87rem;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--soft);font-weight:600}
+#tip{display:none;position:fixed;z-index:9;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.84rem;box-shadow:0 4px 16px #0003;max-width:280px}#tip .tt{color:var(--soft)}#tip i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}
+.empty{padding:32px 16px;text-align:center;color:var(--soft)}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 16px}[role=tab]{border:0;background:none;border-radius:0;padding:9px 14px;color:var(--soft);border-bottom:3px solid transparent}[role=tab][aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}[hidden]{display:none!important}
+
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:16px;align-items:start}@media (max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}}
+.side{display:grid;gap:16px}.ways{display:grid;gap:8px;margin:14px 0}.ways button{text-align:left}.ways button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.ways small{display:block;color:var(--soft)}
+.tie{stroke:var(--rest);stroke-width:1.3;opacity:.7}.tie.cut{opacity:.13}.person{cursor:pointer}.person .dot{fill:var(--rest);stroke:var(--surface);stroke-width:2}.person.main .dot{fill:var(--c1)}
+.person.gone .dot{fill:var(--surface);stroke:var(--bad);stroke-width:2;stroke-dasharray:3 2}.person.gone text{fill:var(--bad)}.person text{font-size:11.5px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px}
+.person:focus-visible{outline:none}.person:focus-visible .dot{stroke:var(--accent);stroke-width:4}.legend i{border-radius:50%}.legend i.x{border:2px dashed var(--bad);background:none}
+.meter{display:grid;grid-template-columns:minmax(0,9.5em) 1fr 3em;gap:8px;align-items:center;font-size:.88rem;margin:7px 0}.meter span:nth-child(2){height:16px;background:var(--line);border-radius:4px;overflow:hidden}.meter i{display:block;height:100%;background:var(--rest)}.meter.on i{background:var(--c1)}.meter.on{font-weight:600}.meter b{text-align:right}
+td button{padding:3px 10px}
+</style>
+</head>
+<body><style>.rp-back{font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0A1628;padding:9px 20px;text-align:left}.rp-back a{color:#F0EDE8;text-decoration:none}.rp-back a:hover,.rp-back a:focus-visible{text-decoration:underline}</style><div class="rp-back"><a href="../pipelines.html#trafficking-network">← Rickey Patel, about this project</a></div>
+<div class="wrap">
+  <h1>Key player explorer</h1>
+  <p class="sub" id="about"></p>
+  <div class="kpis" id="kpis" style="margin-top:18px"></div>
+  <div class="duo">
+    <section class="card">
+      <h2 id="headline" aria-live="polite"></h2>
+      <p class="take" id="take"></p>
+      <div class="legend"><span><i style="background:var(--c1)"></i>Largest group left</span><span><i style="background:var(--rest)"></i>Cut off from it</span><span><i class="x"></i>Removed</span></div>
+      <svg id="net" role="group" aria-label="The network. Choose a person to remove them or put them back."></svg>
+      <p class="note">Click a person to remove them or put them back. A bigger circle means more of the shortest paths between other people run through them.</p>
+    </section>
+    <div class="side">
+      <section class="card">
+        <h2>Who to remove</h2>
+        <label style="margin-top:10px"><span>How many people: <b id="kv"></b></span><input id="k" type="range" min="1" max="6" step="1"></label>
+        <div class="ways" id="ways"></div>
+        <button id="reset">Put everyone back</button>
+      </section>
+      <section class="card"><h2 id="cmpTitle"></h2><p class="take">Share of the remaining pairs who can no longer reach each other.</p><div id="cmp"></div></section>
+    </div>
+  </div>
+  <section class="card" style="margin-top:16px">
+    <details><summary>Show everyone as a table</summary><div class="scroll"><table id="people"></table></div></details>
+    <p class="note" style="margin-top:10px">A key player in the data is a lead to check, not proof of what anyone did. The answer is only as good as the records behind the ties.</p>
+  </section>
+</div>
+<script>const DATA={"names":["Boss1","Boss2","Broker1","Broker2","Broker3","Broker4","Seller01","Seller02","Seller03","Seller04","Seller05","Seller06","Seller07","Seller08","Seller09","Seller10","Seller11","Seller12","Seller13","Seller14","Seller15","Seller16","Seller17","Seller18","Seller19","Seller20","Seller21","Seller22"],"edges":[[0,1],[0,2],[0,3],[0,5],[1,4],[2,3],[2,6],[2,7],[2,8],[3,9],[3,10],[3,11],[4,12],[4,13],[4,14],[5,15],[5,16],[5,17],[7,20],[8,21],[12,18],[12,25],[13,14],[14,24],[15,16],[16,26],[16,27],[18,19],[18,22],[21,23]],"pos":[[0.5694,0.5666],[0.437,0.4706],[0.6253,0.7046],[0.5016,0.6863],[0.2991,0.3862],[0.6982,0.4758],[0.6881,0.7927],[0.5944,0.8611],[0.7794,0.7512],[0.46,0.8201],[0.3764,0.7811],[0.3683,0.6903],[0.2713,0.241],[0.2017,0.4698],[0.1381,0.4116],[0.7777,0.3863],[0.859,0.4361],[0.6739,0.3421],[0.1641,0.1381],[0.0224,0.105],[0.5714,1.0],[0.8895,0.8478],[0.1713,0.0],[0.9846,0.9431],[0.0,0.4644],[0.3523,0.1286],[0.9369,0.3077],[1.0,0.4459]],"about":"28 made-up people in a made-up network. Remove a few and see how far it falls apart. No real case data is on this page."};
+// The same math as netkp/measures.py. tests/test_netkp.py checks that the two agree.
+const Net = (() => {
+  const make = (names, edges) => {
+    const adj = names.map(() => new Set());
+    for (const [a, b] of edges) { adj[a].add(b); adj[b].add(a); }
+    return { n: names.length, adj };
+  };
+  // Groups of people who can still reach each other, largest first.
+  const groups = (g, gone) => {
+    const seen = new Set(gone), out = [];
+    for (let s = 0; s < g.n; s++) {
+      if (seen.has(s)) continue;
+      const group = [s]; seen.add(s);
+      for (let i = 0; i < group.length; i++) for (const v of g.adj[group[i]]) if (!seen.has(v)) { seen.add(v); group.push(v); }
+      out.push(group);
+    }
+    return out.sort((a, b) => b.length - a.length);
+  };
+  // Borgatti's fragmentation: share of the remaining pairs that can't reach each other.
+  const fragmentation = (g, gone) => {
+    const left = g.n - new Set(gone).size;
+    if (left < 2) return 1;
+    return 1 - groups(g, gone).reduce((s, c) => s + c.length * (c.length - 1), 0) / (left * (left - 1));
+  };
+  // Build a group from one starting person, then swap people in and out until nothing improves.
+  const search = (g, k, first) => {
+    let chosen = [first];
+    while (chosen.length < k) {
+      let best = -1, top = -1;
+      for (let v = 0; v < g.n; v++) {
+        if (chosen.includes(v)) continue;
+        const f = fragmentation(g, [...chosen, v]);
+        if (f > top) { top = f; best = v; }
+      }
+      chosen.push(best);
+    }
+    let score = fragmentation(g, chosen), improved = true;
+    while (improved) {
+      improved = false;
+      for (let i = 0; i < k && !improved; i++) for (let v = 0; v < g.n; v++) {
+        if (chosen.includes(v)) continue;
+        const trial = chosen.map((x, j) => (j === i ? v : x)), f = fragmentation(g, trial);
+        if (f > score + 1e-12) { chosen = trial; score = f; improved = true; break; }
+      }
+    }
+    return [chosen, score];
+  };
+  // One search from every person, strongest first, since a single start can get stuck.
+  const keyPlayers = (g, k) => {
+    if (k < 1) return [];
+    const alone = g.adj.map((_, v) => fragmentation(g, [v]));
+    let best = [], top = -1;
+    for (const first of alone.map((_, v) => v).sort((a, b) => alone[b] - alone[a] || a - b)) {
+      const [chosen, score] = search(g, k, first);
+      if (score > top + 1e-12) { best = chosen; top = score; }
+    }
+    return best;
+  };
+  const degree = (g) => g.adj.map((a) => a.size);
+  // Brandes' algorithm, scaled like networkx: share of other pairs whose shortest paths run through each person.
+  const betweenness = (g) => {
+    const out = new Array(g.n).fill(0);
+    for (let s = 0; s < g.n; s++) {
+      const order = [], prev = out.map(() => []), paths = out.map(() => 0), dist = out.map(() => -1), dep = out.map(() => 0);
+      paths[s] = 1; dist[s] = 0;
+      const queue = [s];
+      for (let i = 0; i < queue.length; i++) {
+        const v = queue[i]; order.push(v);
+        for (const w of g.adj[v]) {
+          if (dist[w] < 0) { dist[w] = dist[v] + 1; queue.push(w); }
+          if (dist[w] === dist[v] + 1) { paths[w] += paths[v]; prev[w].push(v); }
+        }
+      }
+      for (const w of order.reverse()) {
+        for (const v of prev[w]) dep[v] += (paths[v] / paths[w]) * (1 + dep[w]);
+        if (w !== s) out[w] += dep[w];
+      }
+    }
+    const scale = g.n > 2 ? 1 / ((g.n - 1) * (g.n - 2)) : 1;
+    return out.map((x) => x * scale);
+  };
+  const highest = (values, k) => values.map((_, i) => i).sort((a, b) => values[b] - values[a] || a - b).slice(0, k);
+  return { make, groups, fragmentation, keyPlayers, degree, betweenness, highest };
+})();
+if (typeof module !== "undefined") module.exports = Net;
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const svgEl = (tag, attrs = {}) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const a in attrs) e.setAttribute(a, attrs[a]); return e; };
+const pct = (x) => Math.round(x * 100) + "%";
+const { names, edges, pos } = DATA;
+const g = Net.make(names, edges), deg = Net.degree(g), btw = Net.betweenness(g);
+const WAYS = {
+  best: ["Best group", "Searches for the group that cuts off the most pairs", (k) => Net.keyPlayers(g, k)],
+  contacts: ["Most contacts", "The people with the most direct ties", (k) => Net.highest(deg, k)],
+  between: ["Most in between", "The people on the most shortest paths", (k) => Net.highest(btw, k)],
+};
+const cache = {};
+const pick = (way, k) => (cache[way + k] ??= WAYS[way][2](k));
+let k = Math.min(3, names.length - 2), way = null, gone = [];
+const list = (xs) => (xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs.at(-1));
+
+$("about").textContent = DATA.about;
+$("k").max = Math.min(6, names.length - 2);
+for (const w in WAYS) {
+  const b = el("button", { onclick: () => { way = w; gone = [...pick(w, k)]; draw(); } }, WAYS[w][0], el("small", { textContent: WAYS[w][1] }));
+  b.dataset.way = w; $("ways").append(b);
+}
+$("k").oninput = () => { k = +$("k").value; if (!way && !gone.length) way = "best"; if (way) gone = [...pick(way, k)]; draw(); };
+$("reset").onclick = () => { way = null; gone = []; draw(); };
+const toggle = (i) => { way = null; gone = gone.includes(i) ? gone.filter((x) => x !== i) : [...gone, i]; draw(); };
+
+const people = [], ties = [];
+for (const [a, b] of edges) { const l = svgEl("line", { class: "tie" }); ties.push([l, a, b]); $("net").append(l); }
+names.forEach((name, i) => {
+  const p = svgEl("g", { tabindex: 0, role: "button" }), hit = svgEl("circle", { fill: "transparent" }), dot = svgEl("circle", { class: "dot" }), t = svgEl("text");
+  t.textContent = name; p.append(hit, dot, t); $("net").append(p); people.push({ p, hit, dot, t });
+  p.onclick = () => toggle(i);
+  p.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(i); } };
+});
+function place() {
+  const W = Math.max(280, $("net").clientWidth), narrow = W < 560, H = narrow ? 430 : 540, pad = narrow ? 24 : 34, right = narrow ? 34 : 66;
+  $("net").setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const at = (i) => [pad + pos[i][0] * (W - pad - right), pad + pos[i][1] * (H - 2 * pad)];
+  for (const [l, a, b] of ties) { const [x1, y1] = at(a), [x2, y2] = at(b); for (const [n, v] of Object.entries({ x1, y1, x2, y2 })) l.setAttribute(n, v); }
+  const big = Net.highest(btw, 6), size = narrow ? 20 : 30;
+  people.forEach(({ hit, dot, t }, i) => {
+    const [x, y] = at(i), r = 6 + size * btw[i];
+    for (const c of [hit, dot]) { c.setAttribute("cx", x); c.setAttribute("cy", y); }
+    dot.setAttribute("r", r); hit.setAttribute("r", Math.max(r, 15));
+    t.setAttribute("x", x + r + 4); t.setAttribute("y", y + 4);
+    t.dataset.minor = narrow && !big.includes(i) ? "1" : "";
+    t.style.display = t.dataset.minor && !gone.includes(i) ? "none" : "";
+  });
+}
+function draw() {
+  const parts = Net.groups(g, gone), main = new Set(parts[0]), f = Net.fragmentation(g, gone), was = Net.groups(g, []);
+  const who = gone.length > 6 ? `these ${gone.length} people` : list(gone.map((i) => names[i]).sort());
+  people.forEach(({ p, t }, i) => {
+    const out = gone.includes(i);
+    p.setAttribute("class", "person" + (out ? " gone" : main.has(i) ? " main" : ""));
+    p.setAttribute("aria-pressed", out);
+    p.setAttribute("aria-label", `${names[i]}, ${deg[i]} ${deg[i] === 1 ? "tie" : "ties"}${out ? ", removed" : ""}`);
+    t.style.display = t.dataset.minor && !out ? "none" : "";
+  });
+  for (const [l, a, b] of ties) l.setAttribute("class", gone.includes(a) || gone.includes(b) ? "tie cut" : "tie");
+  $("headline").textContent = gone.length ? `Without ${who}, the network splits into ${parts.length} ${parts.length === 1 ? "group" : "groups"}` : "The whole network";
+  if (gone.length && parts.length === 1) $("headline").textContent = `Without ${who}, everyone left can still reach each other`;
+  if (!parts.length) $("headline").textContent = "Everyone has been removed";
+  $("take").textContent = !parts.length ? "Put someone back to see the network again." : gone.length ? `${pct(f)} of the pairs left can't reach each other. The largest group has ${parts[0]?.length ?? 0} of the ${names.length - gone.length} people left.`
+    : `${names.length} people and ${edges.length} ties. ${was.length === 1 ? "Everyone can reach everyone else through someone they know." : `They start out in ${was.length} separate groups.`} Pick a way to choose, or click a person.`;
+  $("kpis").replaceChildren(...[["People removed", gone.length], ["Separate groups", parts.length], ["Largest group", parts[0]?.length ?? 0], ["Pairs cut off", pct(f)]]
+    .map(([a, b]) => el("div", { className: "kpi" }, a, el("b", { textContent: b }))));
+  $("k").value = k; $("kv").textContent = k;
+  for (const b of $("ways").children) b.setAttribute("aria-pressed", b.dataset.way === way);
+  $("reset").disabled = !gone.length;
+  $("cmpTitle").textContent = `Removing ${k} ${k === 1 ? "person" : "people"}, three ways`;
+  const rows = Object.keys(WAYS).map((w) => [WAYS[w][0], Net.fragmentation(g, pick(w, k)), w === way]);
+  if (!way && gone.length) rows.push([`Your ${gone.length === 1 ? "pick" : gone.length + " picks"}`, f, true]);
+  $("cmp").replaceChildren(...rows.map(([n, v, on]) => { const i = el("i"); i.style.width = pct(v); return el("div", { className: "meter" + (on ? " on" : "") }, el("span", { textContent: n }), el("span", {}, i), el("b", { textContent: pct(v) })); }));
+  const head = el("tr", {}, ...["Person", "Ties", "On shortest paths", "Group left", ""].map((h) => el("th", { textContent: h })));
+  const rowsT = Net.highest(btw, names.length).map((i) => {
+    const out = gone.includes(i), b = el("button", { textContent: out ? "Put back" : "Remove", onclick: () => { toggle(i); $("people").querySelector(`[data-i="${i}"]`)?.focus(); } });
+    b.dataset.i = i; b.setAttribute("aria-label", `${out ? "Put back" : "Remove"} ${names[i]}`);
+    return el("tr", {}, ...[names[i], deg[i], pct(btw[i]), out ? "Removed" : parts.find((c) => c.includes(i)).length + (parts.find((c) => c.includes(i)).length === 1 ? " person" : " people")].map((x) => el("td", { textContent: x })), el("td", {}, b));
+  });
+  $("people").replaceChildren(head, ...rowsT);
+}
+place(); draw(); addEventListener("resize", place);
+</script>
+</body>
+</html>
