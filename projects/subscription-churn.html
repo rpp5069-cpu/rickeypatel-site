@@ -21,19 +21,37 @@ details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--soft)
 .start{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:14px 16px;margin:16px 0}.start p{flex:1 1 300px;margin:0;color:var(--soft)}.start b{display:block;font-size:1.12rem;line-height:1.35;color:var(--ink)}.start button{background:#1b64be;border-color:#1b64be;color:#fff;font-weight:600}
 .shows{margin-top:24px}.shows p{max-width:75ch;margin-top:6px}
 .share{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:-4px 0 16px;color:var(--soft);font-size:.92rem}.share button{min-height:40px}.share span{flex:1 1 220px}.share span button{margin-left:4px}.share input{display:block;width:100%;margin-top:6px}
+.start .plain{background:none;color:var(--accent);border-color:var(--accent)}.start .pair{display:flex;flex-wrap:wrap;gap:8px}
 
 .two{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 .plot{width:100%;height:auto;margin:8px 0 2px}.plot text{font-size:12.5px;fill:var(--ink)}.plot .soft{fill:var(--soft)}.plot .zero{stroke:var(--soft);stroke-dasharray:4 4}.plot .net{stroke:var(--c1);stroke-width:3;fill:none}.plot .even{fill:var(--surface);stroke:var(--ink);stroke-width:3}.plot .you{fill:var(--c1);stroke:var(--surface);stroke-width:2}form{display:grid;gap:12px}form input{width:100%}h2.top{font-size:1.25rem;margin:28px 0 4px}.odds{display:grid;gap:12px;margin-top:12px}
 .odds div{display:grid;grid-template-columns:minmax(0,11em) 1fr 3.4em;gap:10px;align-items:center}.odds i{display:block;height:18px;border-radius:0 4px 4px 0;background:var(--c1)}.odds b{font-weight:500}
-.verdict{border-radius:10px;padding:14px 16px;border:1px solid;margin-bottom:16px}.verdict b{display:block;font-size:1.12rem}.verdict.yes{background:var(--goodbg);border-color:var(--good);color:var(--good)}.verdict.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}</style></head><body><style>.rp-back,.rp-next{font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0A1628;color:#F0EDE8}.rp-back{display:flex;flex-wrap:wrap;gap:4px 24px;padding:6px 20px}.rp-back a,.rp-next a{color:#F0EDE8;text-decoration:none}.rp-back a{padding:5px 0}.rp-back a:last-child{margin-left:auto}.rp-back a:hover,.rp-next a:hover b{text-decoration:underline}.rp-back a:focus-visible,.rp-next a:focus-visible{outline:2px solid #C8A96E;outline-offset:2px}.rp-next{padding:22px 20px;margin-top:32px}.rp-next a{display:block;max-width:640px;margin:0 auto}.rp-next small{display:block;color:#C8A96E;font-size:13px}.rp-next b{display:block;font-size:18px;margin:2px 0}@media(max-width:480px){.rp-back{gap:2px 16px;padding:6px 16px}.rp-back .rp-story{order:3;flex-basis:100%}}</style><nav class="rp-back" aria-label="Projects"><a href="./">← All projects</a><a class="rp-story" href="../pipelines.html#oura-churn">About this project</a><a href="./shopping-lists.html">Next project →</a></nav><div class="wrap">
+.verdict{border-radius:10px;padding:14px 16px;border:1px solid;margin-bottom:16px}.verdict b{display:block;font-size:1.12rem}.verdict.yes{background:var(--goodbg);border-color:var(--good);color:var(--good)}.verdict.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.pick [aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+.dials{display:grid;gap:12px}.dials label{color:var(--ink)}.dials output{float:right;font-weight:600}.dials .tick{display:flex;gap:9px;align-items:center;font-size:.92rem;min-height:32px}.dials .tick input{width:18px;height:18px;flex:none}.dials .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.odds-now{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}.odds-now>b{font-size:2.6rem;line-height:1.1;white-space:nowrap}.odds-now p{flex:1 1 220px}
+#c-dots{display:grid;grid-template-columns:repeat(25,1fr);gap:4px;max-width:520px;margin:14px 0}#c-dots i{aspect-ratio:1;border-radius:50%;background:var(--line)}#c-dots .out{background:var(--c2)}
+.facts{display:grid;gap:8px;margin:0 0 18px}.why{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}.why li{display:grid;grid-template-columns:minmax(0,12.5em) minmax(0,1fr) 4.6em;gap:10px;align-items:center}.why li>b{font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lane{position:relative;height:18px;background:linear-gradient(var(--soft),var(--soft)) center/1px 100% no-repeat}.lane i{position:absolute;top:0;bottom:0}.lane .up{left:50%;background:var(--c2);border-radius:0 4px 4px 0}.lane .down{right:50%;background:var(--c1);border-radius:4px 0 0 4px}
+#c-odd{color:var(--ink);background:var(--warnbg);border-radius:8px;padding:8px 12px;margin-top:12px}#customer .note{margin-top:12px}@media(max-width:480px){.why li{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.why .lane{grid-column:1/-1;grid-row:2;height:12px}#c-dots{grid-template-columns:repeat(20,1fr)}}</style></head><body><style>.rp-back,.rp-next{font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0A1628;color:#F0EDE8}.rp-back{display:flex;flex-wrap:wrap;gap:4px 24px;padding:6px 20px}.rp-back a,.rp-next a{color:#F0EDE8;text-decoration:none}.rp-back a{padding:5px 0}.rp-back a:last-child{margin-left:auto}.rp-back a:hover,.rp-next a:hover b{text-decoration:underline}.rp-back a:focus-visible,.rp-next a:focus-visible{outline:2px solid #C8A96E;outline-offset:2px}.rp-next{padding:22px 20px;margin-top:32px}.rp-next a{display:block;max-width:640px;margin:0 auto}.rp-next small{display:block;color:#C8A96E;font-size:13px}.rp-next b{display:block;font-size:18px;margin:2px 0}@media(max-width:480px){.rp-back{gap:2px 16px;padding:6px 16px}.rp-back .rp-story{order:3;flex-basis:100%}}</style><nav class="rp-back" aria-label="Projects"><a href="./">← All projects</a><a class="rp-story" href="../pipelines.html#oura-churn">About this project</a><a href="./shopping-lists.html">Next project →</a></nav><div class="wrap">
 <h1>Subscription churn model</h1>
 <p class="sub">Who's likely to cancel, and what's it worth to keep them? Sample data for 20,000 made-up subscribers. Not real Oura data.</p>
-<div class="start"><p><b>Is it worth paying to keep people who are about to leave?</b>It is if enough of them stay. See what happens when only 4 in 100 do.</p><button type="button" id="start">Let only 4% stay</button></div>
+<div class="start"><p><b>Is it worth paying to keep people who are about to leave?</b>It is if enough of them stay. See what happens when only 4 in 100 do.</p><div class="pair"><button type="button" id="start">Let only 4% stay</button><button type="button" class="plain" id="try-customer">Check one customer</button></div></div>
 <div class="two"><form id="calc" class="card"><h2>Your plan</h2><label for="subscribers">Subscribers<input id="subscribers" name="subscribers" type="number" min="0" step="any" value="100000"></label><label for="monthly_churn">Leave each month (%)<input id="monthly_churn" name="monthly_churn" type="number" min="0" step="any" value="8" data-pct=1></label><label for="annual_price">Price per year ($)<input id="annual_price" name="annual_price" type="number" min="0" step="any" value="71.88"></label><label for="share_reached">Subscribers you contact (%)<input id="share_reached" name="share_reached" type="number" min="0" step="any" value="10" data-pct=1></label><label for="churners_in_reached">Share of all leavers that reaches (%)<input id="churners_in_reached" name="churners_in_reached" type="number" min="0" step="any" value="56" data-pct=1></label><label for="save_rate">Contacted leavers who stay (%)<input id="save_rate" name="save_rate" type="number" min="0" step="any" value="20" data-pct=1></label><label for="cost_per_contact">Cost per contact ($)<input id="cost_per_contact" name="cost_per_contact" type="number" min="0" step="any" value="1.5"></label></form>
 <div><div id="verdict" class="verdict" aria-live="polite"></div><div id="out" class="kpis"></div>
 <section class="card" style="margin-bottom:16px"><h2>Where it breaks even</h2><p class="take" id="evensay"></p><svg id="plot" class="plot" viewBox="0 0 560 230" role="img" aria-label="Net after 12 months by the share of contacted leavers who stay"></svg></section>
 <p class="note">Starts from the class assumptions and the model's results: 100,000 subscribers, 8% leaving each month, $71.88 a year.
 With no outreach, about $575,040 in yearly payments leaves every month. Leaving is counted by the month, but each subscriber you keep is counted as one more year of payments.</p></div></div>
+<h2 class="top" id="customer-title" style="scroll-margin-top:16px">Would this customer leave?</h2>
+<p class="sub" style="margin-bottom:12px">Start with one of these made-up people, then change anything about them.</p>
+<div class="two" id="customer" role="group" aria-labelledby="customer-title"><div class="card"><div class="pick"><button type="button" data-person="drifting">Drifting away</button><button type="button" data-person="frustrated">New and frustrated</button><button type="button" data-person="settled">Settled in</button></div><div class="dials">
+<div class="duo"><label for="c_plan">Plan<select id="c_plan"><option value="monthly">Monthly</option><option value="annual">Yearly</option></select></label><label for="c_region">Region<select id="c_region"><option value="US">US</option><option value="EU">EU</option><option value="UK">UK</option><option value="CA">Canada</option><option value="AU">Australia</option></select></label></div>
+<label for="c_sync_days_30d"><span>Days the ring synced, last 30 <output for="c_sync_days_30d"></output></span><input id="c_sync_days_30d" type="range" min="0" max="30"></label><label for="c_app_opens_30d"><span>App opens, last 30 days <output for="c_app_opens_30d"></output></span><input id="c_app_opens_30d" type="range" min="0" max="65"></label><label for="c_features_used"><span>Features used <output for="c_features_used"></output></span><input id="c_features_used" type="range" min="0" max="8"></label><label for="c_tenure_months"><span>Months subscribed <output for="c_tenure_months"></output></span><input id="c_tenure_months" type="range" min="1" max="36"></label><label for="c_support_tickets_90d"><span>Support tickets, last 90 days <output for="c_support_tickets_90d"></output></span><input id="c_support_tickets_90d" type="range" min="0" max="6"></label><label for="c_avg_sleep_score"><span>Average sleep score <output for="c_avg_sleep_score"></output></span><input id="c_avg_sleep_score" type="range" min="45" max="100"></label>
+<label class="tick"><input id="c_battery_issue" type="checkbox">Had a battery problem</label><label class="tick"><input id="c_saw_price_change" type="checkbox">Saw the price change</label></div></div>
+<div class="card"><div class="odds-now" role="status"><b id="c-risk"></b><p id="c-like"></p></div><div id="c-dots" aria-hidden="true"></div>
+<div class="facts"><p id="c-list"></p><p id="c-worth"></p></div>
+<h2>What moves it</h2><p class="take" style="margin-bottom:0">Next to the average subscriber. Right and ▲ raises the odds of leaving, left and ▼ lowers them.</p><ul class="why" id="c-why"></ul><p class="note" id="c-rest"></p><p id="c-odd" hidden></p>
+<p class="note">These are patterns, not causes. Getting someone to sync more wouldn't necessarily keep them.</p></div></div>
 <h2 class="top">How well the model spots them</h2>
 <div class="kpis"><div class="kpi">Subscribers who left<b>7.8%</b></div>
 <div class="kpi">AUC on subscribers it hadn't seen<b>0.89</b>0.5 is guessing, 1 is perfect</div>
@@ -57,6 +75,81 @@ S.innerHTML=`<line class="zero" x1="${L}" x2="${R}" y1="${Y(0)}" y2="${Y(0)}"/>`
 by('evensay').textContent=even<=1?'At least '+p(even)+' of the leavers you contact have to stay. Your plan assumes '+p(a.save_rate)+'.':'Even if every leaver you contact stayed, this plan would lose money.'}
 f.addEventListener('input',run);addEventListener('resize',run);f.addEventListener('submit',e=>e.preventDefault());run();
 by('start').onclick=()=>{by('save_rate').value=4;run();const r=by('verdict').getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)by('verdict').scrollIntoView({block:'center'})};
+const MODEL={"b":-3.644282,"w":{"tenure_months":-0.500545,"sync_days_30d":-1.22803,"app_opens_30d":-0.094342,"avg_sleep_score":-0.218594,"battery_issue":0.351083,"support_tickets_90d":0.337265,"features_used":-0.445408,"saw_price_change":0.300542,"monthly_plan":0.627007,"region_EU":0.004148,"region_UK":0.026637,"region_CA":0.054977,"region_AU":0.021707},"mu":{"tenure_months":18.531965,"sync_days_30d":19.727297,"app_opens_30d":27.515514,"avg_sleep_score":76.015782,"battery_issue":0.118764,"support_tickets_90d":0.496255,"features_used":4.845125,"saw_price_change":0.249833,"monthly_plan":0.694262,"region_EU":0.197205,"region_UK":0.122442,"region_CA":0.099438,"region_AU":0.079912},"sd":{"tenure_months":10.398774,"sync_days_30d":6.583347,"app_opens_30d":10.553456,"avg_sleep_score":7.980097,"battery_issue":0.323522,"support_tickets_90d":0.742347,"features_used":2.044141,"saw_price_change":0.432931,"monthly_plan":0.460735,"region_EU":0.397902,"region_UK":0.327807,"region_CA":0.29926,"region_AU":0.271166},"marks":[0.000155,0.0004,0.000568,0.000686,0.000797,0.000924,0.001113,0.001211,0.001326,0.001419,0.001489,0.001571,0.001666,0.00179,0.001896,0.002032,0.00212,0.002219,0.00231,0.002405,0.002529,0.002644,0.002739,0.00285,0.002908,0.00303,0.003151,0.003281,0.003397,0.0035,0.003667,0.003795,0.003973,0.004098,0.004241,0.004458,0.004572,0.004723,0.004842,0.004996,0.005139,0.005315,0.005463,0.00562,0.005787,0.006,0.006168,0.006371,0.006575,0.00675,0.006938,0.00714,0.007312,0.007539,0.007748,0.007948,0.008141,0.008351,0.008553,0.008805,0.009035,0.00927,0.009511,0.00983,0.010074,0.010283,0.010532,0.010737,0.010966,0.011236,0.011677,0.012067,0.012289,0.012579,0.012946,0.01326,0.013585,0.013836,0.014183,0.014565,0.014878,0.015281,0.015596,0.015905,0.016207,0.016771,0.017085,0.017404,0.018069,0.018501,0.018947,0.01937,0.019727,0.020256,0.020783,0.0214,0.022059,0.022618,0.023253,0.023883,0.024374,0.024993,0.025574,0.026192,0.026904,0.027468,0.028355,0.028968,0.02981,0.03036,0.030998,0.031609,0.0322,0.032719,0.033384,0.034233,0.035193,0.035842,0.0368,0.037838,0.03887,0.039912,0.040826,0.041384,0.042337,0.043282,0.043923,0.044917,0.046335,0.047522,0.048985,0.050079,0.051371,0.052918,0.054302,0.055359,0.056734,0.058164,0.059879,0.061329,0.062525,0.0638,0.065445,0.066732,0.068292,0.070106,0.071782,0.073545,0.075727,0.077802,0.079676,0.082589,0.084761,0.088128,0.09029,0.092496,0.095716,0.098845,0.10136,0.104465,0.107726,0.110699,0.11406,0.119032,0.123802,0.127812,0.131461,0.13679,0.14102,0.146833,0.152256,0.156028,0.161533,0.171286,0.181003,0.188118,0.193842,0.200086,0.208828,0.217435,0.226717,0.240912,0.250517,0.260088,0.273956,0.28924,0.303386,0.316226,0.333594,0.357977,0.37632,0.393726,0.424058,0.445593,0.474952,0.518945,0.563862,0.601607,0.650288,0.763452,0.929213],"opens":{"0":[0,0],"1":[0,3],"2":[0,9],"3":[1,9],"4":[1,13],"5":[3,14],"6":[1,17],"7":[2,19],"8":[3,20],"9":[5,26],"10":[5,25],"11":[5,28],"12":[6,32],"13":[7,33],"14":[5,36],"15":[8,38],"16":[6,36],"17":[9,43],"18":[10,41],"19":[13,48],"20":[12,49],"21":[10,47],"22":[15,53],"23":[16,52],"24":[18,53],"25":[18,56],"26":[18,53],"27":[22,59],"28":[21,57],"29":[21,62],"30":[19,61]}};
+// The model's scoring step, as plain functions. tests/test_customer.py checks them against the Python model.
+// M = {b, w: {column: weight}, mu: {...}, sd: {...}}, x = {column: value}
+const push = (M, x, column) => M.w[column] * (x[column] - M.mu[column]) / M.sd[column];
+/** Chance of leaving in the next 30 days. */
+function risk(M, x) { return 1 / (1 + Math.exp(-(M.b + Object.keys(M.w).reduce((t, c) => t + push(M, x, c), 0)))); }
+/** Turns the choices on the card into the columns the model was trained on. */
+function columns(M, c) {
+  const x = {};
+  for (const k of Object.keys(M.w)) x[k] = k === 'monthly_plan' ? +(c.plan === 'monthly') : k.startsWith('region_') ? +(c.region === k.slice(7)) : +c[k];
+  return x;
+}
+/** How each detail moves the odds, next to the average subscriber. The region columns count as one. Biggest first. */
+function pushes(M, x) {
+  const sums = {};
+  for (const c of Object.keys(M.w)) { const k = c.startsWith('region_') ? 'region' : c === 'monthly_plan' ? 'plan' : c; sums[k] = (sums[k] || 0) + push(M, x, c); }
+  return Object.entries(sums).map(([name, by]) => ({ name, by, times: Math.exp(by) })).sort((a, b) => Math.abs(b.by) - Math.abs(a.by));
+}
+/** Share of subscribers with a lower risk. marks are evenly spaced percentiles of the scores, lowest first. */
+function rank(marks, p) { let n = 0; while (n < marks.length && marks[n] < p) n++; return n === 0 ? 0 : n === marks.length ? 1 : (n - 1 + (p - marks[n - 1]) / (marks[n] - marks[n - 1] || 1)) / (marks.length - 1); }
+if (typeof module !== 'undefined') module.exports = { risk, columns, pushes, rank };
+/* One made-up customer, scored with the weights from this run. */
+const PEOPLE = {
+  drifting: { plan: 'monthly', tenure_months: 9, sync_days_30d: 9, app_opens_30d: 12, features_used: 3, avg_sleep_score: 73, support_tickets_90d: 0, region: 'US', battery_issue: false, saw_price_change: false },
+  frustrated: { plan: 'monthly', tenure_months: 3, sync_days_30d: 16, app_opens_30d: 22, features_used: 4, avg_sleep_score: 74, support_tickets_90d: 2, region: 'US', battery_issue: true, saw_price_change: true },
+  settled: { plan: 'annual', tenure_months: 26, sync_days_30d: 27, app_opens_30d: 38, features_used: 6, avg_sleep_score: 80, support_tickets_90d: 0, region: 'US', battery_issue: false, saw_price_change: false },
+};
+const FIELDS = Object.keys(PEOPLE.drifting), field = k => by('c_' + k);
+const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
+const chosen = () => Object.fromEntries(FIELDS.map(k => [k, field(k).type === 'checkbox' ? field(k).checked : field(k).type === 'range' ? +field(k).value : field(k).value]));
+const plural = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
+const SAYS = {
+  plan: c => (c.plan === 'monthly' ? 'Pays monthly' : 'Pays yearly'), tenure_months: c => `${plural(c.tenure_months, 'month')} subscribed`, sync_days_30d: c => `Synced ${c.sync_days_30d} of 30 days`,
+  app_opens_30d: c => plural(c.app_opens_30d, 'app open'), features_used: c => `Uses ${plural(c.features_used, 'feature')}`, avg_sleep_score: c => `Sleep score of ${c.avg_sleep_score}`,
+  support_tickets_90d: c => plural(c.support_tickets_90d, 'support ticket').replace(/^0/, 'No'), region: c => `Lives in ${{ US: 'the US', EU: 'the EU', UK: 'the UK', CA: 'Canada', AU: 'Australia' }[c.region]}`,
+  battery_issue: c => (c.battery_issue ? 'Battery problem' : 'No battery problem'), saw_price_change: c => (c.saw_price_change ? 'Saw the price change' : "Didn't see a price change"),
+};
+const dots = Array.from({ length: 100 }, () => el('i'));
+by('c-dots').append(...dots);
+
+function drawCustomer() {
+  const c = chosen(), x = columns(MODEL, c), p = risk(MODEL, x), n = Math.round(100 * p), above = rank(MODEL.marks, p);
+  document.querySelectorAll('#customer output').forEach(o => { o.textContent = by(o.getAttribute('for')).value; });
+  document.querySelectorAll('[data-person]').forEach(b => b.setAttribute('aria-pressed', String(FIELDS.every(k => PEOPLE[b.dataset.person][k] === c[k]))));
+  dots.forEach((d, i) => { d.className = i < n ? 'out' : ''; });
+  by('c-risk').textContent = p < 0.01 ? 'Under 1%' : `${n}%`;
+  by('c-like').textContent = `chance of leaving in the next 30 days. ${n ? `Of 100 customers like this, about ${n} would leave.` : 'Of 100 customers like this, probably none would leave.'}`;
+
+  // The same plan as the calculator above, for one person.
+  const num = id => (parseFloat(by(id).value) || 0), reach = num('share_reached') / 100, price = num('annual_price'), stay = num('save_rate') / 100, cost = num('cost_per_contact');
+  const worth = p * stay * price - cost, usd = v => `${v < 0 ? '-' : ''}$${Math.abs(v).toFixed(2)}`, on = reach > 0 && above >= 1 - reach;
+  const higher = above > 0.99 ? 'More likely to leave than 99% of subscribers' : above < 0.02 ? 'Among the least likely to leave' : `More likely to leave than ${Math.round(100 * above)}% of subscribers`;
+  by('c-list').replaceChildren(el('b', '', on ? 'On the contact list. ' : 'Not on the contact list. '), `${higher}. Your plan contacts ${reach > 0 ? `the riskiest ${+(100 * Math.min(1, reach)).toFixed(1)}%` : 'nobody'}.`);
+  by('c-worth').replaceChildren(el('b', '', Math.abs(worth) < 0.005 ? 'Contacting them breaks even. ' : `Contacting them ${worth > 0 ? 'gains' : 'loses'} ${usd(Math.abs(worth))} on average. `), `That's a ${(100 * p).toFixed(1)}% chance of leaving × the ${+(100 * stay).toFixed(1)}% who stay when contacted × ${usd(price)} a year, minus ${usd(cost)} to reach them.`);
+
+  const all = pushes(MODEL, x), big = all.filter(d => Math.abs(d.by) >= Math.log(1.1)), small = all.filter(d => !big.includes(d)), top = Math.max(2, ...all.map(d => Math.abs(d.by)));
+  by('c-why').replaceChildren(...big.map(d => {
+    const bar = el('i', d.by > 0 ? 'up' : 'down'); bar.style.width = `${50 * Math.abs(d.by) / top}%`;
+    return el('li', '', el('span', '', SAYS[d.name](c)), el('span', 'lane', bar), el('b', '', `${d.by > 0 ? '▲' : '▼'} ${d.times.toFixed(d.times < 0.1 ? 2 : 1)}x`));
+  }));
+  by('c-rest').textContent = small.length ? `Barely matters here: ${small.map(d => SAYS[d.name](c).replace(/^(?!Canada)[A-Z](?=[a-z])/, l => l.toLowerCase())).join(', ')}.` : '';
+  const [lo, hi] = MODEL.opens[c.sync_days_30d] || [0, 0], odd = c.app_opens_30d < lo || c.app_opens_30d > hi;
+  by('c-odd').hidden = !odd;
+  by('c-odd').textContent = odd ? `Nobody in the sample synced ${plural(c.sync_days_30d, 'day')} and opened the app ${plural(c.app_opens_30d, 'time')}, so treat this one as a stretch.` : '';
+}
+document.querySelectorAll('[data-person]').forEach(b => { b.onclick = () => {
+  for (const k of FIELDS) { const v = PEOPLE[b.dataset.person][k]; if (typeof v === 'boolean') field(k).checked = v; else field(k).value = v; }
+  drawCustomer();
+}; });
+FIELDS.forEach(k => { field(k).oninput = drawCustomer; });
+f.addEventListener('input', drawCustomer);
+by('start').addEventListener('click', drawCustomer);
+by('try-customer').onclick = () => by('customer-title').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+document.querySelector('[data-person=drifting]').click();
+
 /** Adds a "Copy link" button. The link keeps what was changed on this page after the # in its address, so it opens the same way.
  *  ids: the controls to remember.
  *  extra: for anything that isn't a control. read() returns it as {name: text}, and write() puts it back, or returns false if it doesn't fit.
@@ -106,4 +199,4 @@ function shareLink(ids, extra = {}) {
   };
 }
 if (typeof module !== 'undefined') module.exports = { shareLink };
-shareLink([...f.elements].filter(e=>e.name).map(e=>e.id));</script><aside class="rp-next" aria-label="Next project"><a href="./shopping-lists.html"><small>Next project</small><b>Shopping lists →</b>Keep a few shopping lists, check things off and move them in or out as a file.</a></aside></body></html>
+shareLink([...f.elements].filter(e=>e.name).map(e=>e.id).concat(FIELDS.map(k=>'c_'+k)));</script><aside class="rp-next" aria-label="Next project"><a href="./shopping-lists.html"><small>Next project</small><b>Shopping lists →</b>Keep a few shopping lists, check things off and move them in or out as a file.</a></aside></body></html>
