@@ -192,7 +192,7 @@
 
     <details class="case-details">
       <summary>Data</summary>
-      <div><p><abbr class="notranslate" translate="no" title="Centers for Disease Control and Prevention, PLACES: Local Data for Better Health">CDC PLACES</abbr> 2024 (tract-level chronic disease prevalence), <abbr class="notranslate" translate="no" title="Agency for Healthcare Research and Quality">AHRQ</abbr> Social Determinants of Health Database (poverty, food access, insurance, employment), <abbr class="notranslate" translate="no" title="Health Resources and Services Administration">HRSA</abbr> <abbr class="notranslate" translate="no" title="Health Professional Shortage Area">HPSA</abbr> designations (primary-care shortage areas), and <abbr class="notranslate" translate="no" title="American Community Survey">ACS</abbr> 5-year 2022 — all joined on tract <abbr class="notranslate" translate="no" title="geographic identifier">GEOID</abbr>. Runs in <span class="notranslate" translate="no">Google Colab</span> (Python, pandas). Kentucky and Pennsylvania are excluded: no tract-level <abbr class="notranslate" translate="no" title="Centers for Disease Control and Prevention, PLACES: Local Data for Better Health">CDC PLACES</abbr> estimates for those states.</p></div>
+      <div><p><abbr class="notranslate" translate="no" title="Centers for Disease Control and Prevention, PLACES: Local Data for Better Health">CDC PLACES</abbr> 2025 release (tract-level chronic disease prevalence, from the 2023 survey), <abbr class="notranslate" translate="no" title="Agency for Healthcare Research and Quality">AHRQ</abbr> Social Determinants of Health Database (poverty, food access, insurance, employment), <abbr class="notranslate" translate="no" title="Health Resources and Services Administration">HRSA</abbr> <abbr class="notranslate" translate="no" title="Health Professional Shortage Area">HPSA</abbr> designations (primary-care shortage areas), and <abbr class="notranslate" translate="no" title="American Community Survey">ACS</abbr> 5-year 2022 — all joined on tract <abbr class="notranslate" translate="no" title="geographic identifier">GEOID</abbr>. Runs in <span class="notranslate" translate="no">Google Colab</span> (Python, pandas). Kentucky and Pennsylvania are excluded: this release has no tract-level <abbr class="notranslate" translate="no" title="Centers for Disease Control and Prevention, PLACES: Local Data for Better Health">CDC PLACES</abbr> estimates of these diseases for those states.</p></div>
     </details>
 
     <details class="case-details">
@@ -233,7 +233,7 @@
     <details class="case-details">
       <summary>Results</summary>
       <div>
-        <div class="stat-callout notranslate" translate="no" style="margin-bottom:0.75rem;">2,628 diagnostic-desert tracts (D1, CDC PLACES 2025) &nbsp;·&nbsp; 379 counties &nbsp;·&nbsp; 45 states &nbsp;·&nbsp; 3.1% of U.S. tracts</div>
+        <div class="stat-callout notranslate" translate="no" style="margin-bottom:0.75rem;">2,628 diagnostic-desert tracts (D1, CDC PLACES 2025 release) &nbsp;·&nbsp; 379 counties &nbsp;·&nbsp; 45 states &nbsp;·&nbsp; 3.1% of U.S. tracts</div>
         <!-- Funnel: 83,522 → 19,698 → 2,628 D1 (D0 poster: 4,167) -->
         <div class="funnel" role="img" aria-label="Funnel: 83,522 U.S. tracts, 19,698 high-burden tracts, 2,628 D1 diagnostic deserts">
           <svg viewBox="0 0 480 56" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;">
@@ -252,6 +252,22 @@
           </svg>
 <ol class="funnel-phone" aria-hidden="true"><li><strong>83,522 U.S. tracts</strong>all tracts</li><li><strong>19,698 high-burden</strong>top-quartile burden</li><li><strong>2,628 D1</strong>+ HPSA shortage</li></ol>
         </div>
+        <h4 style="margin:1.25rem 0 0.5rem;">Two analyses, two desert counts</h4>
+        <p>My WiDS poster reports 4,167 tracts and this site reports 2,628. Both use the same CDC PLACES 2025 release and the same 19,698 high-burden tracts. What differs is which shortage counties count.</p>
+        <div class="compare-table-wrap" tabindex="0" role="region" aria-label="Poster and current HARVEST-AI analyses compared">
+          <table class="compare-table" style="display:table;width:100%;max-width:640px;min-width:0;table-layout:fixed;">
+            <thead><tr><th scope="col">Detail</th><th scope="col">Poster analysis</th><th scope="col">Current analysis</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Run</th><td>November 21, 2026</td><td>December 2026</td></tr>
+              <tr><th scope="row">Data release</th><td>PLACES 2025 (2023 survey)</td><td>PLACES 2025 (2023 survey)</td></tr>
+              <tr><th scope="row">Shortage counties</th><td>D0: non-metro</td><td>D1: non-metro and rural</td></tr>
+              <tr><th scope="row">Desert tracts</th><td>4,167</td><td>2,628</td></tr>
+              <tr><th scope="row">Counties</th><td>472</td><td>379</td></tr>
+              <tr><th scope="row">States</th><td>46</td><td>45</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.875rem;color:var(--fg-muted);">The printed poster labels its source “PLACES 2024.” The data file it used matches the 2025 release.</p>
       </div>
     </details>
 
