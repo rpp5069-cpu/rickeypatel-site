@@ -12,6 +12,9 @@ GLOBE = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" c
 PICKER = ('<!-- lang:start --><div class="lang-picker-wrap" id="lang-picker-wrap"><button type="button" class="lang-globe-btn" id="lang-globe-btn" '
           'aria-label="Change language" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLangPicker()">' + GLOBE + '</button></div><!-- lang:end -->')
 
+# Pages with dollar amounts that Google Translate would rewrite. kit/usd.js protects them. The kiosk does it in its own code.
+USD = {"community-rides/", "auto-retail-dashboard.html", "restaurant-database.html", "my-shuttle/"}
+
 
 def items(xs, tag="ul"):
     return f"<{tag}>" + "".join(f"<li>{x}</li>" for x in xs) + f"</{tag}>"
@@ -50,8 +53,9 @@ for name, g in C.items():
     s, n4 = re.subn(r"</header>\n?", lambda m: "</header>\n" + guide(g), s, count=1)
     if not n4:
         s, n4 = re.subn(r'<div id="app">', lambda m: guide(g) + '<div id="app">', s, count=1)
+    usd = f'<script src="{kit}usd.js"></script>' if name in USD else ""
     k = s.rindex("</body>")
-    s = s[:k] + f'<!-- guide scripts --><script src="{up}lang.js"></script><script src="{kit}learn.js"></script><!-- /guide scripts -->\n' + s[k:]
+    s = s[:k] + f'<!-- guide scripts -->{usd}<script src="{up}lang.js"></script><script src="{kit}learn.js"></script><!-- /guide scripts -->\n' + s[k:]
     assert n1 == n2 == n3 == n4 == 1, (name, n1, n2, n3, n4)
     page.write_text(s, encoding="utf-8")
 print(len(C), "project pages updated")

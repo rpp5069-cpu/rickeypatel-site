@@ -8,7 +8,8 @@ from pathlib import Path
 
 # the file, and how pages link to it once any leading ./ or ../ is taken off
 SHARED = {"site.css": "site.css", "site.js": "site.js", "lang.js": "lang.js",
-          "projects/kit/learn.css": "kit/learn.css", "projects/kit/learn.js": "kit/learn.js"}
+          "projects/kit/learn.css": "kit/learn.css", "projects/kit/learn.js": "kit/learn.js",
+          "projects/kit/usd.js": "kit/usd.js"}
 
 for name, linked in SHARED.items():
     tag = hashlib.sha256(Path(name).read_bytes()).hexdigest()[:8]
