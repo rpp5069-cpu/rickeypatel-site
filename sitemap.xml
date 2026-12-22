@@ -47,6 +47,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://rickeypatel.com/projects/</loc>
+    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://rickeypatel.com/projects/quality-decisions.html</loc>
     <changefreq>yearly</changefreq>
     <lastmod>2026-12-21</lastmod>
