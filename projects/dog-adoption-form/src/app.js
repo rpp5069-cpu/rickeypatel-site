@@ -1,4 +1,5 @@
 import { BREEDS, WEIGHTS, SEXES, NAME_IDEAS, validate, ApplicationStore, toCSV } from './form.js';
+import { dogArt, describe } from './dog.js';
 
 const store = new ApplicationStore(window.localStorage);
 const form = document.getElementById('adopt');
@@ -20,6 +21,12 @@ function read() {
   const d = new FormData(form);
   return Object.fromEntries(['firstName', 'lastName', 'parentName', 'breed', 'weight', 'sex', 'dogName'].map(k => [k, d.get(k) || '']));
 }
+/** The dog follows the answers. It only redraws when one of them changes. */
+let drawn = null;
+function drawDog() {
+  const v = read(), key = [v.breed, v.weight, v.sex, v.dogName].join('|'); if (key === drawn) return; drawn = key;
+  $('#dog').innerHTML = dogArt(v); $('#dog-says').textContent = describe(v);
+}
 const NEEDED = { firstName: 'First name', lastName: 'Last name', breed: 'Breed type', weight: 'Weight class', sex: 'Sex' };
 const touched = new Set();
 /** Counts the required answers that would pass, so the bar matches what saving checks. */
@@ -29,6 +36,7 @@ function progress() {
   $('#nextup').textContent = left.length ? `Next: ${NEEDED[left[0]].toLowerCase()}` : 'Ready to save';
   $('#fill').style.width = `${100 * (all - left.length) / all}%`;
   $('.progress').classList.toggle('all', !left.length);
+  drawDog();
   return errors;
 }
 /** Shows the message for fields the person has already left, and clears it once it's fixed. */
@@ -48,9 +56,10 @@ function renderList() {
   $('#count').textContent = apps.length;
   $('#list').replaceChildren(...apps.map(a => {
     const li = document.createElement('li');
-    li.innerHTML = `<strong></strong> <span></span> <button type="button">Remove</button>`;
+    li.innerHTML = `<div><strong></strong> <small></small></div> <button type="button">Remove</button>`;
     li.querySelector('strong').textContent = `${a.firstName} ${a.lastName}`;
-    li.querySelector('span').textContent = `${a.breed} · ${WEIGHTS[a.weight]} · ${a.sex}${a.dogName ? ` · would name it ${a.dogName}` : ''} · #${a.id}`;
+    li.querySelector('small').textContent = `${a.breed}, ${WEIGHTS[a.weight].toLowerCase()}, ${a.sex.toLowerCase()}${a.dogName ? `, would name it ${a.dogName}` : ''}. Entry ${a.id}`;
+    li.querySelector('button').setAttribute('aria-label', `Remove the entry for ${a.firstName} ${a.lastName}`);
     li.querySelector('button').onclick = () => { store.remove(a.id); renderList(); };
     return li;
   }));

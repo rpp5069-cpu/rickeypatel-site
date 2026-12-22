@@ -5,52 +5,30 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Key player explorer — Rickey Patel</title><link rel="canonical" href="https://rickeypatel.com/projects/key-player-explorer.html"><meta name="description" content="Remove people from a made-up network and see how far it falls apart."><meta property="og:title" content="Key player explorer · Rickey Patel"><meta property="og:description" content="Remove people from a made-up network and see how far it falls apart."><meta property="og:url" content="https://rickeypatel.com/projects/key-player-explorer.html"><meta property="og:type" content="website"><meta property="og:image" content="https://rickeypatel.com/img/og-preview.png?v=3"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><script>try{var t=localStorage.getItem('rp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 
-<style>:root{color-scheme:light;--page:#f3f5f7;--surface:#fff;--ink:#191919;--soft:#5b6168;--line:#dfe3e8;--accent:#1b64be;--c1:#257de0;--c2:#f47230;--c3:#00b894;--rest:#9aa3ad;--good:#006c10;--bad:#b3261e;--goodbg:#e6f5e8;--badbg:#fdeceb;--warnbg:#fff3d6;--warn:#7a5200}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#101214;--surface:#191919;--ink:#efefef;--soft:#a5abb2;--line:#33383d;--accent:#84b9f3;--c1:#338ced;--c2:#e76624;--c3:#00a888;--rest:#6d757d;--good:#5fd06f;--bad:#ff8a80;--goodbg:#12301a;--badbg:#3a1715;--warnbg:#382a08;--warn:#ffd27a}}:root[data-theme="dark"]{color-scheme:dark;--page:#101214;--surface:#191919;--ink:#efefef;--soft:#a5abb2;--line:#33383d;--accent:#84b9f3;--c1:#338ced;--c2:#e76624;--c3:#00a888;--rest:#6d757d;--good:#5fd06f;--bad:#ff8a80;--goodbg:#12301a;--badbg:#3a1715;--warnbg:#382a08;--warn:#ffd27a}
-*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 48px}h1{font-size:1.65rem;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}h2{font-size:1.02rem;line-height:1.35;margin:0 0 2px}p{margin:0}
-.sub,.note{color:var(--soft)}.note{font-size:.86rem}.take{margin:0 0 12px;color:var(--soft);font-size:.92rem}.take b{color:var(--ink)}
-.bar-row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:20px 0 16px}label{display:grid;gap:3px;font-size:.82rem;color:var(--soft)}
-select,input,textarea,button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:7px 10px;max-width:100%}input[type=range]{padding:0;width:100%;accent-color:var(--accent)}
-button{cursor:pointer}button:hover{border-color:var(--accent)}button.go{background:#1b64be;border-color:#1b64be;color:#fff;font-weight:600}button:disabled{opacity:.45;cursor:not-allowed}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.kpis{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px}
-.kpi{flex:1 1 150px;background:var(--surface);padding:12px 14px;font-size:.84rem;color:var(--soft)}.kpi b{display:block;font-size:1.5rem;line-height:1.25;color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}.wide{grid-column:1/-1}
-svg{display:block;width:100%;overflow:visible}line.grid{stroke:var(--line)}.cross{stroke:var(--soft);stroke-dasharray:3 3}.limit{stroke:var(--ink);stroke-dasharray:4 3}
-.ax{font-size:11px;fill:var(--soft)}.cat{font-size:12.5px;fill:var(--ink)}.val{font-size:12px;fill:var(--ink)}.ring{stroke:var(--surface);stroke-width:2}.row.pick{cursor:pointer}.row:hover .bar{opacity:.82}.row.dim .bar{opacity:.35}.row:focus-visible{outline-offset:-2px}
-.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;margin-bottom:6px}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}.legend i.ln{height:3px;width:16px;vertical-align:middle}
-details{margin-top:8px;font-size:.86rem}summary{cursor:pointer;color:var(--soft)}.scroll{overflow-x:auto;max-width:100%}table{border-collapse:collapse;width:100%;font-size:.87rem;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--soft);font-weight:600}
-#tip{display:none;position:fixed;z-index:9;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.84rem;box-shadow:0 4px 16px #0003;max-width:280px}#tip .tt{color:var(--soft)}#tip i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}
-.empty{padding:32px 16px;text-align:center;color:var(--soft)}
-[role=tablist]{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 16px}[role=tab]{border:0;background:none;border-radius:0;padding:9px 14px;color:var(--soft);border-bottom:3px solid transparent}[role=tab][aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}[hidden]{display:none!important}
-.start{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:14px 16px;margin:16px 0}.start p{flex:1 1 300px;margin:0;color:var(--soft)}.start b{display:block;font-size:1.12rem;line-height:1.35;color:var(--ink)}.start button{background:#1b64be;border-color:#1b64be;color:#fff;font-weight:600}
-.shows{margin-top:24px}.shows p{max-width:75ch;margin-top:6px}
-.start .plain{background:none;color:var(--accent);border-color:var(--accent)}.start .pair{display:flex;flex-wrap:wrap;gap:8px}
-.dare{margin:0 0 16px}.dare #dare-now{font-weight:600}.dare.won{background:var(--goodbg);border-color:var(--good)}.dare.won #dare-now{color:var(--good)}
-.share{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:-4px 0 16px;color:var(--soft);font-size:.92rem}.share button{min-height:40px}.share span{flex:1 1 220px}.share span button{margin-left:4px}.share input{display:block;width:100%;margin-top:6px}
-
+<link rel="preload" href="./kit/instrument-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="./kit/font.css"><link rel="stylesheet" href="./kit/kit.css?v=9e6c50a0"><link rel="stylesheet" href="./kit/page.css?v=e6444108"><style>
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:16px;align-items:start}@media (max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}}
 .side{display:grid;gap:16px}.ways{display:grid;gap:8px;margin:14px 0}.ways button{text-align:left}.ways button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.ways small{display:block;color:var(--soft)}
 .tie{stroke:var(--rest);stroke-width:1.3;opacity:.7}.tie.cut{opacity:.13}.person{cursor:pointer}.person .dot{fill:var(--rest);stroke:var(--surface);stroke-width:2}.person.main .dot{fill:var(--c1)}
 .person.gone .dot{fill:var(--surface);stroke:var(--bad);stroke-width:2;stroke-dasharray:3 2}.person.gone text{fill:var(--bad)}.person text{font-size:11.5px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px}
 .person:focus-visible{outline:none}.person:focus-visible .dot{stroke:var(--accent);stroke-width:4}.legend i{border-radius:50%}.legend i.x{border:2px dashed var(--bad);background:none}
 .meter{display:grid;grid-template-columns:minmax(0,9.5em) 1fr 3em;gap:8px;align-items:center;font-size:.88rem;margin:7px 0}.meter span:nth-child(2){height:16px;background:var(--line);border-radius:4px;overflow:hidden}.meter i{display:block;height:100%;background:var(--rest)}.meter.on i{background:var(--c1)}.meter.on{font-weight:600}.meter b{text-align:right}
-td button{padding:3px 10px}
+/* The network takes the room. Everything else sits at its side. */
+:root{--brand:#7a2e6b;--brand-ink:light-dark(#7a2e6b,#bc96b5);--brand-tint:light-dark(#f0e8ef,#332542)}:root{--c1:light-dark(#8a3179,#e39ad6)}
+.duo{grid-template-columns:minmax(0,1fr) 340px}.stage{padding:0;overflow:clip}.stage>*{margin-inline:20px}.stage h2{font-size:var(--t-xl);line-height:1.25;margin-top:16px}.stage #net{margin:0;width:100%;background:radial-gradient(light-dark(#c9b6c6,#4a3a55) 1.2px,#0000 1.4px) 0 0/22px 22px,light-dark(#fbf6fa,#1b1a2c);border-block:1px solid var(--line)}.stage .legend{margin-bottom:12px}.stage .kpis{margin:0;border-width:0 0 1px;border-radius:0}.stage .note{margin-block:12px 16px}
+.person text{font-size:12.5px;font-weight:600;stroke:light-dark(#fbf6fa,#1b1a2c)}.tie{stroke-width:1.8}.ways button{flex-direction:column;align-items:flex-start;gap:0}.ways button[aria-pressed=true]{background:var(--brand-tint)}.ways small{font-weight:400}.everyone{margin-top:16px}
+@media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){.stage>*{margin-inline:14px}.stage h2{font-size:var(--t-lg)}}
 </style>
 </head>
-<body><style>.rp-back,.rp-next{font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0A1628;color:#F0EDE8}.rp-back{display:flex;flex-wrap:wrap;gap:4px 24px;padding:6px 20px}.rp-back a,.rp-next a{color:#F0EDE8;text-decoration:none}.rp-back a{padding:5px 0}.rp-back a:last-child{margin-left:auto}.rp-back a:hover,.rp-next a:hover b{text-decoration:underline}.rp-back a:focus-visible,.rp-next a:focus-visible{outline:2px solid #C8A96E;outline-offset:2px}.rp-next{padding:22px 20px;margin-top:32px}.rp-next a{display:block;max-width:640px;margin:0 auto}.rp-next small{display:block;color:#C8A96E;font-size:13px}.rp-next b{display:block;font-size:18px;margin:2px 0}@media(max-width:480px){.rp-back{gap:2px 16px;padding:6px 16px}.rp-back .rp-story{order:3;flex-basis:100%}}</style><nav class="rp-back" aria-label="Projects"><a href="./">← All projects</a><a class="rp-story" href="../pipelines.html#trafficking-network">About this project</a><a href="./auto-retail-dashboard.html">Next project →</a></nav>
-<div class="wrap">
-  <h1>Key player explorer</h1>
-  <p class="sub" id="about"></p>
-<div class="start"><p><b>Which three people hold this network together?</b>Click the ones you would remove, then check yourself against the best three.</p><div class="pair"><button type="button" id="start">Show the best three</button><button type="button" class="plain" id="try-dare">Take the challenge</button></div></div>
-  <div class="kpis" id="kpis" style="margin-top:18px"></div>
+<body><svg class="sprite" hidden aria-hidden="true"><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol></svg><nav class="shell" aria-label="Projects"><a href="./"><svg class="i" aria-hidden="true"><use href="#i-layout-grid"/></svg>All projects</a><a href="../pipelines.html#trafficking-network"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>About<span class="wide"> this project</span></span></a><a href="./auto-retail-dashboard.html"><span>Next<span class="wide">: Used-car retail dashboard</span></span><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></nav>
+<header class="app-head"><h1><svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="var(--brand)"/><g transform="translate(6 6)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.586 5.414-5.172 5.172"/><path d="m18.586 13.414-5.172 5.172"/><path d="M6 12h12"/><circle cx="12" cy="20" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="4" cy="12" r="2"/></g></svg>Key player explorer</h1><div class="end"><span class="sample">See the note on the data</span></div></header><main class="wrap">
+<div class="start"><p><b>Which three people hold this network together?</b>Click the ones you would remove, then check yourself against the best three. <span id="data-note"></span></p><div class="pair"><button type="button" id="start">Show the best three</button><button type="button" class="plain" id="try-dare">Take the challenge</button></div></div>
   <div class="duo">
-    <section class="card">
+    <section class="card stage">
       <h2 id="headline" aria-live="polite"></h2>
       <p class="take" id="take"></p>
       <div class="legend"><span><i style="background:var(--c1)"></i>Largest group left</span><span><i style="background:var(--rest)"></i>Cut off from it</span><span><i class="x"></i>Removed</span></div>
       <svg id="net" role="group" aria-label="The network. Choose a person to remove them or put them back."></svg>
+      <div class="kpis" id="kpis"></div>
       <p class="note">Click a person to remove them or put them back. A bigger circle means more of the shortest paths between other people run through them.</p>
     </section>
     <div class="side">
@@ -65,12 +43,12 @@ td button{padding:3px 10px}
       <section class="card"><h2 id="cmpTitle"></h2><p class="take">Share of the remaining pairs who can no longer reach each other.</p><div id="cmp"></div></section>
     </div>
   </div>
-  <section class="card" style="margin-top:16px">
-    <details><summary>Show everyone as a table</summary><div class="scroll"><table id="people"></table></div></details>
+  <section class="card everyone">
+    <details><summary>Show everyone as a table</summary><div class="scroll" tabindex="0" role="region" aria-label="Everyone in the network"><table id="people"></table></div></details>
     <p class="note" style="margin-top:10px">A key player in the data is a lead to check, not proof of what anyone did. The answer is only as good as the records behind the ties.</p>
   </section>
-<section class="card shows"><h2>What this shows</h2><p>The people with the most contacts aren't always the ones holding a network together. Compare the three ways of choosing and see how far apart they land.</p><p class="note"><b>Behind it:</b> A search written in Python and checked on the made-up network against every possible group of up to six people. It's my 2026 rebuild of an INSC-DAAN 846 project I first did in R.</p></section>
-</div>
+<section class="about" id="about"><h2>What this shows</h2><p>The people with the most contacts aren't always the ones holding a network together. Compare the three ways of choosing and see how far apart they land.</p><p class="note"><b>Behind it:</b> A search written in Python and checked on the made-up network against every possible group of up to six people. It's my 2026 rebuild of an INSC-DAAN 846 project I first did in R.</p></section>
+</main>
 <script>const DATA={"names":["Boss1","Boss2","Broker1","Broker2","Broker3","Broker4","Seller01","Seller02","Seller03","Seller04","Seller05","Seller06","Seller07","Seller08","Seller09","Seller10","Seller11","Seller12","Seller13","Seller14","Seller15","Seller16","Seller17","Seller18","Seller19","Seller20","Seller21","Seller22"],"edges":[[0,1],[0,2],[0,3],[0,5],[1,4],[2,3],[2,6],[2,7],[2,8],[3,9],[3,10],[3,11],[4,12],[4,13],[4,14],[5,15],[5,16],[5,17],[7,20],[8,21],[12,18],[12,25],[13,14],[14,24],[15,16],[16,26],[16,27],[18,19],[18,22],[21,23]],"pos":[[0.5694,0.5666],[0.437,0.4706],[0.6253,0.7046],[0.5016,0.6863],[0.2991,0.3862],[0.6982,0.4758],[0.6881,0.7927],[0.5944,0.8611],[0.7794,0.7512],[0.46,0.8201],[0.3764,0.7811],[0.3683,0.6903],[0.2713,0.241],[0.2017,0.4698],[0.1381,0.4116],[0.7777,0.3863],[0.859,0.4361],[0.6739,0.3421],[0.1641,0.1381],[0.0224,0.105],[0.5714,1.0],[0.8895,0.8478],[0.1713,0.0],[0.9846,0.9431],[0.0,0.4644],[0.3523,0.1286],[0.9369,0.3077],[1.0,0.4459]],"about":"28 made-up people in a made-up network. Remove a few and see how far it falls apart. No real case data is on this page."};
 // The same math as netkp/measures.py. tests/test_netkp.py checks that the two agree.
 const Net = (() => {
@@ -224,7 +202,7 @@ const pick = (way, k) => (cache[way + k] ??= WAYS[way][2](k));
 let k = Math.min(3, names.length - 2), way = null, gone = [];
 const list = (xs) => (xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs.at(-1));
 
-$("about").textContent = DATA.about;
+$("data-note").textContent = DATA.about; if (/made-up/i.test(DATA.about)) document.querySelector(".sample").textContent = "Made-up network";
 $("k").max = Math.min(6, names.length - 2);
 for (const w in WAYS) {
   const b = el("button", { onclick: () => { way = w; gone = [...pick(w, k)]; draw(); } }, WAYS[w][0], el("small", { textContent: WAYS[w][1] }));
@@ -283,7 +261,7 @@ function draw() {
   const rows = Object.keys(WAYS).map((w) => [WAYS[w][0], Net.fragmentation(g, pick(w, k)), w === way]);
   if (!way && gone.length) rows.push([`Your ${gone.length === 1 ? "pick" : gone.length + " picks"}`, f, true]);
   $("cmp").replaceChildren(...rows.map(([n, v, on]) => { const i = el("i"); i.style.width = pct(v); return el("div", { className: "meter" + (on ? " on" : "") }, el("span", { textContent: n }), el("span", {}, i), el("b", { textContent: pct(v) })); }));
-  const head = el("tr", {}, ...["Person", "Ties", "On shortest paths", "Group left", ""].map((h) => el("th", { textContent: h })));
+  const head = el("tr", {}, ...["Person", "Ties", "On shortest paths", "Group left", "Change"].map((h) => el("th", { textContent: h })));
   const rowsT = Net.highest(btw, names.length).map((i) => {
     const out = gone.includes(i), b = el("button", { textContent: out ? "Put back" : "Remove", onclick: () => { toggle(i); $("people").querySelector(`[data-i="${i}"]`)?.focus(); } });
     b.dataset.i = i; b.setAttribute("aria-label", `${out ? "Put back" : "Remove"} ${names[i]}`);
@@ -316,5 +294,5 @@ shareLink([], { read: () => ({ size: String(k), way: way || "", out: way ? "" : 
   k = +v.size; way = v.way || null; gone = way ? [...pick(way, k)] : out; draw();
 } });
 </script>
-<aside class="rp-next" aria-label="Next project"><a href="./auto-retail-dashboard.html"><small>Next project</small><b>Used-car retail dashboard →</b>Which cars make money, and which sit on the lot too long? Filter two years of made-up sales.</a></aside></body>
+<aside class="shell-next" aria-label="Next project"><a href="./auto-retail-dashboard.html"><small>Next project</small><b>Used-car retail dashboard</b>Which cars make money, and which sit on the lot too long? Filter two years of made-up sales.</a></aside></body>
 </html>

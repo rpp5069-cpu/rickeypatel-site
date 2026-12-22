@@ -22,3 +22,5 @@
 @media(max-width:900px){.app-head h1{flex:1 0 auto}.app-head .seg{order:3;flex:1 0 100%}}
 @media(max-width:760px){.main{display:block}.middle{position:static}.mapcard{height:440px}.maptop{padding:8px 16px}.start{display:grid}.sides{border:0}.long{display:none}.short{display:inline}.seg button{padding:8px;gap:6px}.app-head .sample{display:none}.start .acts{flex:1}.start .acts button{flex:1;padding-inline:8px}#map .soft{font-size:12px}}
 @media(max-width:360px){.app-head .seg button{padding-inline:4px;font-size:var(--t-sm)}.app-head .seg .i{width:17px;height:17px}}
+/* The picked car under the map, for phones only: wider screens show the whole trip beside the map */
+.quick{display:none}@media(max-width:760px){.quick:not([hidden]){display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;background:var(--brand-tint);border-block:2px solid var(--brand-ink)}.quick .words>*{display:block}.quick .words span{font-weight:700;font-size:1.0625rem}.quick .go{min-height:52px;padding-inline:20px}.mapcard{height:430px}}

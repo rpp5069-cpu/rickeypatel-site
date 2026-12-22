@@ -39,10 +39,10 @@ for (const id of ['from', 'to']) $('#' + id).onchange = () => { const other = id
 $('#form').addEventListener('focusin', () => { was = trip(); });
 const pad = n => String(n).padStart(2, '0'), day = new Date(Date.now() + 864e5); $('#when').value = `${day.getFullYear()}-${pad(day.getMonth() + 1)}-${pad(day.getDate())}T09:00`;
 $('#riders').oninput = drawSite;
-$('#form').onsubmit = e => { e.preventDefault(); const t = trip(), q = quote(t.from, t.to, t.riders, live.rules); trips = [{ ...t, when: $('#when').value, fare: q.fare }, ...trips].slice(0, 8); drawSite(); say(`Shuttle requested: ${STOPS[t.from].name} to ${STOPS[t.to].name} for ${usd(q.fare)}.`, 'yes'); };
+$('#form').onsubmit = e => { e.preventDefault(); const t = trip(), q = quote(t.from, t.to, t.riders, live.rules); trips = [{ ...t, when: $('#when').value, fare: q.fare }, ...trips].slice(0, 8); drawSite(); say(`Shuttle requested: ${STOPS[t.from].name} to ${STOPS[t.to].name} for ${usd(q.fare)}`, '', 'yes'); };
 
 // ---- The pipeline
-function say(text, kind = '') { const m = $('#msg'); m.hidden = false; m.className = `msg ${kind}`; m.textContent = text; }
+function say(text, more = '', kind = '') { const m = $('#msg'); m.hidden = false; m.className = `msg ${kind}`; m.replaceChildren(h('span', {}, h('b', {}, text), more ? h('small', {}, more) : null)); }
 const NAMES = ['Install', 'Test', 'Build', 'Smoke test', 'Go live'], MARK = { ok: '✓', bad: '✗', skipped: '!', off: '–' };
 function drawChanges(chosen = $('[name=change]:checked')?.value || 'price') {
   $('#changes').replaceChildren($('#changes legend'), ...Object.entries(CHANGES).map(([id, c]) => h('label', { class: 'choice' }, h('input', { type: 'radio', name: 'change', value: id, checked: id === chosen }), h('span', {}, c.title(good.rules)), h('small', {}, c.about))));
@@ -58,14 +58,15 @@ function drive(to = stop, build_ = null, state = '') {
   stop = to; const dot = $('#steps').children[to].querySelector('.dot'), b = $('#bus'), box = $('.track').getBoundingClientRect(), d = dot.getBoundingClientRect();
   b.style.transform = `translate(${d.left - box.left + d.width / 2}px, ${d.top - box.top}px)`; if (build_) $('#bus-no').textContent = `Build ${build_}`; if (build_) b.className = `bus ${state}`.trim();
 }
+/** The result in terms of the people waiting for a shuttle, short enough to sit beside the buttons. */
 const OUTCOME = {
-  live: v => [`Build ${v.build} is live. Riders have it now.`, 'yes'],
-  caught: (v, step) => [`Build ${v.build} was stopped at the ${step.toLowerCase()} step. Riders still have build ${live.build}, and never noticed.`, 'yes'],
-  broke: v => [v.starts ? `Build ${v.build} went live with the wrong fares. Add riders on the live site and the price drops.` : `Build ${v.build} went live and took the site down.`, 'no'],
+  live: v => [`Riders see build ${v.build}, with the new fares`, 'Every check passed.', 'yes'],
+  caught: (v, step) => ['Riders see the right fares, as before', `Build ${v.build} stopped at the ${step.toLowerCase()} step.`, 'yes'],
+  broke: v => { if (!v.starts) return ['Riders see an error page', `Build ${v.build} took the site down.`, 'no']; const t = trip(), pay = r => usd(quote(t.from, t.to, t.riders, r).fare); return [`Riders see ${pay(v.rules)}, not ${pay(good.rules)}`, `Build ${v.build} went live with the wrong fares.`, 'no']; },
 };
 async function push(id, skip) {
-  if (running) return; running = true; $('#push').disabled = $('#start').disabled = $('#try-skip').disabled = $('#back').disabled = true; $('#msg').hidden = true;
-  $(`[name=change][value=${id}]`).checked = true; $('#skip').checked = skip; build += 1;
+  if (running) return; running = true; $('#push').disabled = $('#start').disabled = $('#try-skip').disabled = $('#back').disabled = true; 
+  $(`[name=change][value=${id}]`).checked = true; $('#skip').checked = skip; build += 1; say(`Build ${build} is on its way`, 'Riders still see the build before it.');
   const r = runPipeline(CHANGES[id], good, build, skip);
   for (let i = -1; i < r.steps.length; i++) { drawSteps(r.steps, i); drive(Math.min(4, r.steps[i]?.state === 'bad' ? i : i + 1), build, r.steps[i]?.state === 'bad' ? 'stopped' : 'moving'); if (r.steps[i]?.state === 'bad') { i = r.steps.length - 1; drawSteps(r.steps, i); } else if (i < r.steps.length - 1) await new Promise(done => setTimeout(done, calm ? 0 : 550)); }
   running = false; if (r.live) { live = r.version; if (healthy(live)) good = live; }
@@ -73,11 +74,11 @@ async function push(id, skip) {
   $('#push').disabled = $('#start').disabled = $('#try-skip').disabled = $('#back').disabled = false; drawChanges(id); drawSteps(r.steps, 4); drive(bad ? r.steps.indexOf(bad) : 4, build, bad ? 'stopped' : healthy(r.version) ? 'arrived' : 'wrecked'); drawSite();
   say(...(bad ? OUTCOME.caught(r.version, bad.name) : healthy(live) ? OUTCOME.live(r.version) : OUTCOME.broke(r.version)));
 }
-const look = q => { const r = $(q).getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) $(q).scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); };
+const look = q => { const e = $(q).hidden ? $('#pipe') : $(q), r = e.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) e.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); };
 $('#push').onclick = async () => { await push($('[name=change]:checked').value, $('#skip').checked); look('#msg'); };
-$('#back').onclick = () => { live = good; drawChanges(); drawSite(); say(`Build ${good.build} is back, and riders have the right site again.`, 'yes'); look('#msg'); };
-$('#start').onclick = async () => { look('#pipe'); await push('typo', false); look('#msg'); };
-$('#try-skip').onclick = async () => { look('#pipe'); await push('typo', true); look('#msg'); };
+$('#back').onclick = () => { live = good; drawChanges(); drawSite(); say('Riders see the right fares again', `Build ${good.build} is back.`, 'yes'); look('#msg'); };
+$('#start').onclick = async () => { look('#msg'); await push('typo', false); look('#msg'); };
+$('#try-skip').onclick = async () => { look('#msg'); await push('typo', true); look('#msg'); };
 addEventListener('resize', () => { if (live.starts) drawMap(); drive(); });
 document.fonts?.ready.then(() => drive());
 $('#again').onclick = () => { if (running) return; live = good = FIRST; build = 1; trips = []; next = 'from'; $('#from').value = 'abington-campus'; $('#to').value = 'willow-grove-mall'; $('#riders').value = 1; $('#skip').checked = false; $('#msg').hidden = true; drawChanges('price'); drawSteps(); drive(0, 2); drawSite(); };

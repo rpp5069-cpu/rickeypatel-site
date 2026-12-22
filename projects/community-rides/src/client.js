@@ -86,13 +86,21 @@ async function loadCars() {
   if (!car(chosen)) chosen = list[0]?.id ?? null;
   $('#cars').replaceChildren(...(cars.length ? cars.map(c => { const free = nearby.has(c.id), cams = [c.cameras.front && 'front', c.cameras.back && 'back'].filter(Boolean).join(', ');
     return h('li', {}, h('button', { type: 'button', class: free ? null : 'off', 'data-car': c.id, 'aria-pressed': String(c.id === chosen), onclick: () => { choose(c.id); $(`[data-car="${c.id}"]`).focus(); } }, art(c.model), h('span', { class: 'words' }, h('b', {}, called(c)), h('small', {}, `${free ? '' : 'Not free right now. '}${c.miles} mi from campus`)), h('span', { class: 'rate' }, rate(c), h('small', {}, 'an hour')), h('small', { class: 'more' }, icon('users'), `${c.seats} seats`, icon('camera'), h('span', { class: 'sr' }, 'Cameras: '), cams || 'none'))); }) : [h('li', { class: 'none' }, 'No cars nearby yet. Switch to Lender and list one.')]));
-  drawMap();
+  drawMap(); quick();
 }
 async function choose(id) { chosen = id; document.querySelectorAll('[data-car]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.car) === id))); drawMap(); await price(); }
+/** On a phone, the picked car sits right under the map with its rate and a way to book it. */
+function quick(total) {
+  const c = car(chosen), box = $('#quick'); box.hidden = role !== 'driver' || !c; if (box.hidden) return;
+  const free = nearby.has(c.id), hours = plural(trip().hours, 'hour');
+  box.replaceChildren(art(c.model), h('div', { class: 'words' }, h('b', {}, called(c)), h('span', {}, `${rate(c)} an hour`), h('small', {}, !free ? 'Not free right now' : total ? `${usd(total)} for ${hours}, with fees` : `${c.miles} mi from campus`)),
+    h('button', { type: 'button', class: 'go', id: 'quick-book', disabled: !free, onclick: attempt(async () => { await addPay(); await bookMine(); }) }, free ? 'Book it' : 'Taken'));
+}
 let asked = 0;
 const price = attempt(async () => {
-  $('#hours-now').textContent = $('#hours').value; $('#book').disabled = !chosen; $('#trip-title').textContent = chosen ? `Your trip in the ${called(car(chosen))}` : 'Your trip'; $('#trip-car').replaceChildren(...(chosen ? [art(car(chosen).model)] : [])); if (!chosen) { $('#quote').replaceChildren(); return; }
+  $('#hours-now').textContent = $('#hours').value; $('#book').disabled = !chosen; $('#trip-title').textContent = chosen ? `Your trip in the ${called(car(chosen))}` : 'Your trip'; $('#trip-car').replaceChildren(...(chosen ? [art(car(chosen).model)] : [])); quick(); if (!chosen) { $('#quote').replaceChildren(); return; }
   const me = ++asked, q = await api('driver', 'POST', '/estimate', trip()); if (me !== asked) return;
+  quick(q.cost.total);
   const plan = plans.find(p => p.id === q.cost.plan), row = (a, b) => h('tr', {}, h('td', {}, a), h('td', {}, b)), k = q.cost;
   $('#quote').replaceChildren(h('table', { class: 'bill' }, h('tbody', {}, row(`${plural(trip().hours, 'hour')} at ${rate(car(chosen))}`, usd(k.time)), row(`${plural(q.miles, 'mile')} to the drop-off`, usd(k.distance)), k.discount ? row(`${plan.name} plan, ${plan.discount * 100}% off`, `-${usd(k.discount)}`) : null, row('Service fee', usd(k.serviceFee)), row('Total', usd(k.total)))),
     ...(k.discount ? [h('p', { class: 'save' }, `The plan costs ${usd(plan.monthly)} a month, so it pays for itself after ${plural(Math.ceil(plan.monthly / k.discount), 'trip')} like this.`)] : []));
@@ -142,7 +150,7 @@ async function loadManager() {
 const LOAD = { driver: async () => { await loadCars(); await price(); await loadBookings(); }, lender: loadMine, manager: loadManager }, tabs = [...document.querySelectorAll('[data-role]')];
 async function show(next) {
   role = next; for (const t of tabs) { const on = t.dataset.role === role; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; $(`#${t.dataset.role}`).hidden = !on; }
-  drawMap(); await LOAD[role]();
+  quick(); drawMap(); await LOAD[role]();
 }
 tabs.forEach((t, i) => { t.onclick = attempt(() => show(t.dataset.role)); t.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.click(); n.focus(); } }; });
 $('#peek').onclick = attempt(() => api('driver', 'GET', '/manager/summary'));
