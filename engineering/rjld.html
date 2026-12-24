@@ -71,8 +71,8 @@
 <section class="writeup-page" aria-label="Write-up">
   <div class="key-block">
     <h2>Key results</h2>
-    <dl class="key-results"><div><dt>Postings collected</dt><dd>5,775 (July–December 2026)</dd></div><div><dt>Main finding</dt><dd>In an exploratory sample of 72 USAJobs postings, those in lower-income places tended to use more digital-service language, but the pattern isn't statistically significant after fixing a location error (r = −0.331, p = 0.085, 27 states and DC).</dd></div><div><dt>Infrastructure cost</dt><dd>$0 beyond API keys</dd></div></dl>
-    <p class="key-note">The original analysis reported r = −0.402, p = 0.038, but counted one West Virginia posting as Virginia. The result also depends on how postings listing several states are counted. The live dashboard covers all 50 states, so the correlation it shows differs.</p>
+    <dl class="key-results"><div><dt>Postings collected</dt><dd>6,511 (July and December 2026)</dd></div><div><dt>Main finding</dt><dd>In an exploratory sample of 72 USAJobs postings, those in lower-income places tended to use more digital-service language, but the pattern isn't statistically significant after fixing a location error (r = −0.331, p = 0.085, 27 states and DC).</dd></div><div><dt>Infrastructure cost</dt><dd>$0 beyond API keys</dd></div></dl>
+    <p class="key-note">The original analysis reported r = −0.402, p = 0.038, but counted one West Virginia posting as Virginia. The result also depends on how postings listing several states are counted. The larger live dataset doesn't show this pattern: as of December 23, 2026, it gives r = +0.108, p = 0.456 across 49 states and DC. It isn't a direct comparison, because it adds other job boards and uses newer income data.</p>
     <div class="eng-links"><a class="btn btn-outline" href="https://rpp5069-cpu.github.io/rjld-gcp/" target="_blank" rel="noopener">Live dashboard <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="https://github.com/rpp5069-cpu/rjld-gcp" target="_blank" rel="noopener">Code on GitHub <span aria-hidden="true">↗</span></a><button type="button" class="btn btn-outline" data-tab="rjld" onclick="rpOpenDemo(this)">Sample dashboard (synthetic data)</button></div>
   </div>
   <div class="project-card writeup-body">
@@ -169,7 +169,7 @@
 
       <section class="writeup-part" id="data">
       <h2>Data</h2>
-        <div><p>IRS, U.S. Census, USDA, and SerpAPI data on spiritual-facilitation postings. The original study sample is 72 USAJobs postings collected on May 28, 2026, covering 27 states and DC. Postings are designed to be annotated with four thematic labels; inter-annotator agreement (Cohen's κ ≥ 0.6 per label) gates model training. Deduplication uses the same SHA-1 key as the GCP pipeline.</p></div>
+        <div><p>IRS, U.S. Census, USDA, and SerpAPI data on spiritual-facilitation postings. The original study sample is 72 USAJobs postings collected on May 28, 2026, covering 27 states and DC. Postings are designed to be annotated with four thematic labels; inter-annotator agreement (Cohen's κ ≥ 0.6 per label) gates model training. Deduplication uses the same SHA-1 key as the GCP pipeline. The live dataset comes from one collection on July 9–14, 2026, and weekly runs since December 3, 2026.</p></div>
       </section>
 
       <section class="writeup-part" id="architecture">
@@ -213,15 +213,15 @@
       </section>
 
       <figure style="margin:0.5rem 0 1rem;">
-        <img src="../img/dashboard-rjld.webp" alt="RJLD live dashboard — weekly posting counts and digital skill signals by state against median household income" width="1600" height="1000" loading="lazy" style="width:100%;height:auto;border-radius:4px;">
-        <figcaption style="font-size:0.8rem;color:var(--fg-muted);margin-top:0.4rem;line-height:1.5;">Live dashboard view across all 50 states. The headline finding (r = −0.331, p = 0.085) comes from the exploratory sample (27 states + DC), so the correlation shown here differs.</figcaption>
+        <a href="../img/dashboard-rjld.webp" style="display:block;outline-offset:-3px;"><img src="../img/dashboard-rjld.webp" alt="RJLD live dashboard with December 23, 2026 data: average digital-language score by state plotted against median household income (r = +0.108, p = 0.456), above a box giving the corrected finding of the exploratory sample, r = −0.331 (p = 0.085), and the originally published r = −0.402 (p = 0.038)." width="1600" height="1000" loading="lazy" style="width:100%;height:auto;border-radius:4px;"></a>
+        <figcaption style="font-size:0.8rem;color:var(--fg-muted);margin-top:0.4rem;line-height:1.5;">Live dashboard, December 23, 2026 data: r = +0.108, p = 0.456 across 49 states and DC. This is separate from the 72-posting exploratory sample (r = −0.331, p = 0.085, 27 states and DC). Select the image to view it full size.</figcaption>
       </figure>
 
       <section class="writeup-part" id="results">
       <h2>Results</h2>
         <div>
           <div class="outcomes-row" style="grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))">
-            <div class="outcome-cell"><span class="outcome-label">Postings Collected (Jul–Dec 2026)</span><span class="outcome-val">5,775</span></div>
+            <div class="outcome-cell"><span class="outcome-label">Postings Collected (Jul and Dec 2026)</span><span class="outcome-val">6,511</span></div>
             <div class="outcome-cell"><span class="outcome-label">Original Study Sample</span><span class="outcome-val">27 states + DC</span></div>
             <div class="outcome-cell"><span class="outcome-label">Infrastructure Cost (beyond API keys)</span><span class="outcome-val">$0</span></div>
           </div>
