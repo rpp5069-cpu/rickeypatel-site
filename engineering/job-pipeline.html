@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Job Postings Intelligence Pipeline — Rickey Patel</title>
+<link rel="canonical" href="https://rickeypatel.com/engineering/job-pipeline.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=cab72170">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png" sizes="180x180">
+<meta name="description" content="A production Google Cloud pipeline by Rickey Patel that collects job postings weekly and maps them to in-demand skills. Scale, cost, data and architecture.">
+<meta property="og:title" content="Job Postings Intelligence Pipeline — Rickey Patel">
+<meta property="og:description" content="A production Google Cloud pipeline by Rickey Patel that collects job postings weekly and maps them to in-demand skills. Scale, cost, data and architecture.">
+<meta property="og:url" content="https://rickeypatel.com/engineering/job-pipeline.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://rickeypatel.com/img/og-preview.png?v=3">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Job Postings Intelligence Pipeline — Rickey Patel">
+<meta name="twitter:description" content="A production Google Cloud pipeline by Rickey Patel that collects job postings weekly and maps them to in-demand skills. Scale, cost, data and architecture.">
+<meta name="twitter:image" content="https://rickeypatel.com/img/og-preview.png?v=3">
+<script>!function(){try{var t=localStorage.getItem('rp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}}()</script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav>
+<div id="google_translate_element" style="display:none"></div>
+<div class="nav-inner">
+  <a class="nav-brand" href="../index.html"><img src="../nav-avatar.jpg" class="nav-avatar" alt="" width="32" height="32" loading="lazy"><span class="nav-name notranslate" translate="no">Rickey Patel</span></a>
+  <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu" onclick="toggleNav()">
+    <svg class="hamburger-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg><svg class="close-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <div class="nav-collapsible" id="nav-menu">
+    <ul class="nav-links">
+      <li class="phone-menu-only"><a href="../index.html">Home</a></li>
+      <li><a href="../research.html" >Research</a></li>
+      <li><a href="../pipelines.html" class="current">Engineering</a></li>
+      <li><a href="../projects/">Demos</a></li>
+      <li><a href="../talks.html">Presentations</a></li>
+      <li><a href="../teaching.html" >Teaching</a></li>
+      <li><a href="../contact.html"  >Contact</a></li>
+      <li class="phone-menu-only"><a href="../notes/">Notes</a></li>
+    </ul>
+  </div>
+  <div class="nav-controls">
+    <div class="lang-picker-wrap" id="lang-picker-wrap">
+      <button class="lang-globe-btn" id="lang-globe-btn" aria-label="Change language" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLangPicker()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </button>
+    </div>
+    <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+      <svg id="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg id="icon-sun"  width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+  </div>
+</div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <span class="eyebrow"><a href="../pipelines.html">Engineering</a></span>
+  <h1>Job Postings Intelligence Pipeline</h1>
+  <p class="writeup-status"><span class="status-dot" role="img" aria-label="In production"></span>GCP Pipeline · In Production</p>
+  <p>A cloud pipeline that collects job postings every week, removes duplicates and matches each role to the skills employers ask for in computer science, business, data analytics and AI.</p>
+</section>
+
+<section class="writeup-page" aria-label="Write-up">
+  <div class="key-block">
+    <h2>Key results</h2>
+    <dl class="key-results"><div><dt>Scale</dt><dd>80,000+ unique postings since June 2026 (live total, December 2026)</dd></div><div><dt>Infrastructure cost</dt><dd>Under $600/year</dd></div><div><dt>Run time</dt><dd>Under 10 minutes (typically 6–9), every Monday</dd></div></dl>
+    <p class="key-note">These are production figures. The sample dashboard is separate: it runs on synthetic records.</p>
+    <div class="eng-links"><a class="btn btn-outline" href="https://rpp5069-cpu.github.io/job-pipeline/dashboard.html" target="_blank" rel="noopener">Live dashboard <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="https://rpp5069-cpu.github.io/job-pipeline/philly.html" target="_blank" rel="noopener">Greater Philadelphia jobs <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="https://github.com/rpp5069-cpu/job-pipeline" target="_blank" rel="noopener">Code on GitHub <span aria-hidden="true">↗</span></a><button type="button" class="btn btn-outline" data-tab="gcp" onclick="rpOpenDemo(this)">Sample dashboard (synthetic data)</button></div>
+  </div>
+  <div class="project-card writeup-body">
+  <!-- Job Postings Intelligence Pipeline blueprint — decorative, aria-hidden; packets loop every 5.6 s, still for prefers-reduced-motion -->
+  <svg class="card-motif" aria-hidden="true" focusable="false" viewBox="0 44 620 326" xmlns="http://www.w3.org/2000/svg">
+  <path class="bp-grid-minor" d="M0 0V400M20 0V400M40 0V400M60 0V400M80 0V400M100 0V400M120 0V400M140 0V400M160 0V400M180 0V400M200 0V400M220 0V400M240 0V400M260 0V400M280 0V400M300 0V400M320 0V400M340 0V400M360 0V400M380 0V400M400 0V400M420 0V400M440 0V400M460 0V400M480 0V400M500 0V400M520 0V400M540 0V400M560 0V400M580 0V400M600 0V400M620 0V400M0 0H620M0 20H620M0 40H620M0 60H620M0 80H620M0 100H620M0 120H620M0 140H620M0 160H620M0 180H620M0 200H620M0 220H620M0 240H620M0 260H620M0 280H620M0 300H620M0 320H620M0 340H620M0 360H620M0 380H620M0 400H620"/>
+  <path class="bp-grid-major" d="M0 0V400M100 0V400M200 0V400M300 0V400M400 0V400M500 0V400M600 0V400M0 0H620M0 100H620M0 200H620M0 300H620M0 400H620"/>
+  <path id="bpJ0" class="bp-line" d="M104 165H112V200H114"/>
+  <path class="bp-arrow" d="M113 196.5L119 200L113 203.5Z"/>
+  <path id="bpJ1" class="bp-line" d="M104 235H112V200H114"/>
+  <path class="bp-arrow" d="M113 196.5L119 200L113 203.5Z"/>
+  <path id="bpJ2" class="bp-line" d="M203 200H211V200H214"/>
+  <path class="bp-arrow" d="M213 196.5L219 200L213 203.5Z"/>
+  <path id="bpJ3" class="bp-line" d="M303 200H310V200H313"/>
+  <path class="bp-arrow" d="M312 196.5L318 200L312 203.5Z"/>
+  <path id="bpJ4" class="bp-line" d="M402 200H410V200H413"/>
+  <path class="bp-arrow" d="M412 196.5L418 200L412 203.5Z"/>
+  <path id="bpJ5" class="bp-line" d="M502 200H509V145H512"/>
+  <path class="bp-arrow" d="M511 141.5L517 145L511 148.5Z"/>
+  <path id="bpJ6" class="bp-line" d="M502 200H509V255H512"/>
+  <path class="bp-arrow" d="M511 251.5L517 255L511 258.5Z"/>
+  <circle class="bp-packet" r="3.6" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0;0.16;1"><mpath href="#bpJ0"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0;0.020;0.140;0.16;1"/></circle>
+  <circle class="bp-packet" r="3.6" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0;0.16;1"><mpath href="#bpJ1"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0;0.020;0.140;0.16;1"/></circle>
+  <circle class="bp-packet" r="3.6" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.16;0.32;1"><mpath href="#bpJ2"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.16;0.180;0.300;0.32;1"/></circle>
+  <circle class="bp-packet" r="3.6" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.32;0.48;1"><mpath href="#bpJ3"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.32;0.340;0.460;0.48;1"/></circle>
+  <circle class="bp-packet" r="3.6" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.48;0.64;1"><mpath href="#bpJ4"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.48;0.500;0.620;0.64;1"/></circle>
+  <circle class="bp-packet" r="3.6" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.64;0.8;1"><mpath href="#bpJ5"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.64;0.660;0.780;0.8;1"/></circle>
+  <circle class="bp-packet bp-packet-acc" r="3.6" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.64;0.8;1"><mpath href="#bpJ6"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.64;0.660;0.780;0.8;1"/></circle>
+  <circle class="bp-node" cx="112" cy="165" r="2.5"/>
+  <circle class="bp-node" cx="112" cy="200" r="2.5"/>
+  <circle class="bp-node" cx="112" cy="235" r="2.5"/>
+  <circle class="bp-node" cx="509" cy="145" r="2.5"/>
+  <circle class="bp-node" cx="509" cy="200" r="2.5"/>
+  <circle class="bp-node" cx="509" cy="255" r="2.5"/>
+  <rect class="bp-box" x="20" y="150" width="84" height="30" rx="4"></rect>
+  <text class="bp-text" x="62.0" y="168.5" text-anchor="middle">USAJOBS</text>
+  <rect class="bp-box" x="20" y="220" width="84" height="30" rx="4"></rect>
+  <text class="bp-text" x="62.0" y="238.5" text-anchor="middle">JOOBLE</text>
+  <rect class="bp-box" x="119" y="185" width="84" height="30" rx="4"></rect>
+  <text class="bp-text" x="161.4" y="203.5" text-anchor="middle">CLOUD RUN</text>
+  <rect class="bp-box" x="219" y="185" width="84" height="30" rx="4"></rect>
+  <text class="bp-text" x="260.8" y="203.5" text-anchor="middle">PUB/SUB</text>
+  <rect class="bp-box" x="318" y="185" width="84" height="30" rx="4"></rect>
+  <text class="bp-text" x="360.2" y="203.5" text-anchor="middle">DATAFLOW</text>
+  <rect class="bp-box" x="418" y="185" width="84" height="30" rx="4"></rect>
+  <text class="bp-text" x="459.6" y="203.5" text-anchor="middle">BIGQUERY</text>
+  <rect class="bp-box" x="517" y="130" width="84" height="30" rx="4"></rect>
+  <text class="bp-text" x="559.0" y="148.5" text-anchor="middle">VERTEX AI</text>
+  <rect class="bp-box bp-accent" x="517" y="240" width="84" height="30" rx="4"><animate attributeName="stroke-opacity" dur="5.6s" repeatCount="indefinite" values=".75;.75;1;.75" keyTimes="0;0.8;0.86;1"/><animate attributeName="fill-opacity" dur="5.6s" repeatCount="indefinite" values=".6;.6;1;.6" keyTimes="0;0.8;0.86;1"/></rect>
+  <text class="bp-text bp-accent-text" x="559.0" y="258.5" text-anchor="middle">DASHBOARD</text>
+  <path class="bp-dash" d="M161 124V183"/>
+  <text class="bp-text bp-small" x="161" y="118" text-anchor="middle">WEEKLY · GITHUB ACTIONS</text>
+  <text class="bp-text bp-small" x="20" y="70">FIG. 2 — JOB POSTINGS INTELLIGENCE PIPELINE (GCP)</text>
+  <path class="bp-dim" d="M20 330H601M20 324V336M601 324V336"/>
+  <text class="bp-text bp-small" x="310" y="352" text-anchor="middle">SHA-1 DEDUP → O*NET 24.2 MAPPING → RELEVANCE 0–12 · WEEKLY</text>
+  </svg>
+<svg class="flow-phone" aria-hidden="true" focusable="false" viewBox="0 0 320 562" xmlns="http://www.w3.org/2000/svg">
+<text class="fp-note" x="160" y="24" text-anchor="middle">FIG. 2 — JOB POSTINGS</text>
+<text class="fp-note" x="160" y="42" text-anchor="middle">INTELLIGENCE PIPELINE (GCP)</text>
+<path id="fpJ0" class="fp-line" d="M84 96V108H160V161"/><path class="fp-arrow" d="M155 160L160 168L165 160Z"/>
+<path id="fpJ1" class="fp-line" d="M236 96V108H160V161"/><path class="fp-arrow" d="M155 160L160 168L165 160Z"/>
+<path id="fpJ2" class="fp-line" d="M160 206V233"/><path class="fp-arrow" d="M155 232L160 240L165 232Z"/>
+<path id="fpJ3" class="fp-line" d="M160 278V305"/><path class="fp-arrow" d="M155 304L160 312L165 304Z"/>
+<path id="fpJ4" class="fp-line" d="M160 350V377"/><path class="fp-arrow" d="M155 376L160 384L165 376Z"/>
+<path id="fpJ5" class="fp-line" d="M160 422V436.5H84V455"/><path class="fp-arrow" d="M79 454L84 462L89 454Z"/>
+<path id="fpJ6" class="fp-line" d="M160 422V436.5H236V455"/><path class="fp-arrow" d="M231 454L236 462L241 454Z"/>
+<rect class="fp-box" x="15" y="58" width="138" height="38" rx="4"/>
+<text class="fp-text" x="84" y="82" text-anchor="middle">USAJOBS</text>
+<rect class="fp-box" x="167" y="58" width="138" height="38" rx="4"/>
+<text class="fp-text" x="236" y="82" text-anchor="middle">JOOBLE</text>
+<rect class="fp-box" x="75" y="168" width="170" height="38" rx="4"/>
+<text class="fp-text" x="160" y="192" text-anchor="middle">CLOUD RUN</text>
+<rect class="fp-box" x="75" y="240" width="170" height="38" rx="4"/>
+<text class="fp-text" x="160" y="264" text-anchor="middle">PUB/SUB</text>
+<rect class="fp-box" x="75" y="312" width="170" height="38" rx="4"/>
+<text class="fp-text" x="160" y="336" text-anchor="middle">DATAFLOW</text>
+<rect class="fp-box" x="75" y="384" width="170" height="38" rx="4"/>
+<text class="fp-text" x="160" y="408" text-anchor="middle">BIGQUERY</text>
+<rect class="fp-box" x="15" y="462" width="138" height="38" rx="4"/>
+<text class="fp-text" x="84" y="486" text-anchor="middle">VERTEX AI</text>
+<rect class="fp-box fp-accent" x="167" y="462" width="138" height="38" rx="4"/>
+<text class="fp-text fp-accent-text" x="236" y="486" text-anchor="middle">DASHBOARD</text>
+<circle class="fp-dot" r="5.5" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0;0.18;1"><mpath href="#fpJ0"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0;0.012;0.168;0.18;1"/></circle>
+<circle class="fp-dot" r="5.5" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0;0.18;1"><mpath href="#fpJ1"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0;0.012;0.168;0.18;1"/></circle>
+<circle class="fp-dot" r="5.5" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.18;0.36;1"><mpath href="#fpJ2"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.18;0.192;0.348;0.36;1"/></circle>
+<circle class="fp-dot" r="5.5" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.36;0.54;1"><mpath href="#fpJ3"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.36;0.372;0.528;0.54;1"/></circle>
+<circle class="fp-dot" r="5.5" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.54;0.72;1"><mpath href="#fpJ4"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.54;0.552;0.708;0.72;1"/></circle>
+<circle class="fp-dot" r="5.5" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.72;0.9;1"><mpath href="#fpJ5"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.72;0.732;0.888;0.9;1"/></circle>
+<circle class="fp-dot" r="5.5" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.72;0.9;1"><mpath href="#fpJ6"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.72;0.732;0.888;0.9;1"/></circle>
+<text class="fp-note" x="242" y="134" text-anchor="middle">WEEKLY ·</text>
+<text class="fp-note" x="242" y="152" text-anchor="middle">GITHUB ACTIONS</text>
+<text class="fp-note" x="160" y="530" text-anchor="middle">SHA-1 DEDUP → O*NET 24.2 MAPPING</text>
+<text class="fp-note" x="160" y="548" text-anchor="middle">→ RELEVANCE 0–12 · WEEKLY</text>
+</svg>
+          <section class="writeup-part" id="problem">
+      <h2>Problem</h2>
+        <div><p>A fully <abbr class="notranslate" translate="no" title="Google Cloud Platform">GCP</abbr>-native pipeline collecting job postings across CS, MBA, Data Analytics, and AI domains from <span class="notranslate" translate="no">USAJobs</span> and Jooble, scoring relevance, and mapping every role to <abbr class="notranslate" translate="no" title="Occupational Information Network">O*NET</abbr> 24.2 competency frameworks. Migrated from a <span class="notranslate" translate="no">Google Colab</span> prototype to <span class="notranslate" translate="no">Cloud Run</span>, <span class="notranslate" translate="no">BigQuery</span>, <span class="notranslate" translate="no">Dataflow</span>, and <span class="notranslate" translate="no">Vertex AI</span>, with a weekly <span class="notranslate" translate="no">GitHub Actions</span> schedule triggering each collection run and a nine-phase interactive analytics dashboard.</p>
+        <p>The public dashboard lets anyone filter the postings, zoom into a city map of where the jobs are, and search listings by company, location or skill. A separate Greater Philadelphia page ranks the highest-paying jobs in computer science, business, data analytics and AI across Philadelphia, Delaware, Montgomery, Chester and Bucks counties, with the skills each job asks for, charts that explain themselves on hover, a narrated guide to each chart, and CSV downloads.</p></div>
+      </section>
+
+      <section class="writeup-part" id="data">
+      <h2>Data</h2>
+        <div><p>Job posting data from <span class="notranslate" translate="no">USAJobs</span> and Jooble APIs. Each posting is deduplicated by the first 12 hex characters of a SHA-1 hash of title + company + location (<code>make_hash()</code>), enriched with <span class="notranslate" translate="no">O*NET</span> 24.2 competency keywords across 12 competency families, and scored 0–12 for domain relevance. Historical epoch boundary: January 1, 2026.</p></div>
+      </section>
+
+      <section class="writeup-part" id="architecture">
+      <h2>Architecture</h2>
+        <div>
+          <!-- TODO(Rp): Confirm Colab prototype stages, then un-hide the Before panel -->
+          <div class="before-after">
+            <div class="before-after-panel" hidden>
+              <div class="before-after-label">Before — Colab Prototype</div>
+              <div class="before-after-body">
+                <!-- TODO(Rp): Fill in the Colab prototype stages once confirmed -->
+                <svg viewBox="0 0 320 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Before: Colab prototype stages" style="min-width:200px;">
+                  <defs><marker id="arr-b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--fg-muted)"/></marker></defs>
+                  <rect x="1"   y="12" width="68" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--border)" stroke-width="1"/>
+                  <rect x="89"  y="12" width="68" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--border)" stroke-width="1"/>
+                  <rect x="177" y="12" width="68" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--border)" stroke-width="1"/>
+                  <rect x="265" y="12" width="52" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--border)" stroke-width="1"/>
+                  <line x1="70"  y1="26" x2="86"  y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-b)"/>
+                  <line x1="158" y1="26" x2="174" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-b)"/>
+                  <line x1="246" y1="26" x2="262" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-b)"/>
+                  <text x="35"  y="30" font-size="8" font-family="var(--sans)" font-weight="600" fill="var(--fg-muted)" text-anchor="middle">Notebook</text>
+                  <text x="123" y="27" font-size="7.5" font-family="var(--sans)" font-weight="600" fill="var(--fg-muted)" text-anchor="middle">Manual</text>
+                  <text x="123" y="36" font-size="7.5" font-family="var(--sans)" font-weight="600" fill="var(--fg-muted)" text-anchor="middle">API calls</text>
+                  <text x="211" y="27" font-size="7.5" font-family="var(--sans)" font-weight="600" fill="var(--fg-muted)" text-anchor="middle">CSV</text>
+                  <text x="211" y="36" font-size="7.5" font-family="var(--sans)" font-weight="600" fill="var(--fg-muted)" text-anchor="middle">Export</text>
+                  <text x="291" y="30" font-size="8" font-family="var(--sans)" font-weight="600" fill="var(--fg-muted)" text-anchor="middle">Sheets</text>
+                </svg>
+              </div>
+            </div>
+            <div class="before-after-panel">
+              <div class="before-after-label">After — Production GCP</div>
+              <div class="before-after-body">
+                <div class="flow-figure" role="img" aria-label="Architecture diagram: APIs → Cloud Run → Pub/Sub → Dataflow → BigQuery → Vertex AI → Dashboard">
+<div class="arch-svg-wrap">
+                  <svg viewBox="0 0 680 52" fill="none" xmlns="http://www.w3.org/2000/svg" style="min-width:480px;">
+                    <defs>
+                      <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                        <path d="M0,0 L6,3 L0,6 Z" fill="var(--fg-muted)"/>
+                      </marker>
+                    </defs>
+                    <rect x="1"   y="12" width="88"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+                    <rect x="109" y="12" width="72"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+                    <rect x="201" y="12" width="60"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+                    <rect x="281" y="12" width="100" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+                    <rect x="401" y="12" width="72"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+                    <rect x="493" y="12" width="90"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+                    <rect x="603" y="12" width="76"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+                    <line x1="90"  y1="26" x2="106" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
+                    <line x1="182" y1="26" x2="198" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
+                    <line x1="262" y1="26" x2="278" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
+                    <line x1="382" y1="26" x2="398" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
+                    <line x1="474" y1="26" x2="490" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
+                    <line x1="584" y1="26" x2="600" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
+                    <text x="45"  y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">APIs</text>
+                    <text x="145" y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Cloud Run</text>
+                    <text x="231" y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Pub/Sub</text>
+                    <text x="331" y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Dataflow (Beam)</text>
+                    <text x="437" y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">BigQuery</text>
+                    <text x="538" y="27" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Vertex AI</text>
+                    <text x="538" y="36" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">AutoML</text>
+                    <text x="641" y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Dashboard</text>
+                  </svg>
+                </div>
+<ol class="flow-chips" aria-hidden="true"><li>APIs</li><li>Cloud Run</li><li>Pub/Sub</li><li>Dataflow (Beam)</li><li>BigQuery</li><li>Vertex AI AutoML</li><li>Dashboard</li></ol>
+</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <figure style="margin:0.5rem 0 1rem;">
+        <img src="../img/dashboard-job-pipeline.webp" alt="Demo of the job pipeline dashboard using synthetic data — postings by domain, source split, top skills and a job table" width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:4px;">
+        <figcaption style="font-size:0.8rem;color:var(--fg-muted);margin-top:0.4rem;line-height:1.5;">Demo view with 500 synthetic records. It shows how the dashboard works, not my actual results. <a href="https://rpp5069-cpu.github.io/job-pipeline/dashboard.html" target="_blank" rel="noopener" style="color:var(--accent);">Open the live dashboard</a> for real data.</figcaption>
+      </figure>
+
+
+    
+
+
+
+  
+    <div class="tags" style="margin-top:0.75rem;">
+      <span class="tag notranslate" translate="no">Python</span><span class="tag notranslate" translate="no" title="Google Cloud Platform">GCP</span>
+      <span class="tag notranslate" translate="no">Cloud Run</span><span class="tag notranslate" translate="no">Pub/Sub</span>
+      <span class="tag notranslate" translate="no">Dataflow</span><span class="tag notranslate" translate="no">BigQuery</span>
+      <span class="tag notranslate" translate="no">Vertex AI</span><span class="tag notranslate" translate="no">GitHub Actions</span>
+      <span class="tag notranslate" translate="no" title="natural language processing">NLP</span><span class="tag notranslate" translate="no" title="topic modeling with BERT">BERTopic</span>
+      <span class="tag notranslate" translate="no" title="Occupational Information Network">O*NET</span>
+    </div>
+  </div>
+  <nav class="writeup-pager" aria-label="More engineering write-ups"><a href="../pipelines.html">← All engineering work</a><a href="../engineering/rjld.html">Next: Religious Job Listings Dataset →</a></nav>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-nav">
+    <a href="../index.html">Home</a>
+    <a href="../research.html">Research</a>
+    <a href="../pipelines.html">Engineering</a>
+    <a href="../projects/">Demos</a>
+    <a href="../talks.html">Presentations</a>
+    <a href="../teaching.html">Teaching</a>
+    <a href="../contact.html">Contact</a>
+    <a href="../notes/">Notes</a>
+  </div>
+  <div class="footer-links">
+    <a href="mailto:rpp5069@gmail.com">rpp5069@gmail.com</a>
+    <a href="https://www.linkedin.com/in/rickey-patel" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/rpp5069-cpu" target="_blank" rel="noopener">GitHub</a>
+    <a href="../rickey-patel-cv.pdf" download>CV ↓</a>
+    <a href="https://orcid.org/0009-0009-6120-0659" target="_blank" rel="noopener">ORCID</a>
+  </div>
+  <div class="footer-copy">© 2026 Rickey Patel · Penn State University · Updated December 2026</div>
+</footer>
+
+<!-- Demo modal -->
+<div id="rp-demo-overlay" role="dialog" aria-modal="true" aria-label="Research Dashboard Demo" onclick="if(event.target===this)rpCloseDemo()">
+  <div id="rp-demo-modal">
+    <div id="rp-demo-header">
+      <div class="rp-demo-dots" aria-hidden="true">
+        <span class="dot-close"></span>
+        <span class="dot-min"></span>
+        <span class="dot-max"></span>
+      </div>
+      <span id="rp-demo-label">D.ENG. RESEARCH DASHBOARD</span>
+      <button id="rp-demo-close" onclick="rpCloseDemo()" aria-label="Close demo">&#x2715;</button>
+    </div>
+    <iframe id="rp-demo-frame" title="D.Eng. Research Dashboard" allow="fullscreen" loading="lazy" src=""></iframe>
+  </div>
+</div>
+
+<script src="../projects/kit/usd.js?v=1d66eb7a"></script><script src="../lang.js?v=00329435"></script>
+<script src="../site.js?v=288ecd3f"></script>
+</body>
+</html>

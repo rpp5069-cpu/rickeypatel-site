@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HARVEST-AI: How It Works — Rickey Patel</title>
+<link rel="canonical" href="https://rickeypatel.com/engineering/harvest-ai.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=cab72170">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png" sizes="180x180">
+<meta name="description" content="How HARVEST-AI finds 2,628 diagnostic deserts: the public data, the four-step method, the results and the limits. By Rickey Patel, Penn State.">
+<meta property="og:title" content="HARVEST-AI: How It Works — Rickey Patel">
+<meta property="og:description" content="How HARVEST-AI finds 2,628 diagnostic deserts: the public data, the four-step method, the results and the limits. By Rickey Patel, Penn State.">
+<meta property="og:url" content="https://rickeypatel.com/engineering/harvest-ai.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://rickeypatel.com/img/og-preview.png?v=3">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HARVEST-AI: How It Works — Rickey Patel">
+<meta name="twitter:description" content="How HARVEST-AI finds 2,628 diagnostic deserts: the public data, the four-step method, the results and the limits. By Rickey Patel, Penn State.">
+<meta name="twitter:image" content="https://rickeypatel.com/img/og-preview.png?v=3">
+<script>!function(){try{var t=localStorage.getItem('rp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}}()</script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav>
+<div id="google_translate_element" style="display:none"></div>
+<div class="nav-inner">
+  <a class="nav-brand" href="../index.html"><img src="../nav-avatar.jpg" class="nav-avatar" alt="" width="32" height="32" loading="lazy"><span class="nav-name notranslate" translate="no">Rickey Patel</span></a>
+  <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu" onclick="toggleNav()">
+    <svg class="hamburger-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg><svg class="close-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <div class="nav-collapsible" id="nav-menu">
+    <ul class="nav-links">
+      <li class="phone-menu-only"><a href="../index.html">Home</a></li>
+      <li><a href="../research.html" >Research</a></li>
+      <li><a href="../pipelines.html" class="current">Engineering</a></li>
+      <li><a href="../projects/">Demos</a></li>
+      <li><a href="../talks.html">Presentations</a></li>
+      <li><a href="../teaching.html" >Teaching</a></li>
+      <li><a href="../contact.html"  >Contact</a></li>
+      <li class="phone-menu-only"><a href="../notes/">Notes</a></li>
+    </ul>
+  </div>
+  <div class="nav-controls">
+    <div class="lang-picker-wrap" id="lang-picker-wrap">
+      <button class="lang-globe-btn" id="lang-globe-btn" aria-label="Change language" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLangPicker()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </button>
+    </div>
+    <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+      <svg id="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg id="icon-sun"  width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+  </div>
+</div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <span class="eyebrow"><a href="../pipelines.html">Engineering</a></span>
+  <h1 class="notranslate" translate="no">HARVEST-AI</h1>
+  <p class="writeup-status">D.Eng. Praxis · In Progress</p>
+  <p>HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets) is my doctoral project. It joins public data from three federal health agencies to find “diagnostic deserts”: places where chronic disease is heavy and primary care is short.</p>
+</section>
+
+<section class="writeup-page" aria-label="Write-up">
+  <div class="key-block">
+    <h2>Key results</h2>
+    <dl class="key-results"><div><dt>Diagnostic deserts found</dt><dd>2,628 census tracts, or 3.1% of U.S. tracts</dd></div><div><dt>Where they are</dt><dd>379 counties in 45 states</dd></div><div><dt>Tracts checked</dt><dd>83,522, of which 19,698 are high-burden</dd></div></dl>
+    <p class="key-note">Current analysis, December 2026, using the Centers for Disease Control and Prevention (CDC) PLACES 2025 release. The count uses definition D1: a tract needs top-quartile chronic-disease burden and has to sit in a primary-care shortage county that the Health Resources and Services Administration (HRSA) codes as both non-metro and rural. <a href="#two-analyses">Why my poster reports a different count</a>.</p>
+    <div class="eng-links"><a class="btn btn-outline" href="../diagnostic-deserts.html">Explore the map</a><a class="btn btn-outline" href="../research.html#harvest-ai">Read the research</a></div>
+  </div>
+  <div class="project-card writeup-body">
+  <!-- HARVEST-AI blueprint — decorative, aria-hidden; packets loop every 5.6 s, still for prefers-reduced-motion -->
+  <svg class="card-motif" aria-hidden="true" focusable="false" viewBox="0 44 620 326" xmlns="http://www.w3.org/2000/svg">
+      <path class="bp-grid-minor" d="M0 0V400M20 0V400M40 0V400M60 0V400M80 0V400M100 0V400M120 0V400M140 0V400M160 0V400M180 0V400M200 0V400M220 0V400M240 0V400M260 0V400M280 0V400M300 0V400M320 0V400M340 0V400M360 0V400M380 0V400M400 0V400M420 0V400M440 0V400M460 0V400M480 0V400M500 0V400M520 0V400M540 0V400M560 0V400M580 0V400M600 0V400M620 0V400M0 0H620M0 20H620M0 40H620M0 60H620M0 80H620M0 100H620M0 120H620M0 140H620M0 160H620M0 180H620M0 200H620M0 220H620M0 240H620M0 260H620M0 280H620M0 300H620M0 320H620M0 340H620M0 360H620M0 380H620M0 400H620"/>
+      <path class="bp-grid-major" d="M0 0V400M100 0V400M200 0V400M300 0V400M400 0V400M500 0V400M600 0V400M0 0H620M0 100H620M0 200H620M0 300H620M0 400H620"/>
+      <path id="bpH0" class="bp-line" d="M116 135H133V200H145"/>
+      <path class="bp-arrow" d="M144 196.5L150 200.0L144 203.5Z"/>
+      <path id="bpH1" class="bp-line" d="M116 200H133V200H145"/>
+      <path class="bp-arrow" d="M144 196.5L150 200.0L144 203.5Z"/>
+      <path id="bpH2" class="bp-line" d="M116 265H133V200H145"/>
+      <path class="bp-arrow" d="M144 196.5L150 200.0L144 203.5Z"/>
+      <path id="bpH3" class="bp-line" d="M246 200H258V200H265"/>
+      <path class="bp-arrow" d="M264 196.5L270 200.0L264 203.5Z"/>
+      <path id="bpH4" class="bp-line" d="M366 200H378V145H385"/>
+      <path class="bp-arrow" d="M384 141.5L390 145.0L384 148.5Z"/>
+      <path id="bpH5" class="bp-line" d="M366 200H378V255H385"/>
+      <path class="bp-arrow" d="M384 251.5L390 255.0L384 258.5Z"/>
+      <path id="bpH6" class="bp-line" d="M486 145H496V200H500"/>
+      <path class="bp-arrow" d="M499 196.5L505 200.0L499 203.5Z"/>
+      <path id="bpH7" class="bp-line" d="M486 255H496V200H500"/>
+      <path class="bp-arrow" d="M499 196.5L505 200.0L499 203.5Z"/>
+      <circle class="bp-packet" r="3.6"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.00;0.20;1"><mpath href="#bpH0"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.00;0.02;0.18;0.20;1"/></circle>
+      <circle class="bp-packet" r="3.6"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.00;0.20;1"><mpath href="#bpH1"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.00;0.02;0.18;0.20;1"/></circle>
+      <circle class="bp-packet" r="3.6"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.00;0.20;1"><mpath href="#bpH2"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.00;0.02;0.18;0.20;1"/></circle>
+      <circle class="bp-packet" r="3.6"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.20;0.40;1"><mpath href="#bpH3"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.20;0.22;0.38;0.40;1"/></circle>
+      <circle class="bp-packet" r="3.6"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.40;0.60;1"><mpath href="#bpH4"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.40;0.42;0.58;0.60;1"/></circle>
+      <circle class="bp-packet" r="3.6"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.40;0.60;1"><mpath href="#bpH5"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.40;0.42;0.58;0.60;1"/></circle>
+      <circle class="bp-packet bp-packet-acc" r="3.6"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.60;0.80;1"><mpath href="#bpH6"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.60;0.62;0.78;0.80;1"/></circle>
+      <circle class="bp-packet bp-packet-acc" r="3.6"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.60;0.80;1"><mpath href="#bpH7"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.60;0.62;0.78;0.80;1"/></circle>
+      <circle class="bp-node" cx="133" cy="135" r="2.5"/>
+      <circle class="bp-node" cx="133" cy="200" r="2.5"/>
+      <circle class="bp-node" cx="133" cy="265" r="2.5"/>
+      <circle class="bp-node" cx="258" cy="200" r="2.5"/>
+      <circle class="bp-node" cx="378" cy="145" r="2.5"/>
+      <circle class="bp-node" cx="378" cy="200" r="2.5"/>
+      <circle class="bp-node" cx="378" cy="255" r="2.5"/>
+      <circle class="bp-node" cx="496" cy="145" r="2.5"/>
+      <circle class="bp-node" cx="496" cy="200" r="2.5"/>
+      <circle class="bp-node" cx="496" cy="255" r="2.5"/>
+      <rect class="bp-box" x="20" y="120" width="96" height="30" rx="4"></rect>
+      <text class="bp-text" x="68.0" y="138.5" text-anchor="middle">CDC PLACES</text>
+      <rect class="bp-box" x="20" y="185" width="96" height="30" rx="4"></rect>
+      <text class="bp-text" x="68.0" y="203.5" text-anchor="middle">AHRQ SDOH</text>
+      <rect class="bp-box" x="20" y="250" width="96" height="30" rx="4"></rect>
+      <text class="bp-text" x="68.0" y="268.5" text-anchor="middle">HRSA HPSA</text>
+      <rect class="bp-box" x="150" y="185" width="96" height="30" rx="4"></rect>
+      <text class="bp-text" x="198.0" y="203.5" text-anchor="middle">INGEST</text>
+      <rect class="bp-box" x="270" y="185" width="96" height="30" rx="4"></rect>
+      <text class="bp-text" x="318.0" y="203.5" text-anchor="middle">JOIN · GEOID</text>
+      <rect class="bp-box" x="390" y="130" width="96" height="30" rx="4"></rect>
+      <text class="bp-text" x="438.0" y="148.5" text-anchor="middle">BURDEN</text>
+      <rect class="bp-box" x="390" y="240" width="96" height="30" rx="4"></rect>
+      <text class="bp-text" x="438.0" y="258.5" text-anchor="middle">HPSA FILTER</text>
+      <rect class="bp-box bp-accent" x="505" y="185" width="96" height="30" rx="4"><animate attributeName="stroke-opacity" dur="5.6s" repeatCount="indefinite" values=".75;.75;1;.75" keyTimes="0;.80;.86;1"/><animate attributeName="fill-opacity" dur="5.6s" repeatCount="indefinite" values=".6;.6;1;.6" keyTimes="0;.80;.86;1"/></rect>
+      <text class="bp-text bp-accent-text" x="553.0" y="203.5" text-anchor="middle">DESERTS</text>
+      <text class="bp-text bp-small" x="20" y="95">FIG. 1 — HARVEST-AI PIPELINE</text>
+      <path class="bp-dim" d="M20 330H601M20 324V336M601 324V336"/>
+      <text class="bp-text bp-small" x="310" y="352" text-anchor="middle">83,522 TRACTS → 19,698 HIGH-BURDEN → 2,628 D1 DESERTS</text>
+    </svg>
+<svg class="flow-phone" aria-hidden="true" focusable="false" viewBox="0 0 320 452" xmlns="http://www.w3.org/2000/svg">
+<text class="fp-note" x="160" y="24" text-anchor="middle">FIG. 1 — HARVEST-AI PIPELINE</text>
+<path id="fpH0" class="fp-line" d="M54 82V97.5H160V117"/><path class="fp-arrow" d="M155 116L160 124L165 116Z"/>
+<path id="fpH1" class="fp-line" d="M160 82V117"/><path class="fp-arrow" d="M155 116L160 124L165 116Z"/>
+<path id="fpH2" class="fp-line" d="M266 82V97.5H160V117"/><path class="fp-arrow" d="M155 116L160 124L165 116Z"/>
+<path id="fpH3" class="fp-line" d="M160 162V189"/><path class="fp-arrow" d="M155 188L160 196L165 188Z"/>
+<path id="fpH4" class="fp-line" d="M160 234V248.5H84V267"/><path class="fp-arrow" d="M79 266L84 274L89 266Z"/>
+<path id="fpH5" class="fp-line" d="M160 234V248.5H236V267"/><path class="fp-arrow" d="M231 266L236 274L241 266Z"/>
+<path id="fpH6" class="fp-line" d="M84 312V326.5H160V345"/><path class="fp-arrow" d="M155 344L160 352L165 344Z"/>
+<path id="fpH7" class="fp-line" d="M236 312V326.5H160V345"/><path class="fp-arrow" d="M155 344L160 352L165 344Z"/>
+<rect class="fp-box" x="3" y="44" width="102" height="38" rx="4"/>
+<text class="fp-text" x="54" y="68" text-anchor="middle">CDC PLACES</text>
+<rect class="fp-box" x="109" y="44" width="102" height="38" rx="4"/>
+<text class="fp-text" x="160" y="68" text-anchor="middle">AHRQ SDOH</text>
+<rect class="fp-box" x="215" y="44" width="102" height="38" rx="4"/>
+<text class="fp-text" x="266" y="68" text-anchor="middle">HRSA HPSA</text>
+<rect class="fp-box" x="75" y="124" width="170" height="38" rx="4"/>
+<text class="fp-text" x="160" y="148" text-anchor="middle">INGEST</text>
+<rect class="fp-box" x="75" y="196" width="170" height="38" rx="4"/>
+<text class="fp-text" x="160" y="220" text-anchor="middle">JOIN · GEOID</text>
+<rect class="fp-box" x="15" y="274" width="138" height="38" rx="4"/>
+<text class="fp-text" x="84" y="298" text-anchor="middle">BURDEN</text>
+<rect class="fp-box" x="167" y="274" width="138" height="38" rx="4"/>
+<text class="fp-text" x="236" y="298" text-anchor="middle">HPSA FILTER</text>
+<rect class="fp-box fp-accent" x="75" y="352" width="170" height="38" rx="4"/>
+<text class="fp-text fp-accent-text" x="160" y="376" text-anchor="middle">DESERTS</text>
+<circle class="fp-dot" r="5.5" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0;0.225;1"><mpath href="#fpH0"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0;0.012;0.213;0.225;1"/></circle>
+<circle class="fp-dot" r="5.5" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0;0.225;1"><mpath href="#fpH1"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0;0.012;0.213;0.225;1"/></circle>
+<circle class="fp-dot" r="5.5" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0;0.225;1"><mpath href="#fpH2"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0;0.012;0.213;0.225;1"/></circle>
+<circle class="fp-dot" r="5.5" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.225;0.45;1"><mpath href="#fpH3"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.225;0.237;0.438;0.45;1"/></circle>
+<circle class="fp-dot" r="5.5" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.45;0.675;1"><mpath href="#fpH4"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.45;0.462;0.663;0.675;1"/></circle>
+<circle class="fp-dot" r="5.5" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.45;0.675;1"><mpath href="#fpH5"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.45;0.462;0.663;0.675;1"/></circle>
+<circle class="fp-dot" r="5.5" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.675;0.9;1"><mpath href="#fpH6"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.675;0.687;0.888;0.9;1"/></circle>
+<circle class="fp-dot" r="5.5" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.675;0.9;1"><mpath href="#fpH7"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.675;0.687;0.888;0.9;1"/></circle>
+<text class="fp-note" x="160" y="420" text-anchor="middle">83,522 TRACTS → 19,698</text>
+<text class="fp-note" x="160" y="438" text-anchor="middle">HIGH-BURDEN → 2,628 D1 DESERTS</text>
+</svg>
+
+    <section class="writeup-part" id="problem">
+      <h2>Problem</h2>
+      <div><p>Identifying census tracts where high chronic disease burden meets a shortage of primary care — the places I call diagnostic deserts. A diagnostic desert is a tract in the top quartile of burden (average prevalence of diabetes, heart disease, chronic obstructive pulmonary disease (<abbr class="notranslate" translate="no" title="chronic obstructive pulmonary disease">COPD</abbr>), asthma, depression, and stroke) in a county with an active primary-care Health Resources and Services Administration (<abbr class="notranslate" translate="no" title="Health Resources and Services Administration">HRSA</abbr>) Health Professional Shortage Area (<abbr class="notranslate" translate="no" title="Health Professional Shortage Area">HPSA</abbr>) designation that HRSA codes as both non-metro and rural. <abbr class="notranslate" translate="no" title="Health Resources and Services Administration">HRSA</abbr> designates shortage areas; the Agency for Healthcare Research and Quality (<abbr class="notranslate" translate="no" title="Agency for Healthcare Research and Quality">AHRQ</abbr>) Social Determinants of Health Database supplies the social-factor predictors. Everything runs on publicly available data.</p></div>
+    </section>
+
+    <section class="writeup-part" id="data">
+      <h2>Data</h2>
+      <div><p><abbr class="notranslate" translate="no" title="Centers for Disease Control and Prevention, PLACES: Local Data for Better Health">CDC PLACES</abbr> 2025 release (tract-level chronic disease prevalence, from the 2023 survey), <abbr class="notranslate" translate="no" title="Agency for Healthcare Research and Quality">AHRQ</abbr> Social Determinants of Health Database (poverty, food access, insurance, employment), <abbr class="notranslate" translate="no" title="Health Resources and Services Administration">HRSA</abbr> <abbr class="notranslate" translate="no" title="Health Professional Shortage Area">HPSA</abbr> designations (primary-care shortage areas), and <abbr class="notranslate" translate="no" title="American Community Survey">ACS</abbr> 5-year 2022 — all joined on tract <abbr class="notranslate" translate="no" title="geographic identifier">GEOID</abbr>. Runs in <span class="notranslate" translate="no">Google Colab</span> (Python, pandas). Kentucky and Pennsylvania are excluded: this release has no tract-level <abbr class="notranslate" translate="no" title="Centers for Disease Control and Prevention, PLACES: Local Data for Better Health">CDC PLACES</abbr> estimates of these diseases for those states.</p></div>
+    </section>
+
+    <section class="writeup-part" id="architecture">
+      <h2>Architecture</h2>
+      <div>
+        <p class="methods-label" style="margin:0 0 0.5rem;">Four-step analysis</p>
+        <div class="flow-figure" role="img" aria-label="HARVEST-AI pipeline: Collect and link → Score burden → Match shortages → Map and explain">
+<div class="arch-svg-wrap">
+          <svg viewBox="0 0 620 52" fill="none" xmlns="http://www.w3.org/2000/svg" style="min-width:400px;max-width:100%;">
+            <defs>
+              <marker id="arr-h" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="var(--fg-muted)"/>
+              </marker>
+            </defs>
+            <rect x="1"   y="12" width="140" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+            <rect x="161" y="12" width="140" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+            <rect x="321" y="12" width="140" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+            <rect x="481" y="12" width="138" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1.6"/>
+            <line x1="142" y1="26" x2="158" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-h)"/>
+            <line x1="302" y1="26" x2="318" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-h)"/>
+            <line x1="462" y1="26" x2="478" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-h)"/>
+            <text x="71"  y="27" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Collect &amp; link</text>
+            <text x="71"  y="36" font-size="8"   font-family="var(--sans)" fill="var(--fg-muted)" text-anchor="middle">CDC/AHRQ/HRSA/ACS</text>
+            <text x="231" y="27" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Score burden</text>
+            <text x="231" y="36" font-size="8"   font-family="var(--sans)" fill="var(--fg-muted)" text-anchor="middle">top-quartile flag</text>
+            <text x="391" y="27" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Match shortages</text>
+            <text x="391" y="36" font-size="8"   font-family="var(--sans)" fill="var(--fg-muted)" text-anchor="middle">HRSA HPSA overlap</text>
+            <text x="550" y="27" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Map &amp; explain</text>
+            <text x="550" y="36" font-size="8"   font-family="var(--sans)" fill="var(--fg-muted)" text-anchor="middle">Pearson r, choropleth</text>
+          </svg>
+        </div>
+<ol class="flow-chips" aria-hidden="true"><li>Collect &amp; link</li><li>Score burden</li><li>Match shortages</li><li>Map &amp; explain</li></ol>
+</div>
+        <p style="font-size:0.8rem;color:var(--fg-muted);margin-top:0.5rem;">Runs entirely in <span class="notranslate" translate="no">Google Colab</span> — no cloud infrastructure required.</p>
+      </div>
+    </section>
+
+    <section class="writeup-part" id="results">
+      <h2>Results</h2>
+      <div>
+        <div class="stat-callout notranslate" translate="no" style="margin-bottom:0.75rem;">2,628 diagnostic-desert tracts (D1, CDC PLACES 2025 release) &nbsp;·&nbsp; 379 counties &nbsp;·&nbsp; 45 states &nbsp;·&nbsp; 3.1% of U.S. tracts</div>
+        <!-- Funnel: 83,522 → 19,698 → 2,628 D1 (D0 poster: 4,167) -->
+        <div class="funnel" role="img" aria-label="Funnel: 83,522 U.S. tracts, 19,698 high-burden tracts, 2,628 D1 diagnostic deserts">
+          <svg viewBox="0 0 480 56" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;">
+            <defs><marker id="arr-fh" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--fg-muted)"/></marker></defs>
+            <rect x="1"   y="12" width="140" height="30" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
+            <rect x="171" y="12" width="140" height="30" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1.2"/>
+            <rect x="341" y="12" width="138" height="30" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="2"/>
+            <line x1="142" y1="27" x2="168" y2="27" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-fh)"/>
+            <line x1="312" y1="27" x2="338" y2="27" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-fh)"/>
+            <text x="71"  y="24" font-size="9" font-family="var(--sans)" font-weight="700" fill="var(--accent)" text-anchor="middle">83,522 U.S. tracts</text>
+            <text x="71"  y="35" font-size="8" font-family="var(--sans)" fill="var(--fg-muted)" text-anchor="middle">all tracts</text>
+            <text x="241" y="24" font-size="9" font-family="var(--sans)" font-weight="700" fill="var(--accent)" text-anchor="middle">19,698 high-burden</text>
+            <text x="241" y="35" font-size="8" font-family="var(--sans)" fill="var(--fg-muted)" text-anchor="middle">top-quartile burden</text>
+            <text x="410" y="24" font-size="9" font-family="var(--sans)" font-weight="700" fill="var(--accent)" text-anchor="middle">2,628 D1</text>
+            <text x="410" y="35" font-size="8" font-family="var(--sans)" fill="var(--fg-muted)" text-anchor="middle">+ HPSA shortage</text>
+          </svg>
+<ol class="funnel-phone" aria-hidden="true"><li><strong>83,522 U.S. tracts</strong>all tracts</li><li><strong>19,698 high-burden</strong>top-quartile burden</li><li><strong>2,628 D1</strong>+ HPSA shortage</li></ol>
+        </div>
+        <h3 id="two-analyses">Two analyses, two desert counts</h3>
+        <p>My WiDS poster reports 4,167 tracts and this site reports 2,628. Both use the same CDC PLACES 2025 release and the same 19,698 high-burden tracts. What differs is which shortage counties count.</p>
+        <div class="compare-table-wrap" tabindex="0" role="region" aria-label="Poster and current HARVEST-AI analyses compared">
+          <table class="compare-table" style="display:table;width:100%;max-width:640px;min-width:0;table-layout:fixed;">
+            <thead><tr><th scope="col">Detail</th><th scope="col">Poster analysis</th><th scope="col">Current analysis</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Run</th><td>November 21, 2026</td><td>December 2026</td></tr>
+              <tr><th scope="row">Data release</th><td>PLACES 2025 (2023 survey)</td><td>PLACES 2025 (2023 survey)</td></tr>
+              <tr><th scope="row">Shortage counties</th><td>D0: non-metro</td><td>D1: non-metro and rural</td></tr>
+              <tr><th scope="row">Desert tracts</th><td>4,167</td><td>2,628</td></tr>
+              <tr><th scope="row">Counties</th><td>472</td><td>379</td></tr>
+              <tr><th scope="row">States</th><td>46</td><td>45</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.875rem;color:var(--fg-muted);">The printed poster labels its source “PLACES 2024.” The data file it used matches the 2025 release.</p>
+      </div>
+    </section>
+
+
+  
+    <div class="tags" style="margin-top:1rem;">
+      <span class="tag notranslate" translate="no" title="Centers for Disease Control and Prevention, PLACES: Local Data for Better Health">CDC PLACES</span><span class="tag notranslate" translate="no" title="Agency for Healthcare Research and Quality, Social Determinants of Health Database">AHRQ SDOH</span><span class="tag notranslate" translate="no" title="Health Resources and Services Administration">HRSA</span>
+      <span class="tag notranslate" translate="no">Python</span><span class="tag notranslate" translate="no">pandas</span><span class="tag notranslate" translate="no">GeoPandas</span><span class="tag notranslate" translate="no">Google Colab</span>
+    </div>
+  </div>
+  <nav class="writeup-pager" aria-label="More engineering write-ups"><a href="../pipelines.html">← All engineering work</a><a href="../engineering/job-pipeline.html">Next: Job Postings Pipeline →</a></nav>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-nav">
+    <a href="../index.html">Home</a>
+    <a href="../research.html">Research</a>
+    <a href="../pipelines.html">Engineering</a>
+    <a href="../projects/">Demos</a>
+    <a href="../talks.html">Presentations</a>
+    <a href="../teaching.html">Teaching</a>
+    <a href="../contact.html">Contact</a>
+    <a href="../notes/">Notes</a>
+  </div>
+  <div class="footer-links">
+    <a href="mailto:rpp5069@gmail.com">rpp5069@gmail.com</a>
+    <a href="https://www.linkedin.com/in/rickey-patel" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/rpp5069-cpu" target="_blank" rel="noopener">GitHub</a>
+    <a href="../rickey-patel-cv.pdf" download>CV ↓</a>
+    <a href="https://orcid.org/0009-0009-6120-0659" target="_blank" rel="noopener">ORCID</a>
+  </div>
+  <div class="footer-copy">© 2026 Rickey Patel · Penn State University · Updated December 2026</div>
+</footer>
+
+<script src="../projects/kit/usd.js?v=1d66eb7a"></script><script src="../lang.js?v=00329435"></script>
+<script src="../site.js?v=288ecd3f"></script>
+</body>
+</html>

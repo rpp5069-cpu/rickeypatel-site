@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://rickeypatel.com/research.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=3dd50a8e">
+<link rel="stylesheet" href="site.css?v=cab72170">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png" sizes="180x180">
 <meta name="description" content="Research — HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets): diagnostic deserts, CDC PLACES, AHRQ, HRSA. Rickey Patel, D.Eng. student, Penn State.">
@@ -37,7 +37,7 @@
       <li class="phone-menu-only"><a href="index.html">Home</a></li>
       <li><a aria-current="page" class="current" href="research.html">Research</a></li>
       <li><a href="pipelines.html">Engineering</a></li>
-      <li><a href="projects/">Projects</a></li>
+      <li><a href="projects/">Demos</a></li>
       <li><a href="talks.html">Presentations</a></li>
       <li><a href="teaching.html" >Teaching</a></li>
       <li><a href="contact.html"  >Contact</a></li>
@@ -64,7 +64,7 @@
 <section class="page-hero" style="border-bottom:1px solid var(--border);">
   <span class="eyebrow">Academic Research</span>
   <h1>Research &amp; Publications</h1>
-  <p>My current research is <span class="notranslate" translate="no">HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets)</span>, my Doctor of Engineering (<abbr class="notranslate" translate="no" title="Doctor of Engineering">D.Eng.</abbr>) praxis. I use <abbr class="notranslate" translate="no" title="Centers for Disease Control and Prevention, PLACES: Local Data for Better Health">CDC PLACES</abbr>, the Agency for Healthcare Research and Quality (<abbr class="notranslate" translate="no" title="Agency for Healthcare Research and Quality">AHRQ</abbr>) Social Determinants of Health Database, and Health Resources and Services Administration (<abbr class="notranslate" translate="no" title="Health Resources and Services Administration">HRSA</abbr>) shortage-area designations to identify census tracts where chronic disease burden is high and primary care access is scarce — the places I call diagnostic deserts. I also study how AI reshapes the skills employers demand; that work is below.</p>
+  <p>My current research is <span class="notranslate" translate="no">HARVEST-AI (Harmonizing Audit &amp; Social Determinant Data Sets)</span>, my Doctor of Engineering (<abbr class="notranslate" translate="no" title="Doctor of Engineering">D.Eng.</abbr>) praxis, which is my applied doctoral project. I use <abbr class="notranslate" translate="no" title="Centers for Disease Control and Prevention, PLACES: Local Data for Better Health">CDC PLACES</abbr>, the Agency for Healthcare Research and Quality (<abbr class="notranslate" translate="no" title="Agency for Healthcare Research and Quality">AHRQ</abbr>) Social Determinants of Health Database, and Health Resources and Services Administration (<abbr class="notranslate" translate="no" title="Health Resources and Services Administration">HRSA</abbr>) shortage-area designations to identify census tracts where chronic disease burden is high and primary care access is scarce — the places I call diagnostic deserts. I also study how AI reshapes the skills employers demand; that work is below.</p>
 </section>
 
 <!-- PAGE TOC -->
@@ -86,7 +86,7 @@
       <div><dt>Question</dt><dd>Where do the highest chronic disease burden and a primary-care shortage overlap?</dd></div>
       <div><dt>Finding</dt><dd>2,628 census tracts in 45 states (current analysis, December 2026: definition D1, CDC PLACES 2025 release).</dd></div>
       <div><dt>Limitation</dt><dd>Shortage status is set by county, not by tract, and Kentucky and Pennsylvania have no tract data in this release.</dd></div>
-      <div><dt>Evidence</dt><dd><a href="diagnostic-deserts.html">Interactive map</a> and <a href="files/patel-wids2026-poster.pdf" type="application/pdf" target="_blank" rel="noopener">WiDS poster (PDF)</a>. The poster’s November 2026 run reports 4,167 tracts in 46 states. It uses the same data release but the broader definition D0, which counts every non-metro shortage county. <a href="pipelines.html#harvest-ai">Compare the two analyses</a>.</dd></div>
+      <div><dt>Evidence</dt><dd><a href="diagnostic-deserts.html">Interactive map</a> and <a href="files/patel-wids2026-poster.pdf" type="application/pdf" target="_blank" rel="noopener">WiDS poster (PDF)</a>. The poster’s November 2026 run reports 4,167 tracts in 46 states. It uses the same data release but the broader definition D0, which counts every non-metro shortage county. <a href="engineering/harvest-ai.html#two-analyses">Compare the two analyses</a>.</dd></div>
     </dl>
     <div class="hero-actions">
       <a class="btn btn-primary" href="diagnostic-deserts.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Explore the map</a>
@@ -155,20 +155,20 @@
     <h3>Digital Labor Equity &amp; Spiritual Ecosystems</h3>
     <dl class="snapshot" aria-label="Study at a glance">
       <div><dt>Question</dt><dd>Is access to digital job platforms uneven for chaplains, clergy and pastoral staff?</dd></div>
-      <div><dt>Finding</dt><dd>In the original 27-state sample, lower-income states show a higher share of digital postings (r = −0.402, p = 0.038).</dd></div>
-      <div><dt>Limitation</dt><dd>It depends on how multi-state postings are counted. Splitting them evenly gives r = −0.273, p = 0.061.</dd></div>
-      <div><dt>Evidence</dt><dd><a href="https://rpp5069-cpu.github.io/rjld-gcp/" target="_blank" rel="noopener">Live dashboard</a> and <a href="pipelines.html#rjld">how it was built</a></dd></div>
+      <div><dt>Finding</dt><dd>In an exploratory sample of 72 USAJobs postings, those in lower-income places tended to use more digital-service language, but the pattern isn't statistically significant after fixing a location error (r = −0.331, p = 0.085, 27 states and DC).</dd></div>
+      <div><dt>Limitation</dt><dd>The original analysis reported r = −0.402, p = 0.038, but counted one West Virginia posting as Virginia. The result also depends on how postings listing several states are counted.</dd></div>
+      <div><dt>Evidence</dt><dd><a href="https://rpp5069-cpu.github.io/rjld-gcp/" target="_blank" rel="noopener">Live dashboard</a> and <a href="engineering/rjld.html">how it was built</a></dd></div>
     </dl>
-    <p>A research thread investigating structural inequities in digital labor platform access among spiritual facilitation roles — chaplains, clergy, and pastoral staff. Drawing on <abbr class="notranslate" translate="no" title="Internal Revenue Service">IRS</abbr>, Census, <abbr class="notranslate" translate="no" title="U.S. Department of Agriculture">USDA</abbr>, and SerpAPI data across national, state, and metro architectures, the analysis spans 27 U.S. states.</p>
-    <p>Key finding: in the original 27-state sample, states with lower median household income show a higher share of digital spiritual-facilitation postings (r = −0.402, p = 0.038). The result depends on how postings listed in several states are counted: splitting them evenly across states gives r = −0.273, p = 0.061.</p>
-    <div class="stat-callout">r = −0.402 (p = 0.038) · 27 states · <abbr title="Internal Revenue Service">IRS</abbr> + Census + <abbr title="U.S. Department of Agriculture">USDA</abbr> + SerpAPI</div>
-    <!-- TODO(Rp): Insert 27-state choropleth map figure when ready -->
+    <p>A research thread investigating structural inequities in digital labor platform access among spiritual facilitation roles — chaplains, clergy, and pastoral staff. The wider project draws on <abbr class="notranslate" translate="no" title="Internal Revenue Service">IRS</abbr>, Census, <abbr class="notranslate" translate="no" title="U.S. Department of Agriculture">USDA</abbr>, and SerpAPI data across national, state, and metro architectures; the exploratory analysis covers 27 states and DC and uses only USAJobs postings and Census income.</p>
+    <p>Key finding: in an exploratory sample of 72 USAJobs postings, those in lower-income places tended to use more digital-service language, but the pattern isn't statistically significant after fixing a location error (r = −0.331, p = 0.085, 27 states and DC). The original analysis reported r = −0.402, p = 0.038, but counted one West Virginia posting as Virginia. The result also depends on how postings listing several states are counted.</p>
+    <div class="stat-callout">r = −0.331 (p = 0.085) · 27 states + DC · USAJobs + Census income</div>
+    <!-- TODO(Rp): Insert 27 states + DC choropleth map figure when ready -->
     <figure class="research-figure" hidden>
       <div class="research-figure-placeholder">
         <strong style="display:block;margin-bottom:0.3rem;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;">Figure Slot</strong>
-        27-state choropleth map (digital spiritual-labor postings vs. median income) goes here
+        27 states + DC choropleth map (digital spiritual-labor postings vs. median income) goes here
       </div>
-      <figcaption>Figure 2 — Share of digital spiritual-facilitation postings by state, original 27-state sample. Lower-income states show a higher share (r = −0.402, p = 0.038).</figcaption>
+      <figcaption>Figure 2 — Average digital-service language in spiritual-facilitation postings by state, exploratory sample (27 states + DC). Postings in lower-income places tended to use more, but the pattern isn't statistically significant after fixing a location error (r = −0.331, p = 0.085).</figcaption>
     </figure>
     <div class="tags" style="margin-top:1rem;">
       <span class="tag notranslate" translate="no" title="ordinary least squares regression">OLS Regression</span><span class="tag notranslate" translate="no">Moran's I</span>
@@ -184,11 +184,11 @@
       <div><dt>Question</dt><dd>As machine learning grows, which human skills become scarcer, redundant or combined?</dd></div>
       <div><dt>So far</dt><dd>53,660 postings collected across four domains and mapped to 12 O*NET 24.2 skill families.</dd></div>
       <div><dt>Scope</dt><dd>A fixed snapshot from June to November 2026. The live pipeline keeps growing.</dd></div>
-      <div><dt>Evidence</dt><dd><a href="https://rpp5069-cpu.github.io/job-pipeline/dashboard.html" target="_blank" rel="noopener">Live dashboard</a> and <a href="pipelines.html#job-pipeline">how it was built</a></dd></div>
+      <div><dt>Evidence</dt><dd><a href="https://rpp5069-cpu.github.io/job-pipeline/dashboard.html" target="_blank" rel="noopener">Live dashboard</a> and <a href="engineering/job-pipeline.html">how it was built</a></dd></div>
     </dl>
     <p>Earlier work on how AI adoption changes the composition of skills that employers actually demand. Using production <abbr class="notranslate" translate="no" title="extract, transform, load">ETL</abbr> pipelines on <abbr class="notranslate" translate="no" title="Google Cloud Platform">GCP</abbr> (BigQuery, Dataflow, Cloud Storage), I collected longitudinal job posting data from USAJobs and Jooble, then applied <abbr class="notranslate" translate="no" title="topic modeling with BERT">BERTopic</abbr> and <abbr class="notranslate" translate="no" title="latent Dirichlet allocation">LDA</abbr> to extract occupational skill signals across CS, MBA, Data Analytics, and AI domains.</p>
     <p>The central research question: as machine learning capabilities expand, which human competencies become scarcer, which become redundant, and which new hybrid skill clusters emerge? Every role was mapped to O*NET 24.2 competency frameworks to enable cross-sector, longitudinal comparisons.</p>
-    <div class="stat-callout notranslate" translate="no">Four domains · 12 <abbr class="notranslate" translate="no" title="Occupational Information Network">O*NET</abbr> 24.2 competency families · Longitudinal since 2025 · 53,660 postings collected (Jun–Nov 2026 snapshot)</div>
+    <div class="stat-callout notranslate" translate="no">Four domains · 12 <abbr class="notranslate" translate="no" title="Occupational Information Network">O*NET</abbr> 24.2 competency families · 53,660 postings collected (Jun–Nov 2026 snapshot)</div>
     <p style="margin-top:0.5rem;font-size:0.9rem;color:var(--fg-muted);">This is the fixed research snapshot. The live pipeline keeps growing each week.</p>
     <!-- TODO(Rp): Insert skill-trend chart or competency network figure when ready -->
     <figure class="research-figure" hidden>
@@ -366,7 +366,7 @@
     <a href="index.html">Home</a>
     <a href="research.html">Research</a>
     <a href="pipelines.html">Engineering</a>
-    <a href="projects/">Projects</a>
+    <a href="projects/">Demos</a>
     <a href="talks.html">Presentations</a>
     <a href="teaching.html">Teaching</a>
     <a href="contact.html">Contact</a>
@@ -382,7 +382,7 @@
   <div class="footer-copy">© 2026 Rickey Patel · Penn State University · Updated December 2026</div>
 </footer>
 
-<script src="lang.js?v=c6645100"></script>
-<script src="site.js?v=c80999d0"></script>
+<script src="lang.js?v=00329435"></script>
+<script src="site.js?v=288ecd3f"></script>
 </body>
 </html>

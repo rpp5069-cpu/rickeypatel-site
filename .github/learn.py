@@ -16,17 +16,21 @@ PICKER = ('<!-- lang:start --><div class="lang-picker-wrap" id="lang-picker-wrap
 USD = {"community-rides/", "auto-retail-dashboard.html", "restaurant-database.html", "my-shuttle/",
        "subscription-churn.html"}
 
+# Pages whose guide starts folded on phones, so the app itself is on the first screen. Every other page is unchanged.
+FOLD_ON_PHONES = {"order-kiosk/"}
+
 
 def items(xs, tag="ul"):
     return f"<{tag}>" + "".join(f"<li>{x}</li>" for x in xs) + f"</{tag}>"
 
 
-def guide(g):
+def guide(g, fold=False):
+    phone = ' data-phone="folded"' if fold else ""
     b, i, a = g["b"], g["i"], g["a"]
     words = "<dl>" + "".join(f"<dt>{w}</dt><dd>{m[0].upper() + m[1:]}</dd>" for w, m in b["words"]) + "</dl>"
     modes = "".join(f'<label><input type="radio" name="learn-mode" value="{m.lower()}" autocomplete="off"{" checked" if m == "Beginner" else ""}><span>{m}</span></label>'
                     for m in ("Beginner", "Intermediate", "Advanced"))
-    return f'''<!-- learn:start --><section class="learn" id="learn" aria-labelledby="learn-title"><div class="learn-in">
+    return f'''<!-- learn:start --><section class="learn" id="learn"{phone} aria-labelledby="learn-title"><div class="learn-in">
 <div class="learn-top"><div><h2 id="learn-title">Your guide to this project</h2><p>{g["aim"]}</p></div>
 <fieldset class="modes"><legend class="sr">Guide level</legend>{modes}</fieldset>
 <button type="button" class="quiet" id="learn-fold" aria-expanded="true" aria-controls="learn-body"><span>Hide guide</span><span hidden>Show guide</span></button></div>
@@ -51,9 +55,9 @@ for name, g in C.items():
     s, n2 = re.subn(r"</head>", f'<link rel="stylesheet" href="{kit}learn.css"></head>', s, count=1)
     s, n3 = re.subn(r'(<nav class="shell".*?)</nav>', lambda m: m.group(1) + PICKER + "</nav>", s, count=1, flags=re.S)
     # after the app's own header, or right before the app where it draws its header itself (the kiosk)
-    s, n4 = re.subn(r"</header>\n?", lambda m: "</header>\n" + guide(g), s, count=1)
+    s, n4 = re.subn(r"</header>\n?", lambda m: "</header>\n" + guide(g, name in FOLD_ON_PHONES), s, count=1)
     if not n4:
-        s, n4 = re.subn(r'<div id="app">', lambda m: guide(g) + '<div id="app">', s, count=1)
+        s, n4 = re.subn(r'<div id="app">', lambda m: guide(g, name in FOLD_ON_PHONES) + '<div id="app">', s, count=1)
     usd = f'<script src="{kit}usd.js"></script>' if name in USD else ""
     k = s.rindex("</body>")
     s = s[:k] + f'<!-- guide scripts -->{usd}<script src="{up}lang.js"></script><script src="{kit}learn.js"></script><!-- /guide scripts -->\n' + s[k:]

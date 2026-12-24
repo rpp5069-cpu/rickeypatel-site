@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Job Pipeline: ROAR HPC Variant — Rickey Patel</title>
+<link rel="canonical" href="https://rickeypatel.com/engineering/roar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=cab72170">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png" sizes="180x180">
+<meta name="description" content="How Rickey Patel adapted a cloud job postings pipeline to Penn State’s ROAR supercomputer with DuckDB, SLURM and Streamlit.">
+<meta property="og:title" content="Job Pipeline: ROAR HPC Variant — Rickey Patel">
+<meta property="og:description" content="How Rickey Patel adapted a cloud job postings pipeline to Penn State’s ROAR supercomputer with DuckDB, SLURM and Streamlit.">
+<meta property="og:url" content="https://rickeypatel.com/engineering/roar.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://rickeypatel.com/img/og-preview.png?v=3">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Job Pipeline: ROAR HPC Variant — Rickey Patel">
+<meta name="twitter:description" content="How Rickey Patel adapted a cloud job postings pipeline to Penn State’s ROAR supercomputer with DuckDB, SLURM and Streamlit.">
+<meta name="twitter:image" content="https://rickeypatel.com/img/og-preview.png?v=3">
+<script>!function(){try{var t=localStorage.getItem('rp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}}()</script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav>
+<div id="google_translate_element" style="display:none"></div>
+<div class="nav-inner">
+  <a class="nav-brand" href="../index.html"><img src="../nav-avatar.jpg" class="nav-avatar" alt="" width="32" height="32" loading="lazy"><span class="nav-name notranslate" translate="no">Rickey Patel</span></a>
+  <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu" onclick="toggleNav()">
+    <svg class="hamburger-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg><svg class="close-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <div class="nav-collapsible" id="nav-menu">
+    <ul class="nav-links">
+      <li class="phone-menu-only"><a href="../index.html">Home</a></li>
+      <li><a href="../research.html" >Research</a></li>
+      <li><a href="../pipelines.html" class="current">Engineering</a></li>
+      <li><a href="../projects/">Demos</a></li>
+      <li><a href="../talks.html">Presentations</a></li>
+      <li><a href="../teaching.html" >Teaching</a></li>
+      <li><a href="../contact.html"  >Contact</a></li>
+      <li class="phone-menu-only"><a href="../notes/">Notes</a></li>
+    </ul>
+  </div>
+  <div class="nav-controls">
+    <div class="lang-picker-wrap" id="lang-picker-wrap">
+      <button class="lang-globe-btn" id="lang-globe-btn" aria-label="Change language" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLangPicker()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </button>
+    </div>
+    <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+      <svg id="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg id="icon-sun"  width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+  </div>
+</div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <span class="eyebrow"><a href="../pipelines.html">Engineering</a></span>
+  <h1>Job Pipeline: ROAR High-Performance Computing (HPC) Variant</h1>
+  <p class="writeup-status">PSU ROAR HPC · SLURM</p>
+  <p>The job postings pipeline, rebuilt to run on Penn State’s ROAR supercomputer without any managed cloud services.</p>
+</section>
+
+<section class="writeup-page" aria-label="Write-up">
+  <div class="key-block">
+    <h2>Status</h2>
+    <dl class="key-results"><div><dt>Status</dt><dd>Google Cloud Platform (GCP) pipeline adapted to run on Penn State’s ROAR cluster</dd></div><div><dt>Cloud services needed</dt><dd>None. Each one is replaced with a local tool</dd></div><div><dt>Sample dashboard</dt><dd>Uses 400 synthetic records, not real results</dd></div></dl>
+    <p class="key-note">This write-up covers the design. Production figures on this site come from the GCP version.</p>
+    <div class="eng-links"><button type="button" class="btn btn-outline" data-tab="roar" onclick="rpOpenDemo(this)">Sample dashboard (synthetic data)</button></div>
+  </div>
+  <div class="project-card writeup-body">
+  <!-- ROAR HPC variant blueprint — decorative, aria-hidden; packets loop every 5.6 s, still for prefers-reduced-motion -->
+  <svg class="card-motif" aria-hidden="true" focusable="false" viewBox="0 44 620 326" xmlns="http://www.w3.org/2000/svg">
+  <path class="bp-grid-minor" d="M0 0V400M20 0V400M40 0V400M60 0V400M80 0V400M100 0V400M120 0V400M140 0V400M160 0V400M180 0V400M200 0V400M220 0V400M240 0V400M260 0V400M280 0V400M300 0V400M320 0V400M340 0V400M360 0V400M380 0V400M400 0V400M420 0V400M440 0V400M460 0V400M480 0V400M500 0V400M520 0V400M540 0V400M560 0V400M580 0V400M600 0V400M620 0V400M0 0H620M0 20H620M0 40H620M0 60H620M0 80H620M0 100H620M0 120H620M0 140H620M0 160H620M0 180H620M0 200H620M0 220H620M0 240H620M0 260H620M0 280H620M0 300H620M0 320H620M0 340H620M0 360H620M0 380H620M0 400H620"/>
+  <path class="bp-grid-major" d="M0 0V400M100 0V400M200 0V400M300 0V400M400 0V400M500 0V400M600 0V400M0 0H620M0 100H620M0 200H620M0 300H620M0 400H620"/>
+  <path id="bpS0" class="bp-line" d="M100 200H110V200H115"/>
+  <path class="bp-arrow" d="M114 196.5L120 200L114 203.5Z"/>
+  <path id="bpS1" class="bp-line" d="M200 200H208V145H211"/>
+  <path class="bp-arrow" d="M210 141.5L216 145L210 148.5Z"/>
+  <path id="bpS2" class="bp-line" d="M200 200H299V200H416"/>
+  <path class="bp-arrow" d="M415 196.5L421 200L415 203.5Z"/>
+  <path id="bpS3" class="bp-line" d="M304 145H312V145H316"/>
+  <path class="bp-arrow" d="M315 141.5L321 145L315 148.5Z"/>
+  <path id="bpS4" class="bp-line" d="M401 145H411V200H416"/>
+  <path class="bp-arrow" d="M415 196.5L421 200L415 203.5Z"/>
+  <path id="bpS5" class="bp-line" d="M501 200H508V145H510"/>
+  <path class="bp-arrow" d="M509 141.5L515 145L509 148.5Z"/>
+  <path id="bpS6" class="bp-line" d="M501 200H511V255H516"/>
+  <path class="bp-arrow" d="M515 251.5L521 255L515 258.5Z"/>
+  <circle class="bp-packet" r="3.6" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.0;0.16;1"><mpath href="#bpS0"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0;0.020;0.140;0.16;1"/></circle>
+  <circle class="bp-packet" r="3.6" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.16;0.32;1"><mpath href="#bpS1"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.16;0.180;0.300;0.32;1"/></circle>
+  <circle class="bp-packet" r="3.6" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.16;0.32;1"><mpath href="#bpS2"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.16;0.180;0.300;0.32;1"/></circle>
+  <circle class="bp-packet" r="3.6" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.32;0.48;1"><mpath href="#bpS3"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.32;0.340;0.460;0.48;1"/></circle>
+  <circle class="bp-packet" r="3.6" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.48;0.64;1"><mpath href="#bpS4"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.48;0.500;0.620;0.64;1"/></circle>
+  <circle class="bp-packet" r="3.6" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.64;0.8;1"><mpath href="#bpS5"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.64;0.660;0.780;0.8;1"/></circle>
+  <circle class="bp-packet bp-packet-acc" r="3.6" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.64;0.8;1"><mpath href="#bpS6"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.64;0.660;0.780;0.8;1"/></circle>
+  <circle class="bp-node" cx="208" cy="145" r="2.5"/>
+  <circle class="bp-node" cx="208" cy="200" r="2.5"/>
+  <circle class="bp-node" cx="411" cy="145" r="2.5"/>
+  <circle class="bp-node" cx="411" cy="200" r="2.5"/>
+  <circle class="bp-node" cx="508" cy="145" r="2.5"/>
+  <circle class="bp-node" cx="508" cy="200" r="2.5"/>
+  <circle class="bp-node" cx="511" cy="200" r="2.5"/>
+  <circle class="bp-node" cx="511" cy="255" r="2.5"/>
+  <rect class="bp-box" x="20" y="185" width="80" height="30" rx="4"></rect>
+  <text class="bp-text" x="60.0" y="203.5" text-anchor="middle">DATA/RAW</text>
+  <rect class="bp-box" x="120" y="185" width="80" height="30" rx="4"></rect>
+  <text class="bp-text" x="160.2" y="203.5" text-anchor="middle">INGEST</text>
+  <rect class="bp-box" x="216" y="130" width="88" height="30" rx="4"></rect>
+  <text class="bp-text" x="260.4" y="148.5" text-anchor="middle">POSIX QUEUE</text>
+  <rect class="bp-box" x="321" y="130" width="80" height="30" rx="4"></rect>
+  <text class="bp-text" x="360.6" y="148.5" text-anchor="middle">WATCHER</text>
+  <rect class="bp-box" x="421" y="185" width="80" height="30" rx="4"></rect>
+  <text class="bp-text" x="460.8" y="203.5" text-anchor="middle">DUCKDB</text>
+  <rect class="bp-box" x="515" y="130" width="92" height="30" rx="4"></rect>
+  <text class="bp-text" x="561.0" y="148.5" text-anchor="middle" textLength="82" lengthAdjust="spacingAndGlyphs">RANDOMFOREST</text>
+  <rect class="bp-box bp-accent" x="521" y="240" width="80" height="30" rx="4"><animate attributeName="stroke-opacity" dur="5.6s" repeatCount="indefinite" values=".75;.75;1;.75" keyTimes="0;0.8;0.86;1"/><animate attributeName="fill-opacity" dur="5.6s" repeatCount="indefinite" values=".6;.6;1;.6" keyTimes="0;0.8;0.86;1"/></rect>
+  <text class="bp-text bp-accent-text" x="561.0" y="258.5" text-anchor="middle">STREAMLIT</text>
+  <path class="bp-dash" d="M60 124V183"/>
+  <text class="bp-text bp-small" x="60" y="118" text-anchor="middle">SCP · GLOBUS</text>
+  <path class="bp-dash" d="M361 106V128"/>
+  <text class="bp-text bp-small" x="361" y="100" text-anchor="middle">STREAM ENRICH</text>
+  <text class="bp-text bp-small" x="310" y="216" text-anchor="middle">DIRECT WRITE · BATCH ENRICH</text>
+  <text class="bp-text bp-small" x="20" y="70">FIG. 4 — JOB PIPELINE, ROAR HPC VARIANT</text>
+  <path class="bp-dim" d="M20 330H601M20 324V336M601 324V336"/>
+  <text class="bp-text bp-small" x="310" y="352" text-anchor="middle">EVERY STAGE RUNS AS A SLURM SBATCH JOB · NO MANAGED CLOUD</text>
+  </svg>
+<svg class="flow-phone" aria-hidden="true" focusable="false" viewBox="0 0 320 572" xmlns="http://www.w3.org/2000/svg">
+<text class="fp-note" x="160" y="24" text-anchor="middle">FIG. 4 — JOB PIPELINE,</text>
+<text class="fp-note" x="160" y="42" text-anchor="middle">ROAR HPC VARIANT</text>
+<path id="fpS0" class="fp-line" d="M160 114V141"/><path class="fp-arrow" d="M155 140L160 148L165 140Z"/>
+<path id="fpS1" class="fp-line" d="M160 186V203.5H84V225"/><path class="fp-arrow" d="M79 224L84 232L89 224Z"/>
+<path id="fpS2" class="fp-line" d="M84 270V297"/><path class="fp-arrow" d="M79 296L84 304L89 296Z"/>
+<path id="fpS3" class="fp-line" d="M84 342V359.5H160V381"/><path class="fp-arrow" d="M155 380L160 388L165 380Z"/>
+<path id="fpS4" class="fp-line" d="M228 186V381"/><path class="fp-arrow" d="M223 380L228 388L233 380Z"/>
+<path id="fpS5" class="fp-line" d="M160 426V443.5H84V465"/><path class="fp-arrow" d="M79 464L84 472L89 464Z"/>
+<path id="fpS6" class="fp-line" d="M160 426V443.5H236V465"/><path class="fp-arrow" d="M231 464L236 472L241 464Z"/>
+<rect class="fp-box" x="75" y="76" width="170" height="38" rx="4"/>
+<text class="fp-text" x="160" y="100" text-anchor="middle">DATA/RAW</text>
+<rect class="fp-box" x="75" y="148" width="170" height="38" rx="4"/>
+<text class="fp-text" x="160" y="172" text-anchor="middle">INGEST</text>
+<rect class="fp-box" x="15" y="232" width="138" height="38" rx="4"/>
+<text class="fp-text" x="84" y="256" text-anchor="middle">POSIX QUEUE</text>
+<rect class="fp-box" x="15" y="304" width="138" height="38" rx="4"/>
+<text class="fp-text" x="84" y="328" text-anchor="middle">WATCHER</text>
+<rect class="fp-box" x="65" y="388" width="190" height="38" rx="4"/>
+<text class="fp-text" x="160" y="412" text-anchor="middle">DUCKDB</text>
+<rect class="fp-box" x="15" y="472" width="138" height="38" rx="4"/>
+<text class="fp-text" x="84" y="496" text-anchor="middle">RANDOMFOREST</text>
+<rect class="fp-box fp-accent" x="167" y="472" width="138" height="38" rx="4"/>
+<text class="fp-text fp-accent-text" x="236" y="496" text-anchor="middle">STREAMLIT</text>
+<circle class="fp-dot" r="5.5" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0;0.18;1"><mpath href="#fpS0"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0;0.012;0.168;0.18;1"/></circle>
+<circle class="fp-dot" r="5.5" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.18;0.36;1"><mpath href="#fpS1"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.18;0.192;0.348;0.36;1"/></circle>
+<circle class="fp-dot" r="5.5" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.36;0.54;1"><mpath href="#fpS2"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.36;0.372;0.528;0.54;1"/></circle>
+<circle class="fp-dot" r="5.5" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.54;0.72;1"><mpath href="#fpS3"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.54;0.552;0.708;0.72;1"/></circle>
+<circle class="fp-dot" r="5.5" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.36;0.54;1"><mpath href="#fpS4"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.36;0.372;0.528;0.54;1"/></circle>
+<circle class="fp-dot" r="5.5" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.72;0.9;1"><mpath href="#fpS5"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.72;0.732;0.888;0.9;1"/></circle>
+<circle class="fp-dot" r="5.5" opacity="0"><animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.72;0.9;1"><mpath href="#fpS6"/></animateMotion><animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.72;0.732;0.888;0.9;1"/></circle>
+<text class="fp-note" x="160" y="66" text-anchor="middle">SCP · GLOBUS</text>
+<text class="fp-note" x="84" y="377" text-anchor="middle">STREAM ENRICH</text>
+<text class="fp-note" x="160" y="540" text-anchor="middle">EVERY STAGE RUNS AS A SLURM</text>
+<text class="fp-note" x="160" y="558" text-anchor="middle">SBATCH JOB · NO MANAGED CLOUD</text>
+<g><rect class="fp-bg" x="186" y="262" width="126" height="44"/><text class="fp-note" x="249" y="280" text-anchor="middle">DIRECT WRITE ·</text><text class="fp-note" x="249" y="298" text-anchor="middle">BATCH ENRICH</text></g></svg>
+          <section class="writeup-part" id="problem">
+      <h2>Problem</h2>
+        <div><p>The <abbr class="notranslate" translate="no" title="Google Cloud Platform">GCP</abbr> pipeline adapted for Penn State's ROAR <abbr class="notranslate" translate="no" title="high-performance computing">HPC</abbr> cluster. Replaces every managed cloud service with a local equivalent: DuckDB for BigQuery, POSIX file queue for Pub/Sub, <abbr class="notranslate" translate="no" title="Simple Linux Utility for Resource Management">SLURM</abbr> sbatch for Cloud Scheduler, scikit-learn RandomForest for Vertex AI AutoML, and a Streamlit dashboard for Cloud Run.</p></div>
+      </section>
+
+      <section class="writeup-part" id="data">
+      <h2>Data</h2>
+        <div><p>Same USAJobs and Jooble sources as the GCP variant; raw CSVs and JSON files are staged to <code>data/raw/</code> then processed into <code>data/db/feature_postings.duckdb</code>. No external API credentials required during HPC runs — data is transferred via SCP or Globus before job submission.</p></div>
+      </section>
+
+      <section class="writeup-part" id="architecture">
+      <h2>Architecture</h2>
+        <div>
+    <p class="methods-label" style="margin:0 0 0.5rem;">GCP → ROAR Service Mapping</p>
+    <div class="compare-table-wrap" tabindex="0" role="region" aria-label="GCP to ROAR service mapping"><table class="compare-table">
+      <thead><tr><th>Concern</th><th>GCP</th><th>ROAR HPC</th></tr></thead>
+      <tbody>
+        <tr><td>Storage / query</td><td>BigQuery</td><td>DuckDB</td></tr>
+        <tr><td>Message queue</td><td>Pub/Sub</td><td>POSIX <code>os.rename()</code></td></tr>
+        <tr><td>Job scheduler</td><td>Cloud Scheduler</td><td>SLURM <code>sbatch</code></td></tr>
+        <tr><td>ML training</td><td>Vertex AI AutoML</td><td>scikit-learn RandomForest</td></tr>
+        <tr><td>Dashboard</td><td>Cloud Run (static HTML)</td><td>Streamlit</td></tr>
+      </tbody>
+    </table></div>
+        </div>
+      </section>
+
+      <figure style="margin:0.5rem 0 1rem;">
+        <img src="../img/dashboard-roar.webp" alt="Demo of the ROAR HPC dashboard using synthetic data — postings by domain, relevance tiers, O*NET skill profile and postings over time" width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:4px;">
+        <figcaption style="font-size:0.8rem;color:var(--fg-muted);margin-top:0.4rem;line-height:1.5;">Demo view with 400 synthetic records. It shows how the dashboard works, not my actual results.</figcaption>
+      </figure>
+
+
+    
+
+
+  
+    <div class="tags" style="margin-top:0.75rem;">
+      <span class="tag notranslate" translate="no">Python</span><span class="tag notranslate" translate="no">DuckDB</span>
+      <span class="tag notranslate" translate="no" title="Simple Linux Utility for Resource Management">SLURM</span><span class="tag notranslate" translate="no">Streamlit</span>
+      <span class="tag notranslate" translate="no">scikit-learn</span>
+    </div>
+  </div>
+  <nav class="writeup-pager" aria-label="More engineering write-ups"><a href="../pipelines.html">← All engineering work</a><a href="../engineering/harvest-ai.html">Next: HARVEST-AI →</a></nav>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-nav">
+    <a href="../index.html">Home</a>
+    <a href="../research.html">Research</a>
+    <a href="../pipelines.html">Engineering</a>
+    <a href="../projects/">Demos</a>
+    <a href="../talks.html">Presentations</a>
+    <a href="../teaching.html">Teaching</a>
+    <a href="../contact.html">Contact</a>
+    <a href="../notes/">Notes</a>
+  </div>
+  <div class="footer-links">
+    <a href="mailto:rpp5069@gmail.com">rpp5069@gmail.com</a>
+    <a href="https://www.linkedin.com/in/rickey-patel" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/rpp5069-cpu" target="_blank" rel="noopener">GitHub</a>
+    <a href="../rickey-patel-cv.pdf" download>CV ↓</a>
+    <a href="https://orcid.org/0009-0009-6120-0659" target="_blank" rel="noopener">ORCID</a>
+  </div>
+  <div class="footer-copy">© 2026 Rickey Patel · Penn State University · Updated December 2026</div>
+</footer>
+
+<!-- Demo modal -->
+<div id="rp-demo-overlay" role="dialog" aria-modal="true" aria-label="Research Dashboard Demo" onclick="if(event.target===this)rpCloseDemo()">
+  <div id="rp-demo-modal">
+    <div id="rp-demo-header">
+      <div class="rp-demo-dots" aria-hidden="true">
+        <span class="dot-close"></span>
+        <span class="dot-min"></span>
+        <span class="dot-max"></span>
+      </div>
+      <span id="rp-demo-label">D.ENG. RESEARCH DASHBOARD</span>
+      <button id="rp-demo-close" onclick="rpCloseDemo()" aria-label="Close demo">&#x2715;</button>
+    </div>
+    <iframe id="rp-demo-frame" title="D.Eng. Research Dashboard" allow="fullscreen" loading="lazy" src=""></iframe>
+  </div>
+</div>
+
+<script src="../projects/kit/usd.js?v=1d66eb7a"></script><script src="../lang.js?v=00329435"></script>
+<script src="../site.js?v=288ecd3f"></script>
+</body>
+</html>

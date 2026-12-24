@@ -162,15 +162,24 @@ footer{font-size:12px;color:var(--muted);display:flex;justify-content:space-betw
 @media (min-width:1101px) and (min-height:640px){.app{height:100vh;min-height:0}.main{min-height:0}.mapcard{min-height:0}.mapwrap{min-height:0}.side{max-height:none;min-height:0;height:100%}}
 @media (max-width:1100px){.main{grid-template-columns:minmax(0,1fr)}.side{max-height:none}.mapwrap{height:62vh}}
 @media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.search input{width:100%}.search{flex:1 1 100%}.tour{grid-template-columns:minmax(0,1fr)}.tour .nav{align-items:flex-start}.mapwrap{min-height:260px}.cmp{grid-template-columns:96px minmax(0,1fr) 84px}.corr{grid-template-columns:118px minmax(0,1fr) 40px}}
+.sitelinks{display:flex;flex-wrap:wrap;gap:0 18px;margin:2px 0 0}.sitelinks a{display:inline-flex;align-items:center;min-height:28px;color:var(--navy-ink);font-size:13.5px;font-weight:600;text-underline-offset:3px}
+.lead{margin:4px 0 0;font-size:16px;color:var(--ink)}.opts{display:contents}.eyebrow,.tour .k,.kbd{font-size:12px}
+:is(a,button,select,summary):focus-visible{outline:3px solid var(--navy);outline-offset:2px;border-radius:8px}#vtDialog :is(a,button,select):focus-visible{outline-color:#f2c14e}
+.more[hidden]{display:none}.more{padding:12px 14px;display:grid;gap:10px}.more>.btn{justify-content:space-between;width:100%;min-height:44px}#optBtn::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px auto}#optBtn[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:-4px}
+.more .now{font-weight:500;color:var(--muted);white-space:normal;text-align:left}#optPanel{display:grid;gap:10px}#optPanel[hidden]{display:none}#optPanel .opts{display:grid;gap:10px}#optPanel .seg{display:flex}#optPanel .seg button{flex:1;min-height:44px}#optPanel .defs>div{position:static;width:auto;margin-top:8px;box-shadow:none}#optPanel .defs summary{min-height:44px}
+.more-acts{display:flex;flex-wrap:wrap;gap:8px}.more-acts .btn{min-height:44px;flex:1 1 auto;justify-content:center}.more-acts .howto{margin:0;flex:1 1 100%}.more-acts .kbd{display:none}
+@media (min-width:641px){.lead{display:none}}
+@media (max-width:640px){.sitelinks a{min-height:44px}.eyebrow{display:none}header{gap:8px}.brand{flex-basis:100%}.lead{font-size:15px}.tools{width:100%}.search input{min-height:44px}.app{padding-top:4px;gap:10px}.mapcard #metric{display:flex;flex-wrap:wrap;margin-top:8px}.mapcard #metric button{flex:1 1 45%;min-height:44px}.legend .ramp{width:110px}.mapwrap{flex:none;height:auto;min-height:0}#map{height:auto;aspect-ratio:975/610}}
 </style>
 
 <div class="app" id="app">
 <header>
   <div class="brand">
     <div class="eyebrow">HARVEST-AI · WiDS Philadelphia 2026</div>
-    <a class="back" href="research.html#harvest-ai">← About this research</a>
+    <nav class="sitelinks" aria-label="Site"><a href="index.html">Home</a><a href="research.html#harvest-ai">About this research</a><a href="contact.html">Contact</a></nav>
     <h1>Diagnostic Deserts in America</h1>
-    <div class="sub">Census tracts in the top quartile of chronic-disease burden <b>and</b> inside a <span id="defsub">non-metro county with an active primary-care shortage (HPSA)</span>.<br><span id="relnote"></span></div>
+    <p class="lead">Places where heavy chronic disease meets a shortage of primary care.</p>
+    <div class="sub" id="fullsub">Census tracts in the top quartile of chronic-disease burden <b>and</b> inside a <span id="defsub">non-metro county with an active primary-care shortage (HPSA)</span>.<br><span id="relnote"></span></div>
     <div class="howto">
       <button class="btn" id="watchBtn" type="button">▶ Watch the video tour</button>
       <button class="btn" id="listenBtn" type="button" aria-pressed="false" hidden>▶ Listen: how to use this page</button>
@@ -183,9 +192,9 @@ footer{font-size:12px;color:var(--muted);display:flex;justify-content:space-betw
       <input id="q" type="search" placeholder="Find a state or county…" autocomplete="off" aria-label="Search states and counties">
       <div class="results" id="results" hidden></div>
     </div>
-    <div class="seg" id="def" role="group" aria-label="Desert definition"><button data-d="D1" title="Non-metro and rural shortage counties only">D1 rural</button><button data-d="D0" title="All non-metro shortage counties">D0 (poster)</button></div>
+    <div class="opts" id="opts"><div class="seg" id="def" role="group" aria-label="Desert definition"><button data-d="D1" title="Non-metro and rural shortage counties only">D1 rural</button><button data-d="D0" title="All non-metro shortage counties">D0 (poster)</button></div>
     <div class="seg" id="rel" role="group" aria-label="CDC PLACES release"><button data-r="2025">2025 release</button><button data-r="2024">2024 release</button></div>
-    <details class="defs"><summary class="btn">What do these mean?</summary><div><p><b>D1 rural</b> counts a tract only if HRSA codes its shortage county as both non-metro and rural. It is the stricter definition.</p><p><b>D0 (poster)</b> counts any non-metro shortage county, as on the WiDS poster, so it finds more: 4,167 tracts instead of 2,628 in the 2025 release.</p><p><b>2025 and 2024 release</b> are CDC PLACES data built on 2023 and 2022 survey answers. Hatched states have no tract data in the release you picked.</p></div></details>
+    <details class="defs"><summary class="btn">What do these mean?</summary><div><p><b>D1 rural</b> counts a tract only if HRSA codes its shortage county as both non-metro and rural. It is the stricter definition.</p><p><b>D0 (poster)</b> counts any non-metro shortage county, as on the WiDS poster, so it finds more: 4,167 tracts instead of 2,628 in the 2025 release.</p><p><b>2025 and 2024 release</b> are CDC PLACES data built on 2023 and 2022 survey answers. Hatched states have no tract data in the release you picked.</p></div></details></div>
     <button class="btn primary" id="tourBtn">▶ Guided tour <span class="kbd">T</span></button>
     <button class="btn" id="resetBtn">Reset <span class="kbd">Esc</span></button>
     <button class="btn" id="fsBtn" title="Full screen (F)">⛶</button>
@@ -225,6 +234,12 @@ footer{font-size:12px;color:var(--muted);display:flex;justify-content:space-betw
     <div class="legend" id="legend"></div>
     <div class="tour" id="tour" hidden></div>
   </div>
+  <!-- Phones only: a script moves the secondary controls and the key numbers here, under the map -->
+  <section class="card more" id="more" aria-label="Map options and tours" hidden>
+    <button class="btn" id="optBtn" type="button" aria-expanded="false" aria-controls="optPanel"><span>Options</span> <span class="now" id="optNow"></span></button>
+    <div id="optPanel" hidden></div>
+    <div class="more-acts" id="moreActs"></div>
+  </section>
   <aside class="card side" id="side" aria-live="polite"></aside>
 </main>
 
@@ -585,7 +600,7 @@ const HOWTO=[
   ['Use the search box to find a state or county.','.search'],
   ['The two switches pick the desert definition, D1 or D0, and the CDC PLACES release, 2025 or 2024.','#def,#rel'],
   ['The four boxes count desert tracts, counties and states for the view you have picked.','.kpis'],
-  ['The buttons above the map change the shading: desert tracts, share of the state\'s tracts, average burden, or telehealth gap.','#metric'],
+  ['The buttons beside the map change the shading: desert tracts, share of the state\'s tracts, average burden, or telehealth gap.','#metric'],
   ['Hover over a state or county for its numbers, and click a state to zoom in.','#mapwrap'],
   ['The side panel then shows the state\'s counties, telehealth readiness and health profile.','#side'],
   ['Press Guided tour, or the T key, to step through the main findings. Reset, or the Escape key, returns to the national view.','#tourBtn,#resetBtn'],
@@ -600,7 +615,7 @@ function fillVoiceSel(){
   voiceSel.innerHTML=vs.map(v=>`<option value="${v.name.replace(/"/g,'&quot;')}"${v===sel?' selected':''}>${voiceLabel(v)}</option>`).join('');
   voiceWrap.hidden=false;
 }
-function markSpk(sel){ document.querySelectorAll('.spk').forEach(e=>e.classList.remove('spk')); if(sel) document.querySelectorAll(sel).forEach(e=>e.classList.add('spk')); }
+function markSpk(sel){ if(sel && sel.includes('#def') && !more.hidden) setOptions(true); document.querySelectorAll('.spk').forEach(e=>e.classList.remove('spk')); if(sel) document.querySelectorAll(sel).forEach(e=>e.classList.add('spk')); }
 function stopListen(){ listening=false; if(hasSynth) speechSynthesis.cancel(); markSpk(null); listenBtn.setAttribute('aria-pressed','false'); listenBtn.textContent=LISTEN_LABEL; }
 function startListen(){
   endTour(); cancelAll(); listening=true;
@@ -701,8 +716,30 @@ window.addEventListener('keydown',e=>{
 });
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{paintStates(); if(selected) drawCounties(selected);});
 
+/* ---------- Phones: title, search and map first; everything secondary goes under the map ---------- */
+const phone=matchMedia('(max-width:640px)'), more=$('#more'), optBtn=$('#optBtn'), optPanel=$('#optPanel'), acts=$('#moreActs');
+/* each part, and where it goes on a phone; its desktop place is remembered so turning or resizing puts it back */
+const MOVES=[['#fullsub',optPanel],['#opts',optPanel],['.howto',acts],['#tourBtn',acts],['#resetBtn',acts],['#fsBtn',acts],['.kpis',null],['#metric',null]]
+  .map(([sel,to])=>{ const el=$(sel), mark=document.createComment(sel); el.before(mark); return {sel,el,mark,to}; });
+function setOptions(yes){ optPanel.hidden=!yes; optBtn.setAttribute('aria-expanded',String(yes)); try{ sessionStorage.setItem('dd-options',yes?'open':'closed'); }catch(e){} }
+function arrange(){
+  const on=phone.matches, had=document.activeElement;
+  MOVES.forEach(m=>{
+    if(!on) m.mark.after(m.el);
+    else if(m.to) m.to.append(m.el);
+    else if(m.sel==='.kpis') more.after(m.el);
+    else $('#legend').after(m.el);
+  });
+  more.hidden=!on;
+  if(had && had!==document.activeElement && had.isConnected && had.focus) had.focus({preventScroll:true});
+}
+$('#optNow').textContent=(DEF==='D1'?'D1 rural':'D0 (poster)')+', '+REL+' release';
+optBtn.onclick=()=>{ userAct(); setOptions(optPanel.hidden); };
+arrange(); phone.addEventListener('change',arrange);
+{ let was=null; try{ was=sessionStorage.getItem('dd-options'); }catch(e){} if(was==='open') setOptions(true); }
+
 paintStates(); overview(); userAct();
 })();
 </script>
 
-</body></html>
+</body></html>

@@ -1,9 +1,11 @@
 // ── Demo modal ────────────────────────────────────────────────────────────
 (function () {
+  // The site's root, read from this script's own address, so pages in folders find the demo too
+  var ROOT = ((document.currentScript && document.currentScript.src) || '').replace(/site\.js.*$/, '');
   var LABELS = {
     gcp:  'JOB POSTINGS PIPELINE  ·  GCP / DATAFLOW / BIGQUERY',
     rjld: 'RELIGIOUS JOB LISTINGS  ·  ROBERTA / VERTEX AI',
-    roar: 'HEALTHCARE AI CAPSTONE  ·  ROAR HPC / DUCKDB'
+    roar: 'JOB PIPELINE  ·  ROAR HPC / DUCKDB'
   };
   window.rpOpenDemo = function (btn) {
     var tab   = btn.dataset.tab;
@@ -11,7 +13,7 @@
     var overlay = document.getElementById('rp-demo-overlay');
     if (!overlay) return;
     document.getElementById('rp-demo-label').textContent = 'D.ENG. RESEARCH DASHBOARD  ·  ' + label;
-    document.getElementById('rp-demo-frame').src = 'research-demo.html#' + tab;
+    document.getElementById('rp-demo-frame').src = ROOT + 'research-demo.html#' + tab;
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
   };

@@ -13,10 +13,15 @@
   function open(yes) {
     body.hidden = !yes; fold.setAttribute('aria-expanded', String(yes));
     fold.children[0].hidden = !yes; fold.children[1].hidden = yes;
+    box.classList.toggle('is-folded', !yes);
   }
-  [].forEach.call(picks, function (p) { p.addEventListener('change', function () { show(p.value); keep('rp-guide', p.value); open(true); keep('rp-guide-open', 'yes'); }); });
-  fold.addEventListener('click', function () { var yes = body.hidden; open(yes); keep('rp-guide-open', yes ? 'yes' : 'no'); });
+  // A page can ask for its guide to start folded on phones (data-phone="folded"). It keeps its own memory,
+  // so opening the guide on another project doesn't push this app off the first screen.
+  var folds = box.dataset.phone === 'folded' && matchMedia('(max-width: 820px)').matches;
+  var KEY = 'rp-guide-open' + (folds ? ':' + location.pathname : '');
+  [].forEach.call(picks, function (p) { p.addEventListener('change', function () { show(p.value); keep('rp-guide', p.value); open(true); keep(KEY, 'yes'); }); });
+  fold.addEventListener('click', function () { var yes = body.hidden; open(yes); keep(KEY, yes ? 'yes' : 'no'); });
   var was = read('rp-guide');
   show(box.querySelector('[data-mode="' + (was || '').replace(/\W/g, '') + '"]') ? was : 'beginner');
-  open(read('rp-guide-open') !== 'no');
+  open(folds ? read(KEY) === 'yes' : read(KEY) !== 'no');
 })();
