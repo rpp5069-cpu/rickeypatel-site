@@ -26,4 +26,8 @@
 .lang-bridge{position:fixed;inset:0 auto auto 0;z-index:-1;display:grid;opacity:0;pointer-events:none;user-select:none}.lang-bridge p{grid-area:1/1;max-width:60vw;white-space:nowrap}
 [dir=rtl] svg,[dir=rtl] pre,[dir=rtl] code{direction:ltr;unicode-bidi:isolate}[dir=rtl] th,[dir=rtl] td{text-align:start}[dir=rtl] .shell .i{transform:scaleX(-1)}
 font{line-height:inherit}.goog-text-highlight{background:none!important;box-shadow:none!important}
+/* Link back to the main site, first in the project bar. On phones only the house shows. */
+.shell .shell-home{gap:6px}
+@media(max-width:640px){.shell .shell-home{min-width:44px;justify-content:center}.shell .shell-home span{display:none}}
+@media(max-width:400px){.shell{gap:var(--s2);padding:0 var(--s3)}}
 /* End of the guide layer */

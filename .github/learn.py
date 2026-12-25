@@ -9,6 +9,14 @@ from pathlib import Path
 from learn_content import C
 
 GLOBE = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.300 15.300 0 0 1 0 20 15.300 15.300 0 0 1 0-20"/></svg>'
+HOUSE = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>'
+
+
+def home(up):
+    """A link back to the main site, first in the bar. On phones only the house shows (learn.css)."""
+    return f'<!-- home:start --><a class="shell-home" href="{up}index.html" aria-label="Home">{HOUSE}<span>Home</span></a><!-- home:end -->'
+
+
 PICKER = ('<!-- lang:start --><div class="lang-picker-wrap" id="lang-picker-wrap"><button type="button" class="lang-globe-btn" id="lang-globe-btn" '
           'aria-label="Change language" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLangPicker()">' + GLOBE + '</button></div><!-- lang:end -->')
 
@@ -16,8 +24,9 @@ PICKER = ('<!-- lang:start --><div class="lang-picker-wrap" id="lang-picker-wrap
 USD = {"community-rides/", "auto-retail-dashboard.html", "restaurant-database.html", "my-shuttle/",
        "subscription-churn.html"}
 
-# Pages whose guide starts folded on phones, so the app itself is on the first screen. Every other page is unchanged.
-FOLD_ON_PHONES = {"order-kiosk/"}
+# Pages whose guide starts folded on phones, so the app itself is on the first screen. All of them, since a long guide
+# pushed every app below the first screen on a phone.
+FOLD_ON_PHONES = set(C)
 
 
 def items(xs, tag="ul"):
@@ -47,13 +56,14 @@ for name, g in C.items():
     up = "../../" if name.endswith("/") else "../"
     kit = "../kit/" if name.endswith("/") else "./kit/"
     s = page.read_text(encoding="utf-8")
-    s = re.sub(r"<!-- (lang|learn):start -->.*?<!-- \1:end -->\n?", "", s, flags=re.S)
+    s = re.sub(r"<!-- (lang|learn|home):start -->.*?<!-- \1:end -->\n?", "", s, flags=re.S)
     s = re.sub(r"<!-- guide scripts -->.*?<!-- /guide scripts -->\n?", "", s, flags=re.S)
     s = re.sub(r'<link rel="stylesheet" href="[./]*kit/learn\.css[^"]*">', "", s)
     s = s.replace(" data-lang-charts", "")
     s, n1 = re.subn(r"<html\b", "<html data-lang-charts", s, count=1)
     s, n2 = re.subn(r"</head>", f'<link rel="stylesheet" href="{kit}learn.css"></head>', s, count=1)
     s, n3 = re.subn(r'(<nav class="shell".*?)</nav>', lambda m: m.group(1) + PICKER + "</nav>", s, count=1, flags=re.S)
+    s, n5 = re.subn(r'(<nav class="shell"[^>]*>)', lambda m: m.group(1) + home(up), s, count=1)
     # after the app's own header, or right before the app where it draws its header itself (the kiosk)
     s, n4 = re.subn(r"</header>\n?", lambda m: "</header>\n" + guide(g, name in FOLD_ON_PHONES), s, count=1)
     if not n4:
@@ -61,6 +71,6 @@ for name, g in C.items():
     usd = f'<script src="{kit}usd.js"></script>' if name in USD else ""
     k = s.rindex("</body>")
     s = s[:k] + f'<!-- guide scripts -->{usd}<script src="{up}lang.js"></script><script src="{kit}learn.js"></script><!-- /guide scripts -->\n' + s[k:]
-    assert n1 == n2 == n3 == n4 == 1, (name, n1, n2, n3, n4)
+    assert n1 == n2 == n3 == n4 == n5 == 1, (name, n1, n2, n3, n4, n5)
     page.write_text(s, encoding="utf-8")
 print(len(C), "project pages updated")
