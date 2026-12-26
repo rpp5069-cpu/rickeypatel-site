@@ -552,7 +552,7 @@ function sortedEnVoices(){return(hasSynth?speechSynthesis.getVoices():[]).filter
 function autoVoice(vs){return vs[0]||null;}
 function chosenVoice(vs){if(!vs.length)return null;let saved=null;try{saved=localStorage.getItem('tourVoice');}catch(e){}if(saved){const f=vs.find(v=>v.name===saved);if(f)return f;}return autoVoice(vs);}
 function voicePickerHTML(){const vs=sortedEnVoices();if(!vs.length)return'';const best=autoVoice(vs),sel=chosenVoice(vs);const opts=vs.map(v=>`<option value="${v.name.replace(/"/g,'&quot;')}"${v===sel?' selected':''}>${v.name}${v===best?' (recommended)':''}</option>`).join('');return`<label for="tVoice" style="font-size:.82em;align-self:center;white-space:nowrap">Voice</label><select id="tVoice" class="btn" style="max-width:160px;font-size:.82em;padding:3px 5px">${opts}</select>`;}
-if(hasSynth)speechSynthesis.addEventListener('voiceschanged',()=>sortedEnVoices());
+if(hasSynth&&speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',()=>sortedEnVoices());
 const PRONUN=[
   [/\bHPSA\b/g,'H P S A'],
   [/\bBRFSS\b/g,'B R F S S'],
@@ -633,7 +633,7 @@ function startListen(){
   })();
 }
 if(hasSynth){
-  fillVoiceSel(); speechSynthesis.addEventListener('voiceschanged',fillVoiceSel);
+  fillVoiceSel(); if(speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged',fillVoiceSel); else speechSynthesis.onvoiceschanged=fillVoiceSel;
   listenBtn.hidden=false;
   listenBtn.onclick=()=>{ userAct(); listening? stopListen() : startListen(); };
   voiceSel.onchange=()=>{ try{localStorage.setItem('tourVoice',voiceSel.value);}catch(e){}
