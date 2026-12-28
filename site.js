@@ -5,14 +5,14 @@
   var LABELS = {
     gcp:  'JOB POSTINGS PIPELINE  ·  GCP / DATAFLOW / BIGQUERY',
     rjld: 'RELIGIOUS JOB LISTINGS  ·  ROBERTA / VERTEX AI',
-    roar: 'JOB PIPELINE  ·  ROAR HPC / DUCKDB'
+    roar: 'ROAR HPC SAMPLE DASHBOARD  ·  SYNTHETIC DATA'
   };
   window.rpOpenDemo = function (btn) {
     var tab   = btn.dataset.tab;
-    var label = LABELS[tab] || 'RESEARCH DASHBOARD';
+    var label = LABELS[tab] || 'SAMPLE DASHBOARD';
     var overlay = document.getElementById('rp-demo-overlay');
     if (!overlay) return;
-    document.getElementById('rp-demo-label').textContent = 'D.ENG. RESEARCH DASHBOARD  ·  ' + label;
+    document.getElementById('rp-demo-label').textContent = label;
     document.getElementById('rp-demo-frame').src = ROOT + 'research-demo.html#' + tab;
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
