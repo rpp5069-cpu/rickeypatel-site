@@ -19,11 +19,11 @@
     -->
 
     <item>
-      <title>Migrating a Colab Prototype to a Production GCP Pipeline</title>
+      <title>Moving a Colab Prototype to GCP: Notes on an Earlier Design</title>
       <link>https://rickeypatel.com/notes/migrating-colab-to-gcp.html</link>
       <guid isPermaLink="true">https://rickeypatel.com/notes/migrating-colab-to-gcp.html</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Notes on the gap between a working Colab notebook and a deployed GCP pipeline — what actually breaks and how to close it.</description>
+      <description>Notes on an earlier GCP design for the job postings pipeline: the gap between a working Colab notebook and a deployed system, and what breaks in between.</description>
     </item>
 
   </channel>
