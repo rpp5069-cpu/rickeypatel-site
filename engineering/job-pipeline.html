@@ -64,7 +64,7 @@
 <section class="page-hero">
   <span class="eyebrow"><a href="../pipelines.html">Engineering</a></span>
   <h1>Job Postings Intelligence Pipeline</h1>
-  <p class="writeup-status"><span class="status-dot" role="img" aria-label="In production"></span>GCP Pipeline · In Production</p>
+  <p class="writeup-status"><span class="status-dot" role="img" aria-label="Collecting weekly"></span>System: collecting weekly with GitHub Actions</p>
   <p>A cloud pipeline that collects job postings every week, removes duplicates and matches each role to the skills employers ask for in computer science, business, data analytics and AI.</p>
 </section>
 
@@ -169,7 +169,7 @@
 </svg>
           <section class="writeup-part" id="problem">
       <h2>Problem</h2>
-        <div><p>A fully <abbr class="notranslate" translate="no" title="Google Cloud Platform">GCP</abbr>-native pipeline collecting job postings across CS, MBA, Data Analytics, and AI domains from <span class="notranslate" translate="no">USAJobs</span> and Jooble, scoring relevance, and mapping every role to <abbr class="notranslate" translate="no" title="Occupational Information Network">O*NET</abbr> 24.2 competency frameworks. Migrated from a <span class="notranslate" translate="no">Google Colab</span> prototype to <span class="notranslate" translate="no">Cloud Run</span>, <span class="notranslate" translate="no">BigQuery</span>, <span class="notranslate" translate="no">Dataflow</span>, and <span class="notranslate" translate="no">Vertex AI</span>, with a weekly <span class="notranslate" translate="no">GitHub Actions</span> schedule triggering each collection run and a nine-phase interactive analytics dashboard.</p>
+        <div><p>A weekly pipeline that collects job postings across CS, MBA, Data Analytics, and AI domains from <span class="notranslate" translate="no">USAJobs</span> and Jooble, scores relevance, and maps every role to <abbr class="notranslate" translate="no" title="Occupational Information Network">O*NET</abbr> 24.2 competency frameworks. A <span class="notranslate" translate="no">GitHub Actions</span> workflow runs the collection every Monday, attaches each weekly file to a GitHub release, builds a cumulative dataset, and publishes the interactive dashboards on <span class="notranslate" translate="no">GitHub Pages</span>.</p>
         <p>The public dashboard lets anyone filter the postings, zoom into a city map of where the jobs are, and search listings by company, location or skill. A separate Greater Philadelphia page ranks the highest-paying jobs in computer science, business, data analytics and AI across Philadelphia, Delaware, Montgomery, Chester and Bucks counties, with the skills each job asks for, charts that explain themselves on hover, a narrated guide to each chart, and CSV downloads.</p></div>
       </section>
 
@@ -181,69 +181,13 @@
       <section class="writeup-part" id="architecture">
       <h2>Architecture</h2>
         <div>
-          <!-- TODO(Rp): Confirm Colab prototype stages, then un-hide the Before panel -->
-          <div class="before-after">
-            <div class="before-after-panel" hidden>
-              <div class="before-after-label">Before — Colab Prototype</div>
-              <div class="before-after-body">
-                <!-- TODO(Rp): Fill in the Colab prototype stages once confirmed -->
-                <svg viewBox="0 0 320 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Before: Colab prototype stages" style="min-width:200px;">
-                  <defs><marker id="arr-b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--fg-muted)"/></marker></defs>
-                  <rect x="1"   y="12" width="68" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--border)" stroke-width="1"/>
-                  <rect x="89"  y="12" width="68" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--border)" stroke-width="1"/>
-                  <rect x="177" y="12" width="68" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--border)" stroke-width="1"/>
-                  <rect x="265" y="12" width="52" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--border)" stroke-width="1"/>
-                  <line x1="70"  y1="26" x2="86"  y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-b)"/>
-                  <line x1="158" y1="26" x2="174" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-b)"/>
-                  <line x1="246" y1="26" x2="262" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr-b)"/>
-                  <text x="35"  y="30" font-size="8" font-family="var(--sans)" font-weight="600" fill="var(--fg-muted)" text-anchor="middle">Notebook</text>
-                  <text x="123" y="27" font-size="7.5" font-family="var(--sans)" font-weight="600" fill="var(--fg-muted)" text-anchor="middle">Manual</text>
-                  <text x="123" y="36" font-size="7.5" font-family="var(--sans)" font-weight="600" fill="var(--fg-muted)" text-anchor="middle">API calls</text>
-                  <text x="211" y="27" font-size="7.5" font-family="var(--sans)" font-weight="600" fill="var(--fg-muted)" text-anchor="middle">CSV</text>
-                  <text x="211" y="36" font-size="7.5" font-family="var(--sans)" font-weight="600" fill="var(--fg-muted)" text-anchor="middle">Export</text>
-                  <text x="291" y="30" font-size="8" font-family="var(--sans)" font-weight="600" fill="var(--fg-muted)" text-anchor="middle">Sheets</text>
-                </svg>
-              </div>
-            </div>
-            <div class="before-after-panel">
-              <div class="before-after-label">After — Production GCP</div>
-              <div class="before-after-body">
-                <div class="flow-figure" role="img" aria-label="Architecture diagram: APIs → Cloud Run → Pub/Sub → Dataflow → BigQuery → Vertex AI → Dashboard">
-<div class="arch-svg-wrap">
-                  <svg viewBox="0 0 680 52" fill="none" xmlns="http://www.w3.org/2000/svg" style="min-width:480px;">
-                    <defs>
-                      <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-                        <path d="M0,0 L6,3 L0,6 Z" fill="var(--fg-muted)"/>
-                      </marker>
-                    </defs>
-                    <rect x="1"   y="12" width="88"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
-                    <rect x="109" y="12" width="72"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
-                    <rect x="201" y="12" width="60"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
-                    <rect x="281" y="12" width="100" height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
-                    <rect x="401" y="12" width="72"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
-                    <rect x="493" y="12" width="90"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
-                    <rect x="603" y="12" width="76"  height="28" rx="3" fill="var(--accent-pale)" stroke="var(--accent)" stroke-width="1"/>
-                    <line x1="90"  y1="26" x2="106" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
-                    <line x1="182" y1="26" x2="198" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
-                    <line x1="262" y1="26" x2="278" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
-                    <line x1="382" y1="26" x2="398" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
-                    <line x1="474" y1="26" x2="490" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
-                    <line x1="584" y1="26" x2="600" y2="26" stroke="var(--fg-muted)" stroke-width="1.2" marker-end="url(#arr)"/>
-                    <text x="45"  y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">APIs</text>
-                    <text x="145" y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Cloud Run</text>
-                    <text x="231" y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Pub/Sub</text>
-                    <text x="331" y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Dataflow (Beam)</text>
-                    <text x="437" y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">BigQuery</text>
-                    <text x="538" y="27" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Vertex AI</text>
-                    <text x="538" y="36" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">AutoML</text>
-                    <text x="641" y="30" font-size="8.5" font-family="var(--sans)" font-weight="600" fill="var(--accent)" text-anchor="middle">Dashboard</text>
-                  </svg>
-                </div>
-<ol class="flow-chips" aria-hidden="true"><li>APIs</li><li>Cloud Run</li><li>Pub/Sub</li><li>Dataflow (Beam)</li><li>BigQuery</li><li>Vertex AI AutoML</li><li>Dashboard</li></ol>
-</div>
-              </div>
-            </div>
-          </div>
+          <ol>
+            <li><strong>Weekly collection</strong> (Mondays, 06:00 UTC): a GitHub Actions workflow runs the collector and writes the weekly file.</li>
+            <li><strong>Release:</strong> each weekly file is attached to a GitHub release.</li>
+            <li><strong>Cumulative dataset:</strong> every posting seen since June 2026, one record per posting, with skills re-mapped.</li>
+            <li><strong>Greater Philadelphia collection:</strong> daily except Mondays, December 9–30, 2026.</li>
+            <li><strong>Dashboards:</strong> the national and Greater Philadelphia pages are deployed to GitHub Pages.</li>
+          </ol>
         </div>
       </section>
 
@@ -259,10 +203,7 @@
 
   
     <div class="tags" style="margin-top:0.75rem;">
-      <span class="tag notranslate" translate="no">Python</span><span class="tag notranslate" translate="no" title="Google Cloud Platform">GCP</span>
-      <span class="tag notranslate" translate="no">Cloud Run</span><span class="tag notranslate" translate="no">Pub/Sub</span>
-      <span class="tag notranslate" translate="no">Dataflow</span><span class="tag notranslate" translate="no">BigQuery</span>
-      <span class="tag notranslate" translate="no">Vertex AI</span><span class="tag notranslate" translate="no">GitHub Actions</span>
+      <span class="tag notranslate" translate="no">Python</span><span class="tag notranslate" translate="no">GitHub Actions</span><span class="tag notranslate" translate="no">GitHub Pages</span>
       <span class="tag notranslate" translate="no" title="natural language processing">NLP</span><span class="tag notranslate" translate="no" title="topic modeling with BERT">BERTopic</span>
       <span class="tag notranslate" translate="no" title="Occupational Information Network">O*NET</span>
     </div>
