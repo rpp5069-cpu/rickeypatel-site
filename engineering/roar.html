@@ -175,7 +175,7 @@
 
       <section class="writeup-part" id="data">
       <h2>Data</h2>
-        <div><p>Uses USAJobs and Jooble postings; raw CSVs and JSON files are staged to <code>data/raw/</code> then processed into <code>data/db/feature_postings.duckdb</code>. No external API credentials required during HPC runs — data is transferred via SCP or Globus before job submission.</p></div>
+        <div><p>The design uses USAJobs and Jooble postings; raw CSVs and JSON files are staged to <code>data/raw/</code> then processed into <code>data/db/feature_postings.duckdb</code>. No external API credentials required during HPC runs — data is transferred via SCP or Globus before job submission.</p></div>
       </section>
 
       <section class="writeup-part" id="architecture">
@@ -192,6 +192,7 @@
         <tr><td>Dashboard</td><td>Cloud Run (static HTML)</td><td>Streamlit</td></tr>
       </tbody>
     </table></div>
+        <p class="methods-label" style="margin:0.5rem 0 0;">The Cloud service column is a design comparison, not a description of the current pipeline, which runs on GitHub Actions.</p>
         </div>
       </section>
 

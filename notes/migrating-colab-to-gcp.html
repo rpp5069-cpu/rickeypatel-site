@@ -85,8 +85,8 @@
     <thead><tr><th scope="col">Problem</th><th scope="col">Symptom</th><th scope="col">Cause</th><th scope="col">Fix</th></tr></thead>
     <tbody>
       <tr><th scope="row"><a href="#dependencies">Dependency conflicts</a></th><td data-l="Symptom"><div>Package versions that got along in Colab conflicted across the containers.</div></td><td data-l="Cause"><div>Colab installs everything into one global environment, which hides the conflicts.</div></td><td data-l="Fix"><div>A separate requirements file for each component, and a base image that locks the shared libraries.</div></td></tr>
-      <tr><th scope="row"><a href="#zero-rows">Zero rows written</a></th><td data-l="Symptom"><div>The Dataflow job finished with no errors and no output.</div></td><td data-l="Cause"><div><code>ReadFromText</code> expects one record per line, but the files held JSON arrays.</div></td><td data-l="Fix"><div>A custom source that reads the whole file and expands the array.</div></td></tr>
-      <tr><th scope="row"><a href="#duplicates">Duplicates</a></th><td data-l="Symptom"><div>The same posting showed up more than once.</div></td><td data-l="Cause"><div>The collector ran more than once.</div></td><td data-l="Fix"><div>A BigQuery staging table and a <code>MERGE</code> on a hash of title, company and location.</div></td></tr>
+      <tr><th scope="row"><a href="#zero-rows">Zero rows written</a></th><td data-l="Symptom"><div>In testing, the Dataflow job finished with no errors and no output.</div></td><td data-l="Cause"><div><code>ReadFromText</code> expects one record per line, but the files held JSON arrays.</div></td><td data-l="Fix"><div>A custom source that reads the whole file and expands the array.</div></td></tr>
+      <tr><th scope="row"><a href="#duplicates">Duplicates</a></th><td data-l="Symptom"><div>In testing, the same posting showed up more than once.</div></td><td data-l="Cause"><div>The collector ran more than once.</div></td><td data-l="Fix"><div>A BigQuery staging table and a <code>MERGE</code> on a hash of title, company and location.</div></td></tr>
     </tbody>
   </table>
 
