@@ -3,9 +3,9 @@
   <channel>
     <title>Rickey Patel — Notes</title>
     <link>https://rickeypatel.com/notes/</link>
-    <description>Short technical notes on AI pipelines, NLP, GCP engineering, and what I'm learning during the D.Eng. at Penn State.</description>
+    <description>Short technical notes on AI pipelines, NLP, data engineering, and what I'm learning during the D.Eng. at Penn State.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://rickeypatel.com/feed.xml" rel="self" type="application/rss+xml"/>
 
     <!-- TODO(Rp): Add <item> entries here when posts are published. Template:

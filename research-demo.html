@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex, nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name="robots" content="noindex, nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Sample Dashboards</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Lora:wght@600;700&display=swap">
@@ -473,19 +473,19 @@ td.title-td a:hover { color: var(--accent); text-decoration: underline; }
 
 <!-- PROJECT TABS -->
 <nav class="project-nav" role="tablist">
-  <button class="proj-tab active-gcp" role="tab" onclick="switchTab('gcp')" id="btn-gcp">
+  <button class="proj-tab active-gcp" role="tab" aria-selected="true" aria-controls="tab-gcp" onclick="switchTab('gcp')" id="btn-gcp">
     <span class="proj-icon">☁</span>
     <span>
       Job Pipeline <span class="proj-sub">GitHub Actions + GitHub Pages</span>
     </span>
   </button>
-  <button class="proj-tab" role="tab" onclick="switchTab('roar')" id="btn-roar">
+  <button class="proj-tab" role="tab" aria-selected="false" aria-controls="tab-roar" onclick="switchTab('roar')" id="btn-roar">
     <span class="proj-icon">🖥</span>
     <span>
       AI Workforce <span class="proj-sub">ROAR HPC · DuckDB + Streamlit</span>
     </span>
   </button>
-  <button class="proj-tab" role="tab" onclick="switchTab('rjld')" id="btn-rjld">
+  <button class="proj-tab" role="tab" aria-selected="false" aria-controls="tab-rjld" onclick="switchTab('rjld')" id="btn-rjld">
     <span class="proj-icon">⛪</span>
     <span>
       Relig. Job Listings <span class="proj-sub">GitHub Actions + GitHub Pages</span>
@@ -496,7 +496,7 @@ td.title-td a:hover { color: var(--accent); text-decoration: underline; }
 <!-- ════════════════════════════════════════════════════════════
      TAB 1 — Job Pipeline
 ════════════════════════════════════════════════════════════ -->
-<div id="tab-gcp" class="tab-pane active" role="tabpanel">
+<div id="tab-gcp" class="tab-pane active" role="tabpanel" aria-labelledby="btn-gcp">
   <div class="ctx-strip">
     <span><strong>Platform:</strong> GitHub Actions + GitHub Pages</span>
     <span><strong>Data:</strong> USAJobs · Jooble &nbsp;→&nbsp; O*NET 24.2 enrichment &nbsp;→&nbsp; relevance scoring &nbsp;→&nbsp; domain classification</span>
@@ -629,7 +629,7 @@ td.title-td a:hover { color: var(--accent); text-decoration: underline; }
 <!-- ════════════════════════════════════════════════════════════
      TAB 2 — ROAR HPC
 ════════════════════════════════════════════════════════════ -->
-<div id="tab-roar" class="tab-pane" role="tabpanel">
+<div id="tab-roar" class="tab-pane" role="tabpanel" aria-labelledby="btn-roar">
   <!-- Sidebar -->
   <div class="roar-sidebar">
     <div class="roar-logo">
@@ -726,7 +726,7 @@ td.title-td a:hover { color: var(--accent); text-decoration: underline; }
 <!-- ════════════════════════════════════════════════════════════
      TAB 3 — RJLD GCP
 ════════════════════════════════════════════════════════════ -->
-<div id="tab-rjld" class="tab-pane" role="tabpanel">
+<div id="tab-rjld" class="tab-pane" role="tabpanel" aria-labelledby="btn-rjld">
   <div class="rjld-header">
     <p class="rjld-eyebrow">Independent project &middot; Aim 2</p>
     <h1 class="rjld-title">Religious Job Listings Dataset (RJLD)</h1>
@@ -810,6 +810,7 @@ function switchTab(id) {
     const btn = document.getElementById('btn-'+t);
     btn.className = 'proj-tab';
     if (t === id) btn.className += ' active-' + t;
+    btn.setAttribute('aria-selected', t === id ? 'true' : 'false');
   });
 }
 
