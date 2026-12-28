@@ -155,21 +155,13 @@
     <h3>Digital Labor Equity &amp; Spiritual Ecosystems</h3>
     <dl class="snapshot" aria-label="Study at a glance">
       <div><dt>Question</dt><dd>Is access to digital job platforms uneven for chaplains, clergy and pastoral staff?</dd></div>
-      <div><dt>Finding</dt><dd>In an exploratory sample of 72 USAJobs postings, those in lower-income places tended to use more digital-service language, but the pattern isn't statistically significant after fixing a location error (r = −0.331, p = 0.085, 27 states and DC).</dd></div>
+      <div><dt>Finding</dt><dd>In an exploratory sample of 72 USAJobs postings, a keyword score wasn't significantly related to state median household income after fixing a location error (r = −0.331, p = 0.085, 27 states and DC). The score counts keyword matches and doesn't measure demand for digital skills.</dd></div>
       <div><dt>Limitation</dt><dd>The original analysis reported r = −0.402, p = 0.038, but counted one West Virginia posting as Virginia. The result also depends on how postings listing several states are counted. The larger live dataset doesn't show this pattern: as of December 23, 2026, it gives r = +0.108, p = 0.456 across 49 states and DC. It isn't a direct comparison, because it adds other job boards and uses newer income data.</dd></div>
       <div><dt>Evidence</dt><dd><a href="https://rpp5069-cpu.github.io/rjld-gcp/" target="_blank" rel="noopener">Live dashboard</a> and <a href="engineering/rjld.html">how it was built</a></dd></div>
     </dl>
     <p>A research thread investigating structural inequities in digital labor platform access among spiritual facilitation roles — chaplains, clergy, and pastoral staff. The live dataset combines USAJOBS, Jooble and SerpAPI postings with Census and <abbr class="notranslate" translate="no" title="Internal Revenue Service">IRS</abbr> context data; the exploratory analysis covers 27 states and DC and uses only USAJobs postings and Census income.</p>
-    <p>Key finding: in an exploratory sample of 72 USAJobs postings, those in lower-income places tended to use more digital-service language, but the pattern isn't statistically significant after fixing a location error (r = −0.331, p = 0.085, 27 states and DC). The original analysis reported r = −0.402, p = 0.038, but counted one West Virginia posting as Virginia. The result also depends on how postings listing several states are counted.</p>
+    <p>Key finding: in an exploratory sample of 72 USAJobs postings, a keyword score wasn't significantly related to state median household income after fixing a location error (r = −0.331, p = 0.085, 27 states and DC). The score counts keyword matches and doesn't measure demand for digital skills. The original analysis reported r = −0.402, p = 0.038, but counted one West Virginia posting as Virginia. The result also depends on how postings listing several states are counted.</p>
     <div class="stat-callout">r = −0.331 (p = 0.085) · 27 states + DC · USAJobs + Census income</div>
-    <!-- TODO(Rp): Insert 27 states + DC choropleth map figure when ready -->
-    <figure class="research-figure" hidden>
-      <div class="research-figure-placeholder">
-        <strong style="display:block;margin-bottom:0.3rem;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;">Figure Slot</strong>
-        27 states + DC choropleth map (digital spiritual-labor postings vs. median income) goes here
-      </div>
-      <figcaption>Figure 2 — Average digital-service language in spiritual-facilitation postings by state, exploratory sample (27 states + DC). Postings in lower-income places tended to use more, but the pattern isn't statistically significant after fixing a location error (r = −0.331, p = 0.085).</figcaption>
-    </figure>
     <div class="tags" style="margin-top:1rem;">
       <span class="tag notranslate" translate="no" title="ordinary least squares regression">OLS Regression</span><span class="tag notranslate" translate="no">Moran's I</span>
       <span class="tag notranslate" translate="no" title="Pearson correlation coefficient">Pearson Correlation</span><span class="tag notranslate" translate="no">Census Data</span>
@@ -181,24 +173,16 @@
     <h3>Macro Labor Market Shifts</h3>
     <dl class="snapshot" aria-label="Study at a glance">
       <div><dt>Question</dt><dd>As machine learning grows, which human skills become scarcer, redundant or combined?</dd></div>
-      <div><dt>So far</dt><dd>53,660 postings collected across four domains and mapped to 12 O*NET 24.2 skill families.</dd></div>
+      <div><dt>So far</dt><dd>Postings collected weekly across four domains and mapped to 12 O*NET 24.2 skill families.</dd></div>
       <div><dt>Scope</dt><dd>A fixed snapshot from June to November 2026. The live pipeline keeps growing.</dd></div>
       <div><dt>Evidence</dt><dd><a href="https://rpp5069-cpu.github.io/job-pipeline/dashboard.html" target="_blank" rel="noopener">Live dashboard</a> and <a href="engineering/job-pipeline.html">how it was built</a></dd></div>
     </dl>
-    <p>Earlier work on how AI adoption changes the composition of skills that employers actually demand. Using an automated weekly collection pipeline that runs on GitHub Actions and publishes its dashboards to GitHub Pages, I collected longitudinal job posting data from USAJobs and Jooble, then applied <abbr class="notranslate" translate="no" title="topic modeling with BERT">BERTopic</abbr> and <abbr class="notranslate" translate="no" title="latent Dirichlet allocation">LDA</abbr> to extract occupational skill signals across CS, MBA, Data Analytics, and AI domains.</p>
+    <p>Earlier work on how AI adoption changes the composition of skills that employers actually demand. Using an automated weekly collection pipeline that runs on GitHub Actions and publishes its dashboards to GitHub Pages, I collected longitudinal job posting data from USAJobs and Jooble across CS, MBA, Data Analytics, and AI domains.</p>
     <p>The central research question: as machine learning capabilities expand, which human competencies become scarcer, which become redundant, and which new hybrid skill clusters emerge? Every role was mapped to O*NET 24.2 competency frameworks to enable cross-sector, longitudinal comparisons.</p>
-    <div class="stat-callout notranslate" translate="no">Four domains · 12 <abbr class="notranslate" translate="no" title="Occupational Information Network">O*NET</abbr> 24.2 competency families · 53,660 postings collected (Jun–Nov 2026 snapshot)</div>
+    <div class="stat-callout notranslate" translate="no">Four domains · 12 <abbr class="notranslate" translate="no" title="Occupational Information Network">O*NET</abbr> 24.2 competency families · Jun–Nov 2026 snapshot</div>
     <p style="margin-top:0.5rem;font-size:0.9rem;color:var(--fg-muted);">This is the fixed research snapshot. The live pipeline keeps growing each week.</p>
-    <!-- TODO(Rp): Insert skill-trend chart or competency network figure when ready -->
-    <figure class="research-figure" hidden>
-      <div class="research-figure-placeholder">
-        <strong style="display:block;margin-bottom:0.3rem;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;">Figure Slot</strong>
-        Skill-demand trend chart or O*NET competency network goes here
-      </div>
-      <figcaption>Figure 1 — Skill demand in CS, MBA, Data Analytics and AI job postings, mapped to O*NET 24.2.</figcaption>
-    </figure>
     <div class="tags" style="margin-top:1rem;">
-      <span class="tag notranslate" translate="no" title="topic modeling with BERT">BERTopic</span><span class="tag notranslate" translate="no" title="latent Dirichlet allocation">LDA</span><span class="tag notranslate" translate="no" title="natural language processing">NLP</span><span class="tag notranslate" translate="no">GitHub Actions</span><span class="tag notranslate" translate="no">GitHub Pages</span>
+      <span class="tag notranslate" translate="no" title="natural language processing">NLP</span><span class="tag notranslate" translate="no">GitHub Actions</span><span class="tag notranslate" translate="no">GitHub Pages</span>
       <span class="tag notranslate" translate="no" title="Occupational Information Network">O*NET 24.2</span><span class="tag notranslate" translate="no">Python</span>
     </div>
   </div>
@@ -212,7 +196,7 @@
       <div><dt>Limitation</dt><dd>The proposed system was tested on simulated and past data, not in a live clinic, and its explanations weren't tried out with clinicians.</dd></div>
       <div><dt>Evidence</dt><dd><a href="https://www.nabet.us/proceedings-archive/NABET-Proceedings-2025.pdf#page=250" target="_blank" rel="noopener">The award paper (PDF)</a>. Its limitations section is on pages 248 to 250.</dd></div>
     </dl>
-    <p>This work reviewed the research on AI in healthcare, then proposed a real-time data design with explanations and fairness audits built in. I presented the paper, "Impact of Artificial Intelligence in Healthcare Sector", at the 2025 National Association for Business, Economics, and Technology (<abbr class="notranslate" translate="no" title="National Association for Business, Economics, and Technology">NABET</abbr>) conference, and it won the Best Paper Award. My co-authors are Dr. Satish M. Srinivasan and Abhishek Tripathi (The College of New Jersey).</p>
+    <p>This work reviewed the research on AI in healthcare, then proposed a real-time data design with explanations and fairness audits built in. I presented the paper, "Impact of Artificial Intelligence in Healthcare Sector", at the 2025 National Association of Business, Economics and Technology (<abbr class="notranslate" translate="no" title="National Association of Business, Economics and Technology">NABET</abbr>) conference, and it won the Best Paper Award. My co-authors are Dr. Satish M. Srinivasan and Abhishek Tripathi (The College of New Jersey).</p>
     <div class="tags" style="margin-top:1rem;">
       <span class="tag notranslate" translate="no" title="explainable AI / SHapley Additive exPlanations">XAI / SHAP</span><span class="tag notranslate" translate="no">Deep Learning</span>
       <span class="tag notranslate" translate="no">Kafka</span><span class="tag notranslate" translate="no">Spark</span><span class="tag notranslate" translate="no">Flink</span>
@@ -247,19 +231,6 @@
   </div>
 
   <div class="pub-list">
-
-    <!-- Manuscripts in progress -->
-    <h3 style="font-size:1rem;font-weight:600;margin:2rem 0 0.5rem;color:var(--fg-muted);letter-spacing:0.03em;">Manuscripts in Progress</h3>
-
-    <div class="pub-item">
-      <div class="pub-year">2026</div>
-      <div class="pub-body">
-        <h3 style="text-wrap:balance;">Architectural Patterns and Orchestration Frameworks in Multi-Agentic AI for Healthcare: A Structured Review of Designs, Reported Outcomes, and Evidence Gaps</h3>
-        <p>Satish M. Srinivasan, Rickey Patel, Abhishek Tripathi · Revision in progress for <abbr class="notranslate" translate="no" title="JBDAI">JBDAI</abbr></p>
-        <p>A structured narrative review of 88 unique records from a 166-record library on multi-agentic AI in healthcare. It describes four architectural patterns (hierarchical, distributed peer-to-peer, hybrid and workflow-based) and identifies three evidence gaps: few direct comparisons of coordination patterns, limited reporting of failures in live use, and no shared evaluation metrics.</p>
-        <span class="pub-badge pub-badge-forthcoming">Revision in progress</span>
-      </div>
-    </div>
 
     <!-- Presentations subheading -->
     <h3 style="font-size:1rem;font-weight:600;margin:2rem 0 0.5rem;color:var(--fg-muted);letter-spacing:0.03em;">Conference Papers &amp; Presentations</h3>
@@ -298,7 +269,7 @@
       <div class="pub-year">Oct 2026</div>
       <div class="pub-body">
         <h3>Building Trust in AI: Ethical Deployment and Regulatory Oversight in Healthcare</h3>
-        <p><abbr class="notranslate" translate="no" title="National Association for Business, Economics, and Technology">NABET</abbr> Annual Conference 2026, Session 16 · October 22, 2026</p>
+        <p><abbr class="notranslate" translate="no" title="National Association of Business, Economics and Technology">NABET</abbr> Annual Conference 2026, Session 16 · October 22, 2026</p>
         <span class="pub-badge pub-badge-forthcoming">Presented Oct 22, 2026</span>
         <button class="cite-toggle" aria-expanded="false" onclick="rpToggleCite(this)">BibTeX</button>
         <pre class="cite-block notranslate" translate="no" hidden>@misc{patel2026trust,
@@ -314,7 +285,7 @@
       <div class="pub-year">Oct 2026</div>
       <div class="pub-body">
         <h3>Impact and Current State of Artificial Intelligence in the Religious Market</h3>
-        <p><abbr class="notranslate" translate="no" title="National Association for Business, Economics, and Technology">NABET</abbr> Annual Conference 2026, Session 16 · October 22, 2026</p>
+        <p><abbr class="notranslate" translate="no" title="National Association of Business, Economics and Technology">NABET</abbr> Annual Conference 2026, Session 16 · October 22, 2026</p>
         <span class="pub-badge pub-badge-forthcoming">Presented Oct 22, 2026</span>
         <button class="cite-toggle" aria-expanded="false" onclick="rpToggleCite(this)">BibTeX</button>
         <pre class="cite-block notranslate" translate="no" hidden>@misc{patel2026religious,
@@ -330,7 +301,7 @@
       <div class="pub-year">2025</div>
       <div class="pub-body">
         <h3>Impact of Artificial Intelligence in Healthcare Sector</h3>
-        <p><abbr class="notranslate" translate="no" title="National Association for Business, Economics, and Technology">NABET</abbr> Annual Conference 2025 · Co-authored with Dr. Satish M. Srinivasan and Abhishek Tripathi (The College of New Jersey)</p>
+        <p><abbr class="notranslate" translate="no" title="National Association of Business, Economics and Technology">NABET</abbr> Annual Conference 2025 · Co-authored with Dr. Satish M. Srinivasan and Abhishek Tripathi (The College of New Jersey)</p>
         <span class="pub-badge pub-badge-award">🏆 Best Paper Award</span><a class="pub-view-btn" href="https://www.nabet.us/proceedings-archive/NABET-Proceedings-2025.pdf#page=250" target="_blank" rel="noopener">View</a>
         <button class="cite-toggle" aria-expanded="false" onclick="rpToggleCite(this)">BibTeX</button>
         <pre class="cite-block notranslate" translate="no" hidden>@inproceedings{patel2025healthcare,
