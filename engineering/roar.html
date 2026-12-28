@@ -10,15 +10,15 @@
 <link rel="stylesheet" href="../site.css?v=5b6de09c">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" sizes="180x180">
-<meta name="description" content="How Rickey Patel adapted a cloud job postings pipeline to Penn State’s ROAR supercomputer with DuckDB, SLURM and Streamlit.">
+<meta name="description" content="An independent project by Rickey Patel: a design for a job postings pipeline on Penn State’s ROAR supercomputer with DuckDB, SLURM and Streamlit.">
 <meta property="og:title" content="Job Pipeline: ROAR HPC Variant — Rickey Patel">
-<meta property="og:description" content="How Rickey Patel adapted a cloud job postings pipeline to Penn State’s ROAR supercomputer with DuckDB, SLURM and Streamlit.">
+<meta property="og:description" content="An independent project by Rickey Patel: a design for a job postings pipeline on Penn State’s ROAR supercomputer with DuckDB, SLURM and Streamlit.">
 <meta property="og:url" content="https://rickeypatel.com/engineering/roar.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://rickeypatel.com/img/og-preview.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Job Pipeline: ROAR HPC Variant — Rickey Patel">
-<meta name="twitter:description" content="How Rickey Patel adapted a cloud job postings pipeline to Penn State’s ROAR supercomputer with DuckDB, SLURM and Streamlit.">
+<meta name="twitter:description" content="An independent project by Rickey Patel: a design for a job postings pipeline on Penn State’s ROAR supercomputer with DuckDB, SLURM and Streamlit.">
 <meta name="twitter:image" content="https://rickeypatel.com/img/og-preview.png?v=3">
 <script>!function(){try{var t=localStorage.getItem('rp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}}()</script>
 </head>
@@ -64,15 +64,15 @@
 <section class="page-hero">
   <span class="eyebrow"><a href="../pipelines.html">Engineering</a></span>
   <h1>Job Pipeline: ROAR High-Performance Computing (HPC) Variant</h1>
-  <p class="writeup-status">System: design adapted for ROAR; sample dashboard uses synthetic data · Research: none claimed</p>
-  <p>The job postings pipeline, rebuilt to run on Penn State’s ROAR supercomputer without any managed cloud services.</p>
+  <p class="writeup-status">System: independent project; design for Penn State’s ROAR cluster; sample dashboard uses synthetic data · Research: none claimed</p>
+  <p>An independent project: a design for running a job postings pipeline on Penn State’s ROAR supercomputer with local tools instead of managed cloud services.</p>
 </section>
 
 <section class="writeup-page" aria-label="Write-up">
   <div class="key-block">
     <h2>Status</h2>
-    <dl class="key-results"><div><dt>Status</dt><dd>Google Cloud Platform (GCP) pipeline adapted to run on Penn State’s ROAR cluster</dd></div><div><dt>Cloud services needed</dt><dd>None. Each one is replaced with a local tool</dd></div><div><dt>Sample dashboard</dt><dd>Uses 400 synthetic records, not real results</dd></div></dl>
-    <p class="key-note">This write-up covers the design. Production figures on this site come from the GitHub Actions pipeline.</p>
+    <dl class="key-results"><div><dt>Status</dt><dd>Independent project. A design for running a job postings pipeline on Penn State’s ROAR cluster</dd></div><div><dt>Cloud services needed</dt><dd>None. Each one is replaced with a local tool</dd></div><div><dt>Sample dashboard</dt><dd>Uses 400 synthetic records, not real results</dd></div></dl>
+    <p class="key-note">This write-up covers the design. Production figures on this site come from the GitHub Actions pipeline. The ROAR dashboard shows synthetic data only and is not a comparison with those figures.</p>
     <div class="eng-links"><button type="button" class="btn btn-outline" data-tab="roar" onclick="rpOpenDemo(this)">Sample dashboard (synthetic data)</button></div>
   </div>
   <div class="project-card writeup-body">
@@ -170,20 +170,20 @@
 <g><rect class="fp-bg" x="186" y="262" width="126" height="44"/><text class="fp-note" x="249" y="280" text-anchor="middle">DIRECT WRITE ·</text><text class="fp-note" x="249" y="298" text-anchor="middle">BATCH ENRICH</text></g></svg>
           <section class="writeup-part" id="problem">
       <h2>Problem</h2>
-        <div><p>The <abbr class="notranslate" translate="no" title="Google Cloud Platform">GCP</abbr> pipeline adapted for Penn State's ROAR <abbr class="notranslate" translate="no" title="high-performance computing">HPC</abbr> cluster. Replaces every managed cloud service with a local equivalent: DuckDB for BigQuery, POSIX file queue for Pub/Sub, <abbr class="notranslate" translate="no" title="Simple Linux Utility for Resource Management">SLURM</abbr> sbatch for Cloud Scheduler, scikit-learn RandomForest for Vertex AI AutoML, and a Streamlit dashboard for Cloud Run.</p></div>
+        <div><p>A design for running a job postings pipeline on Penn State's ROAR <abbr class="notranslate" translate="no" title="high-performance computing">HPC</abbr> cluster with no managed cloud services. Each cloud-style component has a local equivalent: DuckDB for a data warehouse, a POSIX file queue for a message queue, <abbr class="notranslate" translate="no" title="Simple Linux Utility for Resource Management">SLURM</abbr> sbatch for a scheduler, scikit-learn RandomForest for managed AutoML, and a Streamlit dashboard for a hosted dashboard.</p></div>
       </section>
 
       <section class="writeup-part" id="data">
       <h2>Data</h2>
-        <div><p>Same USAJobs and Jooble sources as the GCP variant; raw CSVs and JSON files are staged to <code>data/raw/</code> then processed into <code>data/db/feature_postings.duckdb</code>. No external API credentials required during HPC runs — data is transferred via SCP or Globus before job submission.</p></div>
+        <div><p>Uses USAJobs and Jooble postings; raw CSVs and JSON files are staged to <code>data/raw/</code> then processed into <code>data/db/feature_postings.duckdb</code>. No external API credentials required during HPC runs — data is transferred via SCP or Globus before job submission.</p></div>
       </section>
 
       <section class="writeup-part" id="architecture">
       <h2>Architecture</h2>
         <div>
-    <p class="methods-label" style="margin:0 0 0.5rem;">GCP → ROAR Service Mapping</p>
-    <div class="compare-table-wrap" tabindex="0" role="region" aria-label="GCP to ROAR service mapping"><table class="compare-table">
-      <thead><tr><th>Concern</th><th>GCP</th><th>ROAR HPC</th></tr></thead>
+    <p class="methods-label" style="margin:0 0 0.5rem;">Cloud service → ROAR equivalent (design mapping)</p>
+    <div class="compare-table-wrap" tabindex="0" role="region" aria-label="Cloud service → ROAR equivalent (design mapping)"><table class="compare-table">
+      <thead><tr><th>Concern</th><th>Cloud service</th><th>ROAR HPC</th></tr></thead>
       <tbody>
         <tr><td>Storage / query</td><td>BigQuery</td><td>DuckDB</td></tr>
         <tr><td>Message queue</td><td>Pub/Sub</td><td>POSIX <code>os.rename()</code></td></tr>
